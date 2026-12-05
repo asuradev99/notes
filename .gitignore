@@ -10,6 +10,3 @@
 *.synctex.gz
 *.dvi
 texput.*
-
-# 8.511 homework PDFs (course material and personal solutions; kept local)
-formula_sheet/homework/
