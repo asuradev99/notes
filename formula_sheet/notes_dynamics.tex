@@ -12,6 +12,14 @@ Build a wave packet from Bloch states of one band, centred at $\kk$. It moves at
 (M^{-1})_{ij}=\frac1{\hbar^2}\frac{\partial^2E}{\partial k_i\partial k_j}.
 \]
 \end{formula}
+\begin{deriv}{velocity and force}
+\begin{itemize}
+\item Group velocity of a packet: $\vv=\partial\omega/\partial\kk=\nabla_{\kk}E/\hbar$. (Also $\langle\psi_{n\kk}|\hat{\bm p}/m|\psi_{n\kk}\rangle=\nabla_{\kk}E/\hbar$.)
+\item Force: the work done equals the change in band energy, $\bm F\cdot\vv=dE/dt=\nabla_{\kk}E\cdot\dot\kk=\hbar\vv\cdot\dot\kk$, so $\hbar\dot\kk=\bm F$. (This fixes only the component along $\vv$; the full result follows from translation symmetry.)
+\item Effective mass: $\dot v_i=\frac1\hbar\sum_j\partial_{k_i}\partial_{k_j}E\,\dot k_j=\sum_j(M^{-1})_{ij}F_j$.
+\end{itemize}
+\end{deriv}
+
 The band index is assumed fixed: no interband (Zener) tunnelling. This holds for weak fields and large gaps.
 
 \subsection{Bloch oscillations}
@@ -34,6 +42,15 @@ The band index is assumed fixed: no interband (Zener) tunnelling. This holds for
 \[
 \kk(t)=\kk_0-\frac{e\EE t}{\hbar},\qquad T_B=\frac{2\pi\hbar}{eEa},\qquad \Delta x=\frac{W}{eE},
 \]
+\begin{deriv}{Bloch oscillations}
+\[
+x(t)=\int\!v\,dt=\int\!\frac{1}{\hbar}\frac{dE}{dk}\frac{dk}{\dot k}
+\]
+\[
+=-\frac{1}{eE}\big[E(k(t))-E(k_0)\big].
+\]
+Position tracks energy: $x$ oscillates with amplitude $W/eE$. One period sweeps $k$ through $2\pi/a$, taking time $T_B=2\pi\hbar/(eEa)$.
+\end{deriv}
 where $W$ is the bandwidth. In real metals scattering ($\tau\ll T_B$) interrupts the oscillation, producing ordinary Ohmic conduction.
 \end{formula}
 
@@ -43,6 +60,12 @@ where $W$ is the bandwidth. In real metals scattering ($\tau\ll T_B$) interrupts
 \item A filled band carries no current: $\sum_{\BZ}\vv=0$ because $E(\kk)$ is periodic.
 \item A nearly filled band is described by its few empty states, called holes.
 \end{itemize}
+
+\begin{deriv}{hole current}
+The current of the occupied states is $-e\sum_{\text{occ}}\vv=-e\big(\sum_{\BZ}\vv-\sum_{\text{empty}}\vv\big)=+e\sum_{\text{empty}}\vv$. So the band acts like positive charges sitting in the empty states.
+
+Near a maximum, $\dot\vv=M^{-1}(-e\EE)$ with $M^{-1}<0$. This is the same as a positive mass with positive charge.
+\end{deriv}
 
 \begin{fact}[Hole properties]
 A missing electron at $\kk_e$ acts as a particle with
@@ -66,6 +89,16 @@ Conductivity tensors of different pockets add; the resistivity is the inverse of
 R_H=\frac{p\mu_h^2-n\mu_e^2}{e\,(p\mu_h+n\mu_e)^2}.
 \]
 \end{formula}
+\begin{deriv}{adding pockets}
+Each pocket has the Drude tensor
+\[
+\sigma_i=\frac{\sigma_{0i}}{1+(\omega_i\tau_i)^2}\begin{pmatrix}1&\mp\omega_i\tau_i\\ \pm\omega_i\tau_i&1\end{pmatrix},
+\]
+with the sign set by the charge. Add the tensors, invert, and read off $\rho_{xy}/B$ to lowest order in $B$; with $\mu=e\tau/m$, this gives the formula.
+
+At high field ($\omega\tau\gg1$), $\sigma_{xy}\to\pm\sum n_ie/B$ while $\sigma_{xx}\to0$, so $R_H\to1/(n_h-n_e)e$.
+\end{deriv}
+
 The sign of $R_H$ is weighted by mobility squared, so it need not identify the larger pocket. For example, with $n=p$ but $\mu_e=2\mu_h$, $R_H<0$.
 
 \subsection{Orbits in a magnetic field}
@@ -92,7 +125,17 @@ With only $\BB$ acting, $\hbar\dot\kk\perp\nabla_{\kk}E$ and $\hbar\dot\kk\perp\
 \[
 \omega_c=\frac{eB}{m_c},\qquad m_c=\frac{\hbar^2}{2\pi}\frac{\partial A(E,k_\parallel)}{\partial E}.
 \]
-Here $A$ is the $\kk$-space area of the orbit. For a parabolic band $m_c=m^*$. Cyclotron resonance absorbs at $\omega=\omega_c$, and observing it needs $\omega_c\tau\gg1$.
+Here $A$ is the $\kk$-space area of the orbit. For a parabolic band $m_c=m^*$.
+\begin{deriv}{orbit period}
+In-plane, $\hbar|\dot\kk|=evB\,\sin\angle=ev_\perp B$, where $v_\perp$ is the velocity component in the orbit plane, normal to the orbit. So
+\[
+T=\oint\frac{dk}{|\dot\kk|}=\frac{\hbar}{eB}\oint\frac{dk}{v_\perp}.
+\]
+Neighbouring orbits at $E$ and $E+dE$ are separated in $\kk$ by $dE/(\hbar v_\perp)$, so $dA=\oint dk\,\frac{dE}{\hbar v_\perp}$. Therefore
+\[
+T=\frac{\hbar^2}{eB}\frac{\partial A}{\partial E}=\frac{2\pi}{\omega_c}.
+\]
+\end{deriv} Cyclotron resonance absorbs at $\omega=\omega_c$, and observing it needs $\omega_c\tau\gg1$.
 \end{formula}
 
 \begin{formula}[Anisotropic pockets]
@@ -100,7 +143,16 @@ For $E=\frac{\hbar^2}{2}\sum_ik_i^2/m_i$ and field direction $\hat\BB$:
 \[
 m_c=\sqrt{\frac{\det M}{\hat\BB\cdot M\hat\BB}}=\sqrt{\frac{m_xm_ym_z}{m_xb_x^2+m_yb_y^2+m_zb_z^2}}.
 \]
-The mass depends on the field direction, which is how the mass tensor is measured. Symmetry-related valleys have rotated tensors, so the number of distinct resonance lines equals the number of distinct angles between $\hat\BB$ and the valley axes.
+The mass depends on the field direction, which is how the mass tensor is measured.
+
+\begin{deriv}{ellipsoid}
+Rescale $k_i=\sqrt{m_i/m_0}\,q_i$, so the band becomes isotropic in $\qq$. The central cross-section normal to $\hat\BB$ is an ellipse with area
+\[
+A(E)=\frac{2\pi E}{\hbar^2}\sqrt{\frac{m_xm_ym_z}{\hat\BB\cdot M\hat\BB}}
+\]
+(the projected-area formula for an ellipsoid). Then $m_c=\frac{\hbar^2}{2\pi}\partial_EA$.
+\end{deriv}
+ Symmetry-related valleys have rotated tensors, so the number of distinct resonance lines equals the number of distinct angles between $\hat\BB$ and the valley axes.
 \end{formula}
 
 \textbf{Open orbits.} If the Fermi surface connects across the zone, some orbits never close. Carriers then drift forever in one direction in real space, and the magnetoresistance does not saturate for those field orientations.
@@ -136,4 +188,14 @@ np=n_i^2=N_cN_ve^{-E_g/\kB T},
 \mu_i=\frac{E_c+E_v}{2}+\frac34\kB T\ln\frac{m_h}{m_e}.
 \]
 \end{formula}
+\begin{deriv}{$N_c$}
+For $E_c-\mu\gg\kB T$, $f\approx e^{-(E-\mu)/\kB T}$, so
+\[
+n=\int_{E_c}^\infty g_c(E)\,e^{-(E-\mu)/\kB T}dE .
+\]
+With $g_c=\frac{1}{2\pi^2}(2m_e/\hbar^2)^{3/2}\sqrt{E-E_c}$, the Gaussian-type integral $\int_0^\infty\sqrt x\,e^{-x}dx=\sqrt\pi/2$ gives $N_c$.
+
+Intrinsic: $n=p$, so $e^{2\mu/\kB T}=\frac{N_v}{N_c}e^{(E_c+E_v)/\kB T}$, which gives $\mu_i$.
+\end{deriv}
+
 The product $np$ does not depend on $\mu$ (law of mass action). Doping moves $\mu$, raising one carrier density at the expense of the other.

@@ -96,6 +96,25 @@ V_{\BZ}=\frac{(2\pi)^3}{V_c},\qquad A_{\BZ}=\frac{(2\pi)^2}{A_c}.
 \]
 \end{formula}
 
+\begin{deriv}{why $\bbb_i\cdot\aaa_j=2\pi\delta_{ij}$}
+A plane wave $e^{i\GG\cdot\rr}$ is lattice periodic iff $\GG\cdot\aaa_j\in2\pi\mathbb Z$ for each $j$. Write $\GG=\sum_im_i\bbb_i$; then
+\[
+\GG\cdot\aaa_j=2\pi m_j\in2\pi\mathbb Z\quad\forall\,m_i\in\mathbb Z .
+\]
+The cross-product formula is the unique solution: $\aaa_2\times\aaa_3$ is perpendicular to $\aaa_2,\aaa_3$, and the denominator normalises $\bbb_1\cdot\aaa_1=2\pi$.
+
+Volume: $\bbb_1\cdot(\bbb_2\times\bbb_3)=(2\pi)^3/V_c$.
+\end{deriv}
+
+
+\begin{deriv}{FCC $\to$ BCC}
+With $\aaa_{1,2,3}=\tfrac a2(1,1,0),\ \tfrac a2(0,1,1),\ \tfrac a2(1,0,1)$, we have $V_c=a^3/4$ and $\aaa_2\times\aaa_3=\tfrac{a^2}{4}(1,1,-1)$, so
+\[
+\bbb_{1,2,3}=\frac{2\pi}{a}(1,1,\bar1),\ \frac{2\pi}{a}(\bar1,1,1),\ \frac{2\pi}{a}(1,\bar1,1).
+\]
+These are cube-corner-to-centre vectors of a cube of side $4\pi/a$: BCC.
+\end{deriv}
+
 \textbf{Duality.}
 \begin{itemize}
 \item SC($a$) $\leftrightarrow$ SC($2\pi/a$).
@@ -126,6 +145,14 @@ The first Brillouin zone (BZ) is the WS cell of the reciprocal lattice. Its face
   \fill[c4] (0.866,0.5) circle (1.5pt) node[right,font=\scriptsize,c4]{$K'$};
 \end{tikzpicture}
 }{Hexagonal BZ of the triangular lattice. The dashed line is the Bragg plane bisecting $\bbb_1$. $|\Gamma K|=4\pi/3a$, $|\Gamma M|=2\pi/\sqrt3a$.}
+
+\begin{deriv}{zone boundary}
+$\kk$ is equidistant from $0$ and $\GG$:
+\[
+|\kk|^2=|\kk-\GG|^2\ \Rightarrow\ 2\kk\cdot\GG=|\GG|^2 .
+\]
+This is a plane normal to $\GG$ through $\GG/2$.
+\end{deriv}
 
 \textbf{3D zones.} FCC has a truncated-octahedron BZ:
 \begin{itemize}
@@ -168,6 +195,12 @@ An elastically scattered wave picks up phase $e^{-i\qq\cdot\rr_j}$ from each sca
 \]
 \end{formula}
 
+\begin{deriv}{Laue from the lattice sum}
+With atoms at $\RR$, the scattered amplitude is $\propto\sum_{\RR}e^{-i\qq\cdot\RR}=N\sum_{\GG}\delta_{\qq,\GG}$. So $\qq=\GG$.
+
+Elastic scattering means $|\kk+\GG|^2=|\kk|^2$, so $2\kk\cdot\GG=-|\GG|^2$. Relabelling $\GG\to-\GG$ gives the Bragg-plane condition.
+\end{deriv}
+
 \fig{
 \begin{tikzpicture}[scale=0.9]
   \foreach \y in {0,-0.9} {\draw[thick,gray] (-2.2,\y)--(2.2,\y);
@@ -192,6 +225,15 @@ An elastically scattered wave picks up phase $e^{-i\qq\cdot\rr_j}$ from each sca
 $\theta$ is measured from the planes; the deflection is $2\theta$. This is Laue with $\GG=n\GG_0$ and $|\GG_0|=2\pi/d$.
 \end{formula}
 
+\begin{deriv}{Bragg from Laue}
+Take $\GG=n\GG_0$ with $|\GG_0|=2\pi/d$. The angle between $\kk$ and the planes is $\theta$, so $\kk\cdot\hat\GG_0=k\sin\theta$. The Laue condition $2\kk\cdot\GG=|\GG|^2$ becomes
+\[
+2k\sin\theta\cdot n\frac{2\pi}{d}=n^2\frac{4\pi^2}{d^2}
+\ \Rightarrow\ 2d\sin\theta=n\lambda ,
+\]
+using $k=2\pi/\lambda$.
+\end{deriv}
+
 \subsection{Structure factor: what the basis does}
 
 For a basis $\{\bm d_j\}$, each lattice peak is weighted by interference \emph{within} the cell:
@@ -201,6 +243,19 @@ S_{\GG}=\sum_jf_j(\GG)\,e^{-i\GG\cdot\bm d_j},\qquad I_{\GG}\propto|S_{\GG}|^2.
 \]
 $f_j$ is the scattering strength of atom $j$ (the atomic form factor, roughly its electron number).
 \end{formula}
+
+\begin{deriv}{factorisation}
+Atom positions are $\RR+\bm d_j$, so
+\[
+\sum_{\RR,j}f_je^{-i\qq\cdot(\RR+\bm d_j)}=\Big(\sum_{\RR}e^{-i\qq\cdot\RR}\Big)\Big(\sum_jf_je^{-i\qq\cdot\bm d_j}\Big).
+\]
+The first factor fixes the peak positions ($\qq=\GG$); the second, $S_{\GG}$, sets their weights.
+
+BCC as SC plus basis $\{0,\tfrac a2(1,1,1)\}$, with $\GG=\tfrac{2\pi}a(h,k,l)$:
+\[
+S=f\big[1+e^{-i\pi(h+k+l)}\big]=f\big[1+(-1)^{h+k+l}\big].
+\]
+\end{deriv}
 
 \textbf{The cubic extinction rules} are the same calculation done once, writing a centred lattice as SC with a basis:
 \begin{itemize}

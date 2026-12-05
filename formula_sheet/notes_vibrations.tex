@@ -23,6 +23,20 @@ Expand the crystal energy to second order in the displacements $u$. Newton's law
 Near $k=0$ the dispersion is linear (sound). At the zone edge $v_g=0$, a standing wave.
 \end{formula}
 
+\begin{deriv}{monatomic chain}
+Newton's law for atom $n$:
+\[
+m\ddot u_n=K(u_{n+1}-u_n)-K(u_n-u_{n-1}).
+\]
+Insert $u_n=Ae^{i(kna-\omega t)}$:
+\[
+-m\omega^2=K\big(e^{ika}+e^{-ika}-2\big)=-4K\sin^2\tfrac{ka}{2}.
+\]
+For $ka\ll1$, $\omega\approx a\sqrt{K/m}\,k$.
+
+Diatomic chain: write $u_n,v_n$ for the two atoms. You get a $2\times2$ eigenproblem in $(A,B)$, and its determinant gives $\omega_\pm^2$.
+\end{deriv}
+
 \fig{
 \begin{tikzpicture}
 \begin{axis}[width=\linewidth,height=4.3cm,xmin=-1,xmax=1,ymin=0,ymax=2.3,
@@ -107,6 +121,20 @@ C=9N\kB\Big(\frac{T}{\theta_D}\Big)^3\!\!\int_0^{\theta_D/T}\!\!\frac{x^4e^x}{(e
 \]
 \end{formula}
 
+\begin{deriv}{Debye $T^3$ law}
+Count modes: in a sphere of radius $k$ there are $3\cdot\frac{V}{(2\pi)^3}\frac43\pi k^3$ modes (3 polarisations). Setting this equal to $3N$ at $k_D$ gives $k_D^3=6\pi^2n$. With $\omega=vk$:
+\[
+g(\omega)=\frac{d}{d\omega}\Big[\frac{V\omega^3}{2\pi^2v^3}\Big]=\frac{3V\omega^2}{2\pi^2v^3}.
+\]
+Then
+\[
+U=\int_0^{\omega_D}\!\frac{\hbar\omega\,g\,d\omega}{e^{\hbar\omega/\kB T}-1}.
+\]
+Substitute $x=\hbar\omega/\kB T$, which gives $U\propto T^4\int_0^{\theta_D/T}\frac{x^3dx}{e^x-1}$. For $T\ll\theta_D$, send the upper limit to $\infty$; the integral is $\pi^4/15$, so $U\propto T^4$ and $C\propto T^3$.
+
+High $T$: each mode has $\langle E\rangle\to\kB T$, so $C\to3N\kB$.
+\end{deriv}
+
 \textbf{Dimension counting.} A gapless mode with $\omega\propto k^s$ in $d$ dimensions has $g\propto\omega^{d/s-1}$ and gives $C\propto T^{d/s}$:
 \begin{itemize}
 \item phonons ($s=1$): $C\propto T^d$;
@@ -136,9 +164,26 @@ the ground state has all spins aligned. The lowest excitations are not single fl
 
 \begin{formula}[Magnon dispersion]
 \[
-\hbar\omega_{\kk}=2JS\sum_{\bm\delta}\big(1-\cos\kk\cdot\bm\delta\big)\approx JS\sum_{\bm\delta}(\kk\cdot\bm\delta)^2 .
+\hbar\omega_{\kk}=JS\sum_{\bm\delta}\big(1-\cos\kk\cdot\bm\delta\big)\approx \frac{JS}{2}\sum_{\bm\delta}(\kk\cdot\bm\delta)^2,
 \]
+where $\bm\delta$ runs over all $z$ neighbours and each bond is counted once in $H$. If $H$ sums over ordered pairs, replace $J\to2J$.
 \end{formula}
+
+\begin{deriv}{one-magnon state (spin $S$, 1D)}
+Write
+\[
+\bm S_i\cdot\bm S_j=S^z_iS^z_j+\tfrac12\big(S^+_iS^-_j+S^-_iS^+_j\big).
+\]
+Let $|n\rangle$ be the ground state with spin $n$ lowered by one. Acting with $H$:
+\begin{itemize}
+\item The $S^zS^z$ terms cost $2JS$ relative to $E_0$, from the two bonds touching $n$.
+\item The $S^\pm$ terms move the flip to $n\pm1$ with amplitude $-JS$.
+\end{itemize}
+So $|n\rangle$ hops like a tight-binding particle. Plane waves $|k\rangle=\sum_ne^{ikna}|n\rangle$ diagonalise it:
+\[
+E_k-E_0=2JS-2JS\cos ka=2JS(1-\cos ka).
+\]
+\end{deriv}
 
 \textbf{Consequences of $\omega\propto k^2$.}
 \begin{itemize}

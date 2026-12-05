@@ -9,6 +9,11 @@ A periodic Hamiltonian commutes with lattice translations, so its eigenstates ca
 \psi_{n\kk}(\rr)=e^{i\kk\cdot\rr}u_{n\kk}(\rr),\qquad u_{n\kk}(\rr+\RR)=u_{n\kk}(\rr).
 \]
 \end{theorem}
+\begin{deriv}{Bloch}
+Translations $T_{\RR}$ commute with $H$ and with each other, so pick simultaneous eigenstates. $T_{\RR}T_{\RR'}=T_{\RR+\RR'}$ and unitarity force the eigenvalues to be $e^{i\kk\cdot\RR}$. Then $u\equiv e^{-i\kk\cdot\rr}\psi$ is periodic.
+
+Born--von Karman ($T_{N\aaa_i}=1$) gives $N$ allowed $\kk$ per BZ.
+\end{deriv}
 \begin{itemize}
 \item $\kk$ and $\kk+\GG$ label the same state, so $E_n(\kk)$ is periodic and $\kk$ can be restricted to the BZ.
 \item Each band has $N$ states, i.e.\ $2N$ electrons with spin.
@@ -36,6 +41,20 @@ where $\bar\varepsilon=\tfrac12(\varepsilon^0_{\kk}+\varepsilon^0_{\kk-\GG})$ an
 
 On the plane the gap is $2|U_{\GG}|$, and the states are standing waves, $\cos$ or $\sin(\GG\cdot\rr/2)$.
 \end{formula}
+\begin{deriv}{two-wave}
+Keep only $c_{\kk}$ and $c_{\kk-\GG}$ in the central equation:
+\[
+(\varepsilon^0_{\kk}-E)c_{\kk}+U_{\GG}^*c_{\kk-\GG}=0,
+\]
+\[
+U_{\GG}c_{\kk}+(\varepsilon^0_{\kk-\GG}-E)c_{\kk-\GG}=0 .
+\]
+The determinant vanishes when $(\varepsilon^0_{\kk}-E)(\varepsilon^0_{\kk-\GG}-E)=|U_{\GG}|^2$, which is solved by $E_\pm$.
+
+Far from the plane, $|\Delta|\gg|U|$, and you recover the second-order shift $\pm|U|^2/2\Delta$.
+
+At the plane $c_{\kk-\GG}=\pm c_{\kk}$, giving $e^{i\GG\cdot\rr/2}\pm e^{-i\GG\cdot\rr/2}$: charge piles up on or between the ions, which is why the two energies differ.
+\end{deriv}
 
 \fig{
 \begin{tikzpicture}
@@ -118,6 +137,15 @@ E(\kk)=\varepsilon_0-\sum_{\bm\delta}t_{\bm\delta}\,e^{i\kk\cdot\bm\delta}.
 \]
 Hopping $-t$ to neighbours $\bm\delta$ turns one atomic level into a band of width $\sim2zt$, where $z$ is the coordination number.
 \end{formula}
+\begin{deriv}{band energy}
+Take $\langle\phi_{\RR'}|H|\phi_{\RR}\rangle=\varepsilon_0$ on-site and $-t$ for neighbours, and neglect overlaps. Then
+\[
+E(\kk)=\langle\psi_{\kk}|H|\psi_{\kk}\rangle=\frac1N\sum_{\RR,\RR'}e^{i\kk\cdot(\RR-\RR')}\langle\phi_{\RR'}|H|\phi_{\RR}\rangle ,
+\]
+and the double sum reduces to $N$ copies of the sum over $\bm\delta=\RR-\RR'$.
+
+Band-edge mass: expand $\cos ka\approx1-\tfrac12k^2a^2$, so $E\approx\varepsilon_0-2t+ta^2k^2$, i.e.\ $m^*=\hbar^2/2ta^2$.
+\end{deriv}
 
 \fig{
 \begin{tikzpicture}
@@ -189,6 +217,20 @@ H_{K,K'}\approx\hbar v(\pm q_x\sigma_x+q_y\sigma_y)+\Delta\sigma_z,\qquad v=\fra
 \]
 DOS with spin and valley: $g(E)=\dfrac{2|E|}{\pi\hbar^2v^2}$, so $E_F=\hbar v\sqrt{\pi n}$.
 \end{formula}
+\begin{deriv}{Dirac cone}
+Let $\bm\delta_1=a_{cc}(0,1)$ and $\bm\delta_{2,3}=a_{cc}(\pm\tfrac{\sqrt3}{2},-\tfrac12)$, with $K=(\frac{4\pi}{3\sqrt3a_{cc}},0)$. Then
+\[
+K\cdot\bm\delta_1=0,\qquad K\cdot\bm\delta_{2,3}=\pm\tfrac{2\pi}{3},
+\]
+\[
+f(K)=1+e^{2\pi i/3}+e^{-2\pi i/3}=0 ,
+\]
+because the three phases are the cube roots of unity. Expanding to first order, $f(K+\qq)\approx\qq\cdot\nabla f=\frac{3a_{cc}}{2}(\mp q_x+iq_y)$ up to a phase. So
+\[
+|E|=\tfrac32ta_{cc}|\qq|=\hbar v|\qq| .
+\]
+\end{deriv}
+
 The two valleys have opposite chirality: the $\pm$ on $q_x$. This becomes the key to their opposite Berry phases (Section~\ref{sec:topo}).
 
 \subsection{Flat bands}

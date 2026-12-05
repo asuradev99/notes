@@ -16,6 +16,16 @@ R_H=\frac{E_y}{j_xB}=-\frac1{ne},\qquad \rho_{xx}=\frac{m}{ne^2\tau}.
 \]
 $\rho_{xx}$ is independent of $B$ (no magnetoresistance).
 \end{formula}
+\begin{deriv}{Drude conductivity and Hall effect}
+Steady state, $\dot{\bm p}=0$: $\bm p/\tau=-e(\EE+\vv\times\BB)$.
+\begin{itemize}
+\item With $\BB=0$: $\vv=-e\tau\EE/m$, so $\bm j=-ne\vv=\frac{ne^2\tau}{m}\EE$.
+\item With $\BB=B\hat z$ and current along $x$: the $y$ equation is $0=-e(E_y-v_xB)-mv_y/\tau$. Setting $j_y=0$ ($v_y=0$) gives $E_y=v_xB$.
+\item Then $j_x=-nev_x$ gives $R_H=E_y/(j_xB)=-1/ne$.
+\end{itemize}
+AC: replace $d/dt\to-i\omega$, so $m(-i\omega+1/\tau)\vv=-e\EE$ and $\sigma(\omega)=\sigma/(1-i\omega\tau)$.
+\end{deriv}
+
 \begin{itemize}
 \item The Hall coefficient measures the carrier density and the sign of the charge, independent of $\tau$.
 \item The sign of $R_H$ can come out positive, and the heat capacity comes out far too large. Drude cannot explain either; Sommerfeld (quantum statistics) and band theory (holes) fix them.
@@ -44,6 +54,14 @@ n=\frac{\kF^3}{3\pi^2},\qquad \EF=\frac{\hbar^2\kF^2}{2m},\qquad \frac EN=\frac3
 \]
 2D: $n=\kF^2/2\pi$. 1D: $n=2\kF/\pi$.
 \end{formula}
+
+\begin{deriv}{counting states}
+Periodic boundary conditions in a box $L^d$ give $\kk=\frac{2\pi}{L}(n_1,\dots)$, one state per $(2\pi)^d/V$ (times 2 for spin). Fill a sphere:
+\[
+N=2\cdot\frac{V}{(2\pi)^3}\cdot\frac43\pi\kF^3\ \Rightarrow\ n=\frac{\kF^3}{3\pi^2}.
+\]
+Then $N(E)\propto E^{3/2}$, so $g=dn/dE=\frac32\frac nE$. Mean energy: $\langle E\rangle=\int_0^{\EF}Eg\,dE/n=\frac35\EF$.
+\end{deriv}
 
 \subsection{Density of states}
 
@@ -85,6 +103,16 @@ Any property that needs electrons to change state samples only the shell near $\
 \]
 \end{formula}
 
+\begin{deriv}{Sommerfeld expansion}
+Write $\int Hf=\int K'f$, with $K(\varepsilon)=\int^\varepsilon H$, and integrate by parts:
+\[
+\int K(\varepsilon)\,(-\partial_\varepsilon f)\,d\varepsilon .
+\]
+$-\partial_\varepsilon f$ is a peak of width $\kB T$ at $\mu$. Taylor-expand $K$ about $\mu$: odd terms vanish by symmetry, and $\int x^2(-f')\,dx=\pi^2(\kB T)^2/3$.
+
+Heat capacity: hold $n$ fixed, so $\mu$ shifts to keep $\int gf$ constant. Then $U(T)-U(0)=\frac{\pi^2}6(\kB T)^2g(\EF)$, and differentiating gives $C_{el}$.
+\end{deriv}
+
 \begin{formula}[Linear-$T$ heat capacity]
 \[
 C_{el}=\frac{\pi^2}{3}\kB^2T\,g(\EF)=\frac{\pi^2}2n\kB\frac{T}{T_F}.
@@ -102,6 +130,13 @@ M=\muB(n_\uparrow-n_\downarrow)\approx\muB^2g(\EF)B,
 \]
 It is temperature independent, unlike Curie's $1/T$ for free spins.
 \end{formula}
+\begin{deriv}{Pauli}
+Each spin band holds half the DOS and is shifted by $\mp\muB B$. Filling to a common $\EF$ gives
+\[
+n_\uparrow-n_\downarrow=2\cdot\tfrac12g(\EF)\,\muB B .
+\]
+Only the electrons within $\muB B$ of $\EF$ can flip, which is why $\chi$ is reduced by $\sim\kB T/\EF$ compared with Curie.
+\end{deriv}
 
 \fig{
 \begin{tikzpicture}

@@ -17,6 +17,18 @@ Change the parameters $\bm\lambda$ of $H(\bm\lambda)$ slowly around a loop. The 
 Under a gauge change $|n\rangle\to e^{i\chi}|n\rangle$, $\bm{\mathcal A}\to\bm{\mathcal A}-\nabla\chi$. So $\gamma$ is gauge invariant mod $2\pi$ on closed loops, and $\Omega$ is fully gauge invariant.
 \end{formula}
 
+\begin{deriv}{adiabatic phase}
+Write $|\psi(t)\rangle=\sum_mc_m(t)\,e^{-\frac i\hbar\int^tE_m}|m(t)\rangle$ and insert it into the Schr\"odinger equation. Projecting on $\langle n|$:
+\[
+\dot c_n=-c_n\langle n|\dot n\rangle-\sum_{m\ne n}c_m\langle n|\dot m\rangle e^{-\frac i\hbar\int(E_m-E_n)} .
+\]
+For slow changes the $m\ne n$ terms oscillate rapidly and average out (adiabatic theorem). That leaves
+\[
+c_n=e^{i\gamma_n},\qquad \gamma_n=i\int\langle n|\dot n\rangle\,dt=\int\bm{\mathcal A}_n\cdot d\bm\lambda .
+\]
+$\bm{\mathcal A}$ is real because $\langle n|n\rangle=1$ makes $\langle n|\nabla n\rangle$ imaginary.
+\end{deriv}
+
 \textbf{Analogy with Aharonov--Bohm.} A charge circling a flux tube picks up $e\Phi/\hbar$ even where $\BB=0$. In the Berry case, $\bm{\mathcal A}$ plays the role of the vector potential and $\Omega$ of the magnetic field, both living in parameter space.
 
 \fig{
@@ -52,6 +64,21 @@ Two-level bands, $H=\bm d(\kk)\cdot\bm\sigma$:
 So $C$ is the number of times $\hat{\bm d}(\kk)$ wraps the sphere. Count it by the signed preimages of one point, e.g.\ the north pole.
 \end{formula}
 
+\begin{deriv}{curvature without derivatives of states}
+Differentiate $H|n\rangle=E_n|n\rangle$ and project on $\langle m|$ ($m\ne n$):
+\[
+\langle m|\nabla n\rangle=\frac{\langle m|\nabla H|n\rangle}{E_n-E_m}.
+\]
+Insert a complete set into
+\[
+\Omega=i\big(\langle\partial_xn|\partial_yn\rangle-\langle\partial_yn|\partial_xn\rangle\big).
+\]
+The $m=n$ terms cancel, leaving the sum-over-states formula
+\[
+\Omega_n=i\sum_{m\ne n}\frac{\langle n|\partial_xH|m\rangle\langle m|\partial_yH|n\rangle-(x\leftrightarrow y)}{(E_n-E_m)^2}.
+\]
+\end{deriv}
+
 \textbf{Why an integer.} The BZ is a closed surface (a torus). Covering it with patches, the gauge mismatch along the seams must wind by $2\pi\times$integer. This is the same reason Dirac monopole charges are quantised. $C\ne0$ means there is no smooth global gauge.
 
 \subsection{Anomalous velocity and the Hall effect}
@@ -69,6 +96,17 @@ For filled bands the group-velocity term integrates to zero, so
 \sigma_{xy}=\frac{e^2}{h}\sum_{\text{filled}}C_n .
 \]
 \end{formula}
+\begin{deriv}{Hall current of a filled band}
+\[
+\bm j=-e\int\frac{d^2k}{(2\pi)^2}f\,\dot{\bm r},\qquad \dot\kk=-e\EE/\hbar .
+\]
+The group-velocity term is a total derivative of the periodic $\varepsilon(\kk)$, so it integrates to zero. The anomalous term gives
+\[
+\bm j=-\frac{e^2}{\hbar}\EE\times\hat z\int\frac{d^2k}{(2\pi)^2}\Omega=\frac{e^2}{h}C\ \hat z\times\EE ,
+\]
+using $\int\Omega=2\pi C$.
+\end{deriv}
+
 The integer quantum Hall effect is the special case where the Landau levels are Chern bands, each with $C=1$.
 
 \begin{fact}[Symmetry]
@@ -105,6 +143,16 @@ $H=v(k_x\sigma_x+k_y\sigma_y)+m\sigma_z$, with $\varepsilon=\sqrt{v^2k^2+m^2}$:
 \]
 In the gap this is $\frac{e^2}{2h}\operatorname{sgn}m$, independent of $v$.
 \end{formula}
+\begin{deriv}{flux of a massive Dirac cone}
+Here $\hat{\bm d}=(vk_x,vk_y,m)/\varepsilon$. The wrapping formula gives $\Omega_-=\frac{mv^2}{2\varepsilon^3}$. With $\varepsilon\,d\varepsilon=v^2k\,dk$,
+\[
+\int\Omega_-\,d^2k=2\pi\int_{|m|}^\infty\frac{m}{2\varepsilon^2}\,d\varepsilon=\pi\operatorname{sgn}m .
+\]
+Geometrically, $\hat{\bm d}$ sweeps from the pole ($k=0$) to the equator ($k\to\infty$): a hemisphere of solid angle $2\pi$, half of which is the Berry flux.
+
+With $E_F$ in the upper band, the occupied curvature is (lower band) $-$ (upper band within $k_F$), which cuts the integral off at $\varepsilon=E_F$ and gives $m/E_F$.
+\end{deriv}
+
 \textbf{Why a half.} The continuum $\hat{\bm d}$ covers only one hemisphere. A lattice model must close the sphere, so Dirac points come in groups whose halves add up to an integer.
 
 \textbf{Graphene valleys.}
@@ -175,6 +223,16 @@ E=\operatorname{sgn}(m_+)\,vk_y .
 Only the asymptotic signs of $m$ matter, not its profile.
 \end{formula}
 
+\begin{deriv}{Jackiw--Rebbi}
+1D zero mode: $(-iv\sigma_x\partial_x+m\sigma_z)\psi=0$. Multiply by $i\sigma_x$ and use $\sigma_x\sigma_z=-i\sigma_y$:
+\[
+(v\partial_x+m(x)\sigma_y)\psi=0 .
+\]
+The spinor and spatial parts separate: $\psi=\chi f(x)$ with $\sigma_y\chi=\lambda\chi$, so $vf'=-\lambda mf$. Decay at both ends needs $\lambda m(x)>0$ as $x\to+\infty$ and $<0$ as $x\to-\infty$, so $m$ must change sign.
+
+2D: $(H_{1D}+vk_y\sigma_y)\,e^{ik_yy}\psi_0=\lambda vk_y\,e^{ik_yy}\psi_0$.
+\end{deriv}
+
 \subsection{One dimension: Zak phase and polarisation}
 
 In 1D the BZ is a circle, so a band's Berry phase around it (the Zak phase) is a gauge-invariant number mod $2\pi$.
@@ -189,6 +247,17 @@ In 1D the BZ is a circle, so a band's Berry phase around it (the Zak phase) is a
 P=\frac{e\gamma}{2\pi}\pmod e .
 \]
 \end{formula}
+\begin{deriv}{Wannier centre}
+With $\psi_k=e^{ikx}u_k$, the key identity is
+\[
+x\psi_k=-i\partial_k\psi_k+e^{ikx}\,i\partial_ku_k .
+\]
+In $\langle w_0|x|w_0\rangle$ with $w_0=\frac{a}{2\pi}\int dk\,\psi_k$, the first term is a total derivative and vanishes in a periodic gauge. In the second, the $x$-integral of $e^{i(k-k')x}\times$(a periodic function) gives $\frac{2\pi}{a}\delta(k-k')$. Hence
+\[
+\langle x\rangle=\frac a{2\pi}\int dk\,\langle u_k|i\partial_ku_k\rangle=\frac{a\gamma}{2\pi}.
+\]
+\end{deriv}
+
 The Zak phase is the Wannier centre, so polarisation is the charge's position within the cell. Only changes $\Delta P$ are physical. Bound charge collects where $P$ changes: $\rho_b=-dP/dx$.
 
 \fig{
@@ -218,6 +287,17 @@ H(k)=\begin{pmatrix}0&t_1+t_2e^{-ik}\\t_1+t_2e^{ik}&0\end{pmatrix},\qquad \gamma
 \]
 $W$ is the winding of $t_1+t_2e^{ik}$ around 0.
 \end{formula}
+
+\begin{deriv}{SSH Zak phase}
+With $\phi=\arg(t_1+t_2e^{ik})$, the lower band is $|u_-\rangle=\frac1{\sqrt2}(-e^{-i\phi},1)^T$, so
+\[
+\langle u_-|\partial_ku_-\rangle=-\tfrac i2\phi'(k),
+\]
+\[
+\gamma=\tfrac12\big[\phi(\pi)-\phi(-\pi)\big]=\tfrac12\cdot2\pi W .
+\]
+End state: on the A sublattice at $E=0$, the $B_n$ row requires $t_1c_n+t_2c_{n+1}=0$, so $c_n\propto(-t_1/t_2)^n$.
+\end{deriv}
 \begin{itemize}
 \item Chiral symmetry $\{H,\sigma_z\}=0$ pins $\bm d$ to a plane, which quantises $\gamma\in\{0,\pi\}$.
 \item When $W=1$, an open chain has $E=0$ end states living on one sublattice, decaying as $(-t_1/t_2)^n$.
