@@ -8,7 +8,7 @@ A collection of LaTeX physics notes organized by subject. Each subject lives in 
 
 Subject directories: `thermo-stat-mech/`, `class-mech/`, `electro/`, `methods/`, `waves/`, `solid-state/`, `circuits/`, `quantum/`
 
-`formula_sheet/` is not a subject: it holds the 8.511 Theory of Solids exam formula sheet, a single `main.tex` using the `article` class with the shared preamble (compact local `\geometry`/`\tcbset` spacing), built to `8511-formula-sheet.pdf`.
+`formula_sheet/` is not a subject: it holds the 8.511 Theory of Solids exam review, `main.tex` using the `article` class with the shared preamble (two-column condensed notes in `notes_*.tex`, compact local `\geometry`/`\tcbset` spacing), built to `8511-formula-sheet.pdf`. Part II (`homework.tex`) splices in the problem-set statements and handwritten solutions from `formula_sheet/homework/*.pdf`; those PDFs are git-ignored, so Part II is only built when they are present locally.
 
 ## Build Commands
 

@@ -1,0 +1,149 @@
+%=====================================================================
+\section{Lattice Vibrations}
+
+\subsection{The harmonic chain}
+
+Expand the crystal energy to second order in the displacements $u$. Newton's law becomes linear, so the normal modes are plane waves $u_n\propto e^{i(kna-\omega t)}$, labelled by $\kk$ in the BZ. Shifting $k$ by $2\pi/a$ gives the same pattern of atomic displacements, which is why $k$ lives in the BZ.
+
+\fig{
+\begin{tikzpicture}[scale=0.8,
+  spring/.style={decorate,decoration={coil,aspect=0.5,segment length=2.2mm,amplitude=1.6mm}}]
+  \foreach \x in {0,1.6,3.2,4.8} \shade[ball color=c1!60] (\x,0) circle (0.22);
+  \foreach \x in {0,1.6,3.2} \draw[spring] (\x+0.22,0)--(\x+1.38,0);
+  \draw[|-|] (0,-0.5)--node[below,font=\scriptsize]{$a$}(1.6,-0.5);
+  \node[font=\scriptsize] at (2.4,0.45) {$K$};
+  \node[font=\scriptsize] at (3.2,-0.45) {$m$};
+\end{tikzpicture}
+}{Monatomic chain: masses $m$ joined by springs $K$.}
+
+\begin{formula}[Monatomic chain]
+\[
+\omega=2\sqrt{\frac Km}\left|\sin\frac{ka}2\right|,\qquad v_s=a\sqrt{\frac Km}.
+\]
+Near $k=0$ the dispersion is linear (sound). At the zone edge $v_g=0$, a standing wave.
+\end{formula}
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.3cm,xmin=-1,xmax=1,ymin=0,ymax=2.3,
+  xtick={-1,0,1},xticklabels={$-\pi/a$,$0$,$\pi/a$},ytick=\empty,ylabel={$\omega$},axis lines=left,legend style={font=\scriptsize,draw=none,at={(0.5,1.02)},anchor=south,legend columns=2}]
+ \addplot[c1,thick,domain=-1:1,samples=80]{2*abs(sin(deg(pi*x/2)))};
+ \addlegendentry{monatomic}
+ % diatomic m1=1,m2=2,K=1 (cell 2a folded) shown on same axis in reduced zone
+ \addplot[c2,thick,domain=-1:1,samples=80]{sqrt(1.5+sqrt(2.25-2*sin(deg(pi*x/2))^2))};
+ \addlegendentry{diatomic}
+ \addplot[c2,thick,domain=-1:1,samples=80,forget plot]{sqrt(1.5-sqrt(2.25-2*sin(deg(pi*x/2))^2))};
+ \node[c2,font=\scriptsize] at (axis cs:0,1.95) {optical};
+ \node[c2,font=\scriptsize] at (axis cs:0.62,0.45) {acoustic};
+ \draw[<->,c2] (axis cs:0.93,1.02)--node[left,font=\scriptsize]{gap}(axis cs:0.93,1.38);
+\end{axis}
+\end{tikzpicture}
+}{A two-atom basis gives two branches: acoustic (atoms in phase) and optical (out of phase), with a gap at the zone edge.}
+
+\begin{formula}[Diatomic chain]
+\[
+\omega_\pm^2=K\mu^{-1}\pm K\sqrt{\mu^{-2}-\frac{4\sin^2(ka/2)}{m_1m_2}},
+\]
+where $\mu^{-1}=1/m_1+1/m_2$. At the zone edge the branches sit at $\sqrt{2K/m_{\text{heavy}}}$ and $\sqrt{2K/m_{\text{light}}}$.
+\end{formula}
+
+\textbf{3D counting.} With $p$ atoms per cell there are $3p$ branches: 3 acoustic (one longitudinal, two transverse) and $3p-3$ optical, giving $3pN$ modes in total.
+
+\textbf{Detecting phonons.} In light (Raman) scattering, a photon creates a phonon (Stokes, $h\nu'=h\nu-\Delta E$) or absorbs one (anti-Stokes, $h\nu'=h\nu+\Delta E$). The lines come in pairs, and absorbing needs a thermally present phonon, so
+\[
+\frac{I_{\text{anti-Stokes}}}{I_{\text{Stokes}}}=e^{-\Delta E/\kB T}.
+\]
+
+\subsection{Phonons as bosons}
+
+Each normal mode is a harmonic oscillator. Its quanta, phonons, obey Bose statistics with zero chemical potential:
+\begin{formula}
+\[
+\langle n\rangle=\frac1{e^{\hbar\omega/\kB T}-1},
+\]
+\[
+U=\int d\omega\,g(\omega)\,\hbar\omega\big(\langle n\rangle+\tfrac12\big).
+\]
+\[
+g_s(\omega)=\frac V{(2\pi)^3}\oint\frac{dS_\omega}{|\nabla_{\kk}\omega|}\quad(\text{per branch}).
+\]
+\end{formula}
+Only modes with $\hbar\omega\lesssim\kB T$ are thermally active. At low $T$ these are the long-wavelength acoustic modes, which is why the low-$T$ behaviour is universal.
+
+\subsection{Einstein vs.\ Debye}
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.6cm,xmin=0,xmax=1.5,ymin=0,ymax=1.08,
+  xlabel={$T/\theta$},ylabel={$C/3N\kB$},axis lines=left,legend pos=south east,legend style={font=\scriptsize,draw=none}]
+ \addplot[c1,thick] coordinates {(0.000,0) (0.020,0.0006) (0.040,0.0050) (0.060,0.0168) (0.080,0.0397) (0.100,0.0758) (0.120,0.1244) (0.140,0.1821) (0.160,0.2445) (0.180,0.3076) (0.200,0.3686) (0.220,0.4259) (0.240,0.4786) (0.260,0.5263) (0.280,0.5693) (0.300,0.6077) (0.350,0.6866) (0.455,0.7943) (0.559,0.8567) (0.664,0.8951) (0.768,0.9201) (0.873,0.9373) (0.977,0.9495) (1.082,0.9585) (1.186,0.9654) (1.291,0.9706) (1.395,0.9748) (1.500,0.9781)};
+ \addlegendentry{Debye}
+ \addplot[c2,thick,dashed,domain=0.03:1.5,samples=100]{(1/x)^2*exp(1/x)/(exp(1/x)-1)^2};
+ \addlegendentry{Einstein}
+ \addplot[gray,dotted,thick,domain=0:0.22]{(4*pi^4/5)*x^3};
+ \addlegendentry{$T^3$ law}
+\end{axis}
+\end{tikzpicture}
+}{Both reach Dulong--Petit $3N\kB$ at high $T$. At low $T$, Einstein is exponentially small (gapped), while Debye gives $T^3$ (gapless acoustic modes).}
+
+\begin{formula}[Einstein]
+All $3N$ modes are at one frequency $\omega_E$:
+\[
+C=3N\kB\frac{x^2e^x}{(e^x-1)^2},\qquad x=\frac{\theta_E}{T}.
+\]
+This is a good model for optical branches.
+\end{formula}
+
+\begin{formula}[Debye]
+Use $\omega=vk$ up to $k_D=(6\pi^2n)^{1/3}$, which conserves the number of modes. Then
+\[
+g(\omega)=\frac{3V\omega^2}{2\pi^2v^3},\qquad \frac{3}{v^3}=\frac{1}{v_L^3}+\frac{2}{v_T^3},
+\]
+\[
+C=9N\kB\Big(\frac{T}{\theta_D}\Big)^3\!\!\int_0^{\theta_D/T}\!\!\frac{x^4e^x}{(e^x-1)^2}dx
+\]
+\[
+\xrightarrow{T\ll\theta_D}\ \frac{12\pi^4}{5}N\kB\Big(\frac{T}{\theta_D}\Big)^3 .
+\]
+\end{formula}
+
+\textbf{Dimension counting.} A gapless mode with $\omega\propto k^s$ in $d$ dimensions has $g\propto\omega^{d/s-1}$ and gives $C\propto T^{d/s}$:
+\begin{itemize}
+\item phonons ($s=1$): $C\propto T^d$;
+\item ferromagnetic magnons ($s=2$): $C\propto T^{d/2}$.
+\end{itemize}
+
+%=====================================================================
+\section{Magnetism and Spin Waves}
+
+In a Heisenberg ferromagnet,
+\[
+H=-J\sum_{\langle ij\rangle}\bm S_i\cdot\bm S_j\qquad(J>0),
+\]
+the ground state has all spins aligned. The lowest excitations are not single flipped spins: a single flip is spread coherently over the lattice as a spin wave.
+
+\fig{
+\begin{tikzpicture}[scale=0.62]
+  \draw[gray] (-0.3,0)--(9.9,0);
+  \foreach \i in {0,...,9} {
+    \pgfmathsetmacro{\ang}{36*\i}
+    \pgfmathsetmacro{\dx}{0.35*cos(\ang)}
+    \draw[-{Stealth},thick,c1] (1.07*\i,0)--++(\dx,1.2);
+    \draw[dashed,gray!70] (1.07*\i,1.2) ellipse (0.35 and 0.1);
+  }
+\end{tikzpicture}
+}{A magnon: each spin precesses about $\hat z$ with a phase advancing along the chain. One magnon lowers $S^z_{\text{tot}}$ by 1.}
+
+\begin{formula}[Magnon dispersion]
+\[
+\hbar\omega_{\kk}=2JS\sum_{\bm\delta}\big(1-\cos\kk\cdot\bm\delta\big)\approx JS\sum_{\bm\delta}(\kk\cdot\bm\delta)^2 .
+\]
+\end{formula}
+
+\textbf{Consequences of $\omega\propto k^2$.}
+\begin{itemize}
+\item $C\propto T^{3/2}$ and $\Delta M/M\propto T^{3/2}$ in 3D (Bloch law).
+\item In $d\le2$ the number of thermal magnons, $\int d^dk\,(e^{Dk^2/\kB T}-1)^{-1}$, diverges. Thermal fluctuations destroy order at any $T>0$ (Mermin--Wagner).
+\item Antiferromagnetic magnons are linear, $\omega\propto k$, so they behave like phonons with $C\propto T^d$.
+\end{itemize}
+Both phonons and magnons are Goldstone modes. They are gapless because they are slow twists of a broken continuous symmetry: translation for phonons, spin rotation for magnons.
