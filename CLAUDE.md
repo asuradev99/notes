@@ -8,6 +8,8 @@ A collection of LaTeX physics notes organized by subject. Each subject lives in 
 
 Subject directories: `thermo-stat-mech/`, `class-mech/`, `electro/`, `methods/`, `waves/`, `solid-state/`, `circuits/`, `quantum/`
 
+`formula_sheet/` is not a subject: it holds the 8.511 Theory of Solids exam formula sheet, a single `main.tex` using the `article` class with the shared preamble (compact local `\geometry`/`\tcbset` spacing), built to `8511-formula-sheet.pdf`.
+
 ## Build Commands
 
 Run from within the subject directory:
@@ -27,6 +29,7 @@ Each directory has a `.latexmkrc` that sets `$jobname` for a descriptive PDF nam
 - `solid-state/` → `solid-state-physics.pdf`
 - `circuits/` → `circuits.pdf`
 - `quantum/` → `quantum-mechanics.pdf`
+- `formula_sheet/` → `8511-formula-sheet.pdf`
 
 ## Document Structure
 
