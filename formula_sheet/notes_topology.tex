@@ -1,0 +1,311 @@
+%=====================================================================
+\section{Berry Phase and Topological Bands}\label{sec:topo}
+
+\textbf{Sign conventions vary between sources.} The signs here follow PS9--PS11.
+
+\subsection{Berry phase}
+
+Change the parameters $\bm\lambda$ of $H(\bm\lambda)$ slowly around a loop. The adiabatic theorem says the state stays in the instantaneous eigenstate $|n(\bm\lambda)\rangle$. Besides the dynamical phase, it picks up a \emph{geometric} phase that depends only on the path.
+
+\begin{formula}
+\[
+\bm{\mathcal A}_n=i\langle n|\nabla_{\bm\lambda}n\rangle,\qquad \Omega=\nabla\times\bm{\mathcal A},
+\]
+\[
+\gamma_n=\oint\bm{\mathcal A}_n\cdot d\bm\lambda=\int\Omega_n\,dS.
+\]
+Under a gauge change $|n\rangle\to e^{i\chi}|n\rangle$, $\bm{\mathcal A}\to\bm{\mathcal A}-\nabla\chi$. So $\gamma$ is gauge invariant mod $2\pi$ on closed loops, and $\Omega$ is fully gauge invariant.
+\end{formula}
+
+\begin{deriv}{adiabatic phase}
+Write $|\psi(t)\rangle=\sum_mc_m(t)\,e^{-\frac i\hbar\int^tE_m}|m(t)\rangle$ and insert it into the Schr\"odinger equation. Projecting on $\langle n|$:
+\[
+\dot c_n=-c_n\langle n|\dot n\rangle-\sum_{m\ne n}c_m\langle n|\dot m\rangle e^{-\frac i\hbar\int(E_m-E_n)} .
+\]
+For slow changes the $m\ne n$ terms oscillate rapidly and average out (adiabatic theorem). That leaves
+\[
+c_n=e^{i\gamma_n},\qquad \gamma_n=i\int\langle n|\dot n\rangle\,dt=\int\bm{\mathcal A}_n\cdot d\bm\lambda .
+\]
+$\bm{\mathcal A}$ is real because $\langle n|n\rangle=1$ makes $\langle n|\nabla n\rangle$ imaginary.
+\end{deriv}
+
+\textbf{Analogy with Aharonov--Bohm.} A charge circling a flux tube picks up $e\Phi/\hbar$ even where $\BB=0$. In the Berry case, $\bm{\mathcal A}$ plays the role of the vector potential and $\Omega$ of the magnetic field, both living in parameter space.
+
+\fig{
+\begin{tikzpicture}[scale=1.25]
+  \fill[c1!15] (-0.6,0.8) arc (180:360:0.6 and 0.15) arc (53.13:126.87:1) -- cycle;
+  \draw[thick] (0,0) circle (1);
+  \draw[gray,dashed] (1,0) arc (0:180:1 and 0.25);
+  \draw[gray] (-1,0) arc (180:360:1 and 0.25);
+  \draw[c1,dashed] (0.6,0.8) arc (0:180:0.6 and 0.15);
+  \draw[c1,thick,-{Stealth}] (-0.6,0.8) arc (180:360:0.6 and 0.15);
+  \draw[-{Stealth},c2,thick] (0,0)--(0.6,0.75) node[right,font=\scriptsize]{$\hat{\bm d}$};
+  \fill (0,0) circle (1.2pt);
+  \node[c1,font=\scriptsize] at (0,1.2) {solid angle $\Omega_{\text{s}}$};
+  \node[font=\scriptsize] at (2.0,0) {$\gamma_\mp=\pm\tfrac12\Omega_{\text{s}}$};
+\end{tikzpicture}
+}{For $H=\bm d\cdot\bm\sigma$, the Berry phase is half the solid angle swept by $\hat{\bm d}$. The degeneracy at $\bm d=0$ acts as a monopole of strength $\tfrac12$. No single smooth gauge covers the whole sphere: the Dirac-string obstruction.}
+
+\subsection{Bloch bands: connection, curvature, Chern number}
+
+For Bloch bands the parameter is $\kk$ and the states are $|u_{n\kk}\rangle$. (Not $\psi_{n\kk}$: Bloch states at different $\kk$ are orthogonal.)
+
+\begin{formula}
+\[
+\bm{\mathcal A}_n(\kk)=i\langle u_{n\kk}|\nabla_{\kk}u_{n\kk}\rangle,
+\]
+\[
+C_n=\frac1{2\pi}\int_{\BZ}\Omega_n\,d^2k\in\mathbb Z .
+\]
+Two-level bands, $H=\bm d(\kk)\cdot\bm\sigma$:
+\[
+\Omega_\mp=\pm\tfrac12\,\hat{\bm d}\cdot\big(\partial_{k_x}\hat{\bm d}\times\partial_{k_y}\hat{\bm d}\big).
+\]
+So $C$ is the number of times $\hat{\bm d}(\kk)$ wraps the sphere. Count it by the signed preimages of one point, e.g.\ the north pole.
+\end{formula}
+
+\begin{deriv}{curvature without derivatives of states}
+Differentiate $H|n\rangle=E_n|n\rangle$ and project on $\langle m|$ ($m\ne n$):
+\[
+\langle m|\nabla n\rangle=\frac{\langle m|\nabla H|n\rangle}{E_n-E_m}.
+\]
+Insert a complete set into
+\[
+\Omega=i\big(\langle\partial_xn|\partial_yn\rangle-\langle\partial_yn|\partial_xn\rangle\big).
+\]
+The $m=n$ terms cancel, leaving the sum-over-states formula
+\[
+\Omega_n=i\sum_{m\ne n}\frac{\langle n|\partial_xH|m\rangle\langle m|\partial_yH|n\rangle-(x\leftrightarrow y)}{(E_n-E_m)^2}.
+\]
+\end{deriv}
+
+\textbf{Why an integer.} The BZ is a closed surface (a torus). Covering it with patches, the gauge mismatch along the seams must wind by $2\pi\times$integer. This is the same reason Dirac monopole charges are quantised. $C\ne0$ means there is no smooth global gauge.
+
+\subsection{Anomalous velocity and the Hall effect}
+
+\begin{formula}
+Berry curvature adds a transverse term to the velocity:
+\[
+\dot{\bm r}=\frac1\hbar\nabla_{\kk}\varepsilon-\dot\kk\times\bm\Omega,
+\]
+\[
+\sigma_{xy}=\frac{e^2}{\hbar}\int\!\frac{d^2k}{(2\pi)^2}f(\kk)\,\Omega(\kk).
+\]
+For filled bands the group-velocity term integrates to zero, so
+\[
+\sigma_{xy}=\frac{e^2}{h}\sum_{\text{filled}}C_n .
+\]
+\end{formula}
+\begin{deriv}{Hall current of a filled band}
+\[
+\bm j=-e\int\frac{d^2k}{(2\pi)^2}f\,\dot{\bm r},\qquad \dot\kk=-e\EE/\hbar .
+\]
+The group-velocity term is a total derivative of the periodic $\varepsilon(\kk)$, so it integrates to zero. The anomalous term gives
+\[
+\bm j=-\frac{e^2}{\hbar}\EE\times\hat z\int\frac{d^2k}{(2\pi)^2}\Omega=\frac{e^2}{h}C\ \hat z\times\EE ,
+\]
+using $\int\Omega=2\pi C$.
+\end{deriv}
+
+The integer quantum Hall effect is the special case where the Landau levels are Chern bands, each with $C=1$.
+
+\begin{fact}[Symmetry]
+Time reversal: $\Omega(-\kk)=-\Omega(\kk)$, so $C=0$. Inversion: $\Omega(-\kk)=+\Omega(\kk)$. With both, $\Omega\equiv0$ (spinless).
+
+A nonzero Chern number therefore requires broken time reversal (a magnetic field, magnetisation, or Haldane flux). Inversion breaking alone gives only valley-resolved curvature.
+\end{fact}
+
+\subsection{Massive Dirac fermions}
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.3cm,xmin=-2,xmax=2,ymin=-2.1,ymax=2.1,axis lines=middle,ticks=none,xlabel={$k$},xlabel style={anchor=north west}]
+ \addplot[c1,thick,domain=-2:2,samples=60]{sqrt(x^2+0.25)};
+ \addplot[c1,thick,domain=-2:2,samples=60]{-sqrt(x^2+0.25)};
+ \addplot[c2,thick,fill=c2!20,domain=-2:2,samples=100]{1.6*0.125/(x^2+0.25)^(1.5)} \closedcycle;
+ \node[c1,font=\scriptsize] at (axis cs:1.5,1.95) {$\pm\varepsilon(k)$};
+ \node[c2,font=\scriptsize] at (axis cs:0.95,0.95) {$\Omega(k)$};
+ \draw[<->] (axis cs:-0.45,0.5)--node[above,font=\scriptsize,pos=0.2]{$2|m|$}(axis cs:-0.45,-0.5);
+\end{axis}
+\end{tikzpicture}
+}{A massive Dirac cone. The Berry curvature is concentrated within $k\lesssim|m|/v$ of the gap minimum.}
+
+\begin{formula}
+$H=v(k_x\sigma_x+k_y\sigma_y)+m\sigma_z$, with $\varepsilon=\sqrt{v^2k^2+m^2}$:
+\[
+\Omega_\mp=\pm\frac{mv^2}{2\varepsilon^3},
+\]
+\[
+\int\Omega_-\,d^2k=\pi\operatorname{sgn}m\ \Rightarrow\ C=\tfrac12\operatorname{sgn}m.
+\]
+\[
+\sigma_{xy}=\frac{e^2}{2h}\frac{m}{\max(|m|,|E_F|)}.
+\]
+In the gap this is $\frac{e^2}{2h}\operatorname{sgn}m$, independent of $v$.
+\end{formula}
+\begin{deriv}{flux of a massive Dirac cone}
+Here $\hat{\bm d}=(vk_x,vk_y,m)/\varepsilon$. The wrapping formula gives $\Omega_-=\frac{mv^2}{2\varepsilon^3}$. With $\varepsilon\,d\varepsilon=v^2k\,dk$,
+\[
+\int\Omega_-\,d^2k=2\pi\int_{|m|}^\infty\frac{m}{2\varepsilon^2}\,d\varepsilon=\pi\operatorname{sgn}m .
+\]
+Geometrically, $\hat{\bm d}$ sweeps from the pole ($k=0$) to the equator ($k\to\infty$): a hemisphere of solid angle $2\pi$, half of which is the Berry flux.
+
+With $E_F$ in the upper band, the occupied curvature is (lower band) $-$ (upper band within $k_F$), which cuts the integral off at $\varepsilon=E_F$ and gives $m/E_F$.
+\end{deriv}
+
+\textbf{Why a half.} The continuum $\hat{\bm d}$ covers only one hemisphere. A lattice model must close the sphere, so Dirac points come in groups whose halves add up to an integer.
+
+\textbf{Graphene valleys.}
+\[
+C=\tfrac12\big(\operatorname{sgn}M_K-\operatorname{sgn}M_{K'}\big),
+\]
+where the opposite chirality at $K'$ flips the sign of its contribution.
+\begin{itemize}
+\item A sublattice (inversion-breaking) mass has equal signs at $K$ and $K'$, so $C=0$.
+\item Haldane's time-reversal-breaking flux gives opposite signs, so $|C|=1$. This is a quantum Hall state with no net magnetic field.
+\end{itemize}
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=0.85\linewidth,height=4cm,xmin=-3.14,xmax=3.14,ymin=-1.15,ymax=1.15,axis lines=left,
+  xtick={-3.14,0,3.14},xticklabels={$-\pi$,$0$,$\pi$},ytick={-1,0,1},xlabel={$\phi$},ylabel={$M/3\sqrt3t_2$}]
+ \addplot[fill=c1!25,draw=c1,domain=0:3.14,samples=60]{sin(deg(x))} \closedcycle;
+ \addplot[fill=c2!25,draw=c2,domain=-3.14:0,samples=60]{sin(deg(x))} \closedcycle;
+ \addplot[fill=c1!25,draw=c1,domain=0:3.14,samples=60]{-sin(deg(x))} \closedcycle;
+ \addplot[fill=c2!25,draw=c2,domain=-3.14:0,samples=60]{-sin(deg(x))} \closedcycle;
+ \node[font=\scriptsize] at (axis cs:1.57,0) {$C=+1$};
+ \node[font=\scriptsize] at (axis cs:-1.57,0) {$C=-1$};
+ \node[font=\scriptsize] at (axis cs:0,0.9) {$C=0$};
+\end{axis}
+\end{tikzpicture}
+}{Haldane phase diagram ($t_2>0$). $C=\operatorname{sgn}(t_2\sin\phi)$ when $|M|<3\sqrt3|t_2\sin\phi|$. The boundaries are where a valley gap closes.}
+
+\subsection{Edges: bulk--boundary correspondence}
+
+The Chern number cannot change without the gap closing. At an interface between regions with different $C$, the gap must therefore close somewhere, and gapless modes appear, bound to the edge:
+\begin{formula}
+\[
+N_R-N_L=\Delta C .
+\]
+Each chiral mode carries $e^2/h$ and cannot backscatter.
+\end{formula}
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=0.52\linewidth,height=3.8cm,xmin=-3,xmax=3,ymin=-1.3,ymax=1.3,axis lines=middle,ticks=none,xlabel={$x$},title={\scriptsize mass kink},title style={yshift=-5pt}]
+ \addplot[c1,thick,domain=-3:3,samples=60]{tanh(x)};
+ \addplot[c2,thick,fill=c2!20,domain=-3:3,samples=60]{0.9/cosh(x)} \closedcycle;
+ \node[c1,font=\scriptsize] at (axis cs:2,0.75) {$m(x)$};
+ \node[c2,font=\scriptsize] at (axis cs:-1.9,0.5) {$|\psi|$};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=0.52\linewidth,height=3.8cm,xmin=-1.5,xmax=1.5,ymin=-1.6,ymax=1.6,axis lines=middle,ticks=none,xlabel={$k_y$},title={\scriptsize spectrum},title style={yshift=-5pt}]
+ \addplot[c1,thick,domain=-1.5:1.5,samples=40]{sqrt(x^2+0.8)};
+ \addplot[c1,thick,domain=-1.5:1.5,samples=40]{-sqrt(x^2+0.8)};
+ \addplot[c2,very thick,domain=-1.3:1.3]{x};
+\end{axis}
+\end{tikzpicture}
+}{Jackiw--Rebbi: a sign change in the mass binds a mode, which disperses one way only across the bulk gap.}
+
+\begin{formula}[Jackiw--Rebbi]
+$H=v(k_x\sigma_x+k_y\sigma_y)+m(x)\sigma_z$, with $k_x\to-i\partial_x$:
+\[
+\psi=e^{ik_yy}\chi\,e^{-\frac\lambda v\int_0^xm\,dx'},
+\]
+\[
+\sigma_y\chi=\lambda\chi,\qquad \lambda=\operatorname{sgn}m_+ .
+\]
+It is normalisable if and only if $\operatorname{sgn}m_+=-\operatorname{sgn}m_-$, and then
+\[
+E=\operatorname{sgn}(m_+)\,vk_y .
+\]
+Only the asymptotic signs of $m$ matter, not its profile.
+\end{formula}
+
+\begin{deriv}{Jackiw--Rebbi}
+1D zero mode: $(-iv\sigma_x\partial_x+m\sigma_z)\psi=0$. Multiply by $i\sigma_x$ and use $\sigma_x\sigma_z=-i\sigma_y$:
+\[
+(v\partial_x+m(x)\sigma_y)\psi=0 .
+\]
+The spinor and spatial parts separate: $\psi=\chi f(x)$ with $\sigma_y\chi=\lambda\chi$, so $vf'=-\lambda mf$. Decay at both ends needs $\lambda m(x)>0$ as $x\to+\infty$ and $<0$ as $x\to-\infty$, so $m$ must change sign.
+
+2D: $(H_{1D}+vk_y\sigma_y)\,e^{ik_yy}\psi_0=\lambda vk_y\,e^{ik_yy}\psi_0$.
+\end{deriv}
+
+\subsection{One dimension: Zak phase and polarisation}
+
+In 1D the BZ is a circle, so a band's Berry phase around it (the Zak phase) is a gauge-invariant number mod $2\pi$.
+\begin{formula}
+\[
+\gamma=i\!\int_{-\pi/a}^{\pi/a}\!\langle u_k|\partial_ku_k\rangle dk,
+\]
+\[
+\frac{\gamma}{2\pi}a=\langle w_0|\hat x|w_0\rangle,
+\]
+\[
+P=\frac{e\gamma}{2\pi}\pmod e .
+\]
+\end{formula}
+\begin{deriv}{Wannier centre}
+With $\psi_k=e^{ikx}u_k$, the key identity is
+\[
+x\psi_k=-i\partial_k\psi_k+e^{ikx}\,i\partial_ku_k .
+\]
+In $\langle w_0|x|w_0\rangle$ with $w_0=\frac{a}{2\pi}\int dk\,\psi_k$, the first term is a total derivative and vanishes in a periodic gauge. In the second, the $x$-integral of $e^{i(k-k')x}\times$(a periodic function) gives $\frac{2\pi}{a}\delta(k-k')$. Hence
+\[
+\langle x\rangle=\frac a{2\pi}\int dk\,\langle u_k|i\partial_ku_k\rangle=\frac{a\gamma}{2\pi}.
+\]
+\end{deriv}
+
+The Zak phase is the Wannier centre, so polarisation is the charge's position within the cell. Only changes $\Delta P$ are physical. Bound charge collects where $P$ changes: $\rho_b=-dP/dx$.
+
+\fig{
+\begin{tikzpicture}[scale=0.62]
+  \foreach \i in {0,...,3} {
+     \fill[c1] (2*\i,0) circle (3.5pt); \fill[c2] (2*\i+0.8,0) circle (3.5pt);
+     \draw[very thick] (2*\i,0)--(2*\i+0.8,0);
+     \ifnum\i<3 \draw[thin,dashed] (2*\i+0.8,0)--(2*\i+2,0); \fi}
+  \node[font=\scriptsize] at (0.4,0.4) {$t_1$};
+  \node[font=\scriptsize] at (1.4,0.4) {$t_2$};
+  \begin{scope}[shift={(8.4,0)}]
+   \draw[->] (-0.2,0)--(2.4,0); \draw[->] (0,-1)--(0,1);
+   \draw[c1,thick] (1.3,0) circle (0.6);
+   \node[font=\scriptsize] at (1.3,-1.1) {$W=0$};
+  \end{scope}
+  \begin{scope}[shift={(11.6,0)}]
+   \draw[->] (-1.1,0)--(1.4,0); \draw[->] (0,-1)--(0,1);
+   \draw[c2,thick] (0.3,0) circle (0.75);
+   \node[font=\scriptsize] at (0.3,-1.1) {$W=1$};
+  \end{scope}
+\end{tikzpicture}
+}{SSH chain. The loop $t_1+t_2e^{ik}$ either excludes the origin ($|t_1|>|t_2|$) or winds around it ($|t_2|>|t_1|$).}
+
+\begin{formula}[SSH]
+\[
+H(k)=\begin{pmatrix}0&t_1+t_2e^{-ik}\\t_1+t_2e^{ik}&0\end{pmatrix},\qquad \gamma=\pi W .
+\]
+$W$ is the winding of $t_1+t_2e^{ik}$ around 0.
+\end{formula}
+
+\begin{deriv}{SSH Zak phase}
+With $\phi=\arg(t_1+t_2e^{ik})$, the lower band is $|u_-\rangle=\frac1{\sqrt2}(-e^{-i\phi},1)^T$, so
+\[
+\langle u_-|\partial_ku_-\rangle=-\tfrac i2\phi'(k),
+\]
+\[
+\gamma=\tfrac12\big[\phi(\pi)-\phi(-\pi)\big]=\tfrac12\cdot2\pi W .
+\]
+End state: on the A sublattice at $E=0$, the $B_n$ row requires $t_1c_n+t_2c_{n+1}=0$, so $c_n\propto(-t_1/t_2)^n$.
+\end{deriv}
+\begin{itemize}
+\item Chiral symmetry $\{H,\sigma_z\}=0$ pins $\bm d$ to a plane, which quantises $\gamma\in\{0,\pi\}$.
+\item When $W=1$, an open chain has $E=0$ end states living on one sublattice, decaying as $(-t_1/t_2)^n$.
+\item A domain wall between the two phases binds a zero mode and charge $\pm e/2$. This is half an electron, fixed by $\Delta P=e/2$.
+\end{itemize}
+
+\textbf{Adiabatic pumping.} Cycling $H(k,t)$ in time shifts the polarisation by
+\[
+\Delta P=e\,C_{(k,t)},
+\]
+the Chern number on the $(k,t)$ torus. This is the Thouless pump, and it is Laughlin's flux argument in 1D form.

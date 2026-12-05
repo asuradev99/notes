@@ -1,0 +1,166 @@
+%=====================================================================
+\section{Free Electrons}
+
+\subsection{Drude: electrons as a classical gas}
+
+Treat conduction electrons as classical particles that are knocked back to random velocities every time $\tau$ on average:
+\[
+\frac{d\bm p}{dt}=-e(\EE+\vv\times\BB)-\frac{\bm p}{\tau}.
+\]
+\begin{formula}
+\[
+\sigma=\frac{ne^2\tau}{m},\qquad \sigma(\omega)=\frac{\sigma}{1-i\omega\tau},\qquad \omega_p^2=\frac{ne^2}{\varepsilon_0m}.
+\]
+\[
+R_H=\frac{E_y}{j_xB}=-\frac1{ne},\qquad \rho_{xx}=\frac{m}{ne^2\tau}.
+\]
+$\rho_{xx}$ is independent of $B$ (no magnetoresistance).
+\end{formula}
+\begin{deriv}{Drude conductivity and Hall effect}
+Steady state, $\dot{\bm p}=0$: $\bm p/\tau=-e(\EE+\vv\times\BB)$.
+\begin{itemize}
+\item With $\BB=0$: $\vv=-e\tau\EE/m$, so $\bm j=-ne\vv=\frac{ne^2\tau}{m}\EE$.
+\item With $\BB=B\hat z$ and current along $x$: the $y$ equation is $0=-e(E_y-v_xB)-mv_y/\tau$. Setting $j_y=0$ ($v_y=0$) gives $E_y=v_xB$.
+\item Then $j_x=-nev_x$ gives $R_H=E_y/(j_xB)=-1/ne$.
+\end{itemize}
+AC: replace $d/dt\to-i\omega$, so $m(-i\omega+1/\tau)\vv=-e\EE$ and $\sigma(\omega)=\sigma/(1-i\omega\tau)$.
+\end{deriv}
+
+\begin{itemize}
+\item The Hall coefficient measures the carrier density and the sign of the charge, independent of $\tau$.
+\item The sign of $R_H$ can come out positive, and the heat capacity comes out far too large. Drude cannot explain either; Sommerfeld (quantum statistics) and band theory (holes) fix them.
+\end{itemize}
+
+\subsection{Sommerfeld: the Fermi sea}
+
+Fill plane-wave states $\varepsilon=\hbar^2k^2/2m$, two per $\kk$ (spin), up to $\kF$.
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=3.9cm,xmin=0,xmax=2,ymin=0,ymax=1.15,axis lines=left,
+  xtick={1},xticklabels={$\mu$},ytick={0,1},xlabel={$\varepsilon$},ylabel={$f(\varepsilon)$},legend style={font=\scriptsize,draw=none},legend pos=north east]
+ \addplot[c1,thick,const plot] coordinates {(0,1)(1,1)(1,0)(2,0)};
+ \addlegendentry{$T=0$}
+ \addplot[c2,thick,domain=0:2,samples=120]{1/(exp((x-1)/0.08)+1)};
+ \addlegendentry{$T>0$}
+ \draw[<->] (axis cs:0.84,0.5)--node[above,font=\scriptsize]{$\sim\!4\kB T$}(axis cs:1.16,0.5);
+\end{axis}
+\end{tikzpicture}
+}{Only electrons within $\sim\kB T$ of $\EF$ can be excited, a fraction $T/T_F\sim10^{-2}$. This is why $C_{el}$ is small.}
+
+\begin{formula}[Ground state (3D)]
+\[
+n=\frac{\kF^3}{3\pi^2},\qquad \EF=\frac{\hbar^2\kF^2}{2m},\qquad \frac EN=\frac35\EF .
+\]
+2D: $n=\kF^2/2\pi$. 1D: $n=2\kF/\pi$.
+\end{formula}
+
+\begin{deriv}{counting states}
+Periodic boundary conditions in a box $L^d$ give $\kk=\frac{2\pi}{L}(n_1,\dots)$, one state per $(2\pi)^d/V$ (times 2 for spin). Fill a sphere:
+\[
+N=2\cdot\frac{V}{(2\pi)^3}\cdot\frac43\pi\kF^3\ \Rightarrow\ n=\frac{\kF^3}{3\pi^2}.
+\]
+Then $N(E)\propto E^{3/2}$, so $g=dn/dE=\frac32\frac nE$. Mean energy: $\langle E\rangle=\int_0^{\EF}Eg\,dE/n=\frac35\EF$.
+\end{deriv}
+
+\subsection{Density of states}
+
+Counting states in $\kk$-space, $(2\pi)^d/V$ per state, and converting to energy:
+\begin{formula}
+\[
+g(E)=\frac{2}{(2\pi)^d}\oint_{E}\frac{dS}{|\nabla_{\kk}E|}\quad(\text{per volume, with spin}).
+\]
+For free electrons:
+\[
+g_{3D}=\frac1{2\pi^2}\Big(\frac{2m}{\hbar^2}\Big)^{3/2}\!\sqrt E,
+\]
+\[
+g_{2D}=\frac{m}{\pi\hbar^2},\qquad g_{1D}=\frac{1}{\pi\hbar}\sqrt{\frac{2m}{E}}.
+\]
+In general $g(\EF)=\dfrac d2\dfrac n{\EF}$.
+\end{formula}
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=3.9cm,xmin=0,xmax=3,ymin=0,ymax=2.2,axis lines=left,ticks=none,xlabel={$E$},ylabel={$g(E)$},legend style={font=\scriptsize,draw=none},legend pos=north east]
+ \addplot[c1,thick,domain=0.05:3,samples=80]{0.5/sqrt(x)};
+ \addlegendentry{1D: $E^{-1/2}$}
+ \addplot[c3,thick,domain=0:3]{0.8};
+ \addlegendentry{2D: const}
+ \addplot[c2,thick,domain=0:3,samples=80]{0.6*sqrt(x)};
+ \addlegendentry{3D: $E^{1/2}$}
+\end{axis}
+\end{tikzpicture}
+}{Free-electron density of states in 1D, 2D and 3D.}
+
+\subsection{Thermal and magnetic response}
+
+Any property that needs electrons to change state samples only the shell near $\EF$, so it is proportional to $g(\EF)$.
+
+\begin{formula}[Sommerfeld expansion]
+\[
+\int H(\varepsilon)f(\varepsilon)\,d\varepsilon=\int^{\mu}H\,d\varepsilon+\frac{\pi^2}{6}(\kB T)^2H'(\mu)+\dots
+\]
+\end{formula}
+
+\begin{deriv}{Sommerfeld expansion}
+Write $\int Hf=\int K'f$, with $K(\varepsilon)=\int^\varepsilon H$, and integrate by parts:
+\[
+\int K(\varepsilon)\,(-\partial_\varepsilon f)\,d\varepsilon .
+\]
+$-\partial_\varepsilon f$ is a peak of width $\kB T$ at $\mu$. Taylor-expand $K$ about $\mu$: odd terms vanish by symmetry, and $\int x^2(-f')\,dx=\pi^2(\kB T)^2/3$.
+
+Heat capacity: hold $n$ fixed, so $\mu$ shifts to keep $\int gf$ constant. Then $U(T)-U(0)=\frac{\pi^2}6(\kB T)^2g(\EF)$, and differentiating gives $C_{el}$.
+\end{deriv}
+
+\begin{formula}[Linear-$T$ heat capacity]
+\[
+C_{el}=\frac{\pi^2}{3}\kB^2T\,g(\EF)=\frac{\pi^2}2n\kB\frac{T}{T_F}.
+\]
+A metal at low $T$ has $C=\gamma T+\beta T^3$ (electrons plus phonons). Plot $C/T$ against $T^2$ to separate them.
+\end{formula}
+
+\begin{formula}[Pauli paramagnetism]
+A field shifts the two spin bands by $\pm\muB B$:
+\[
+M=\muB(n_\uparrow-n_\downarrow)\approx\muB^2g(\EF)B,
+\]
+\[
+\chi_P=\mu_0\muB^2g(\EF).
+\]
+It is temperature independent, unlike Curie's $1/T$ for free spins.
+\end{formula}
+\begin{deriv}{Pauli}
+Each spin band holds half the DOS and is shifted by $\mp\muB B$. Filling to a common $\EF$ gives
+\[
+n_\uparrow-n_\downarrow=2\cdot\tfrac12g(\EF)\,\muB B .
+\]
+Only the electrons within $\muB B$ of $\EF$ can flip, which is why $\chi$ is reduced by $\sim\kB T/\EF$ compared with Curie.
+\end{deriv}
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.4cm,xmin=-1.8,xmax=1.8,ymin=-0.45,ymax=3,axis lines=middle,ticks=none,
+  xlabel={$g_\sigma(E)$},ylabel={$E$},xlabel style={at={(1,0.12)},anchor=north east},ylabel style={anchor=south}]
+ \addplot[fill=c1!25,draw=none] coordinates {(0,0.25) (0.000,0.250) (0.354,0.375) (0.500,0.500) (0.612,0.625) (0.707,0.750) (0.791,0.875) (0.866,1.000) (0.935,1.125) (1.000,1.250) (1.061,1.375) (1.118,1.500) (1.173,1.625) (1.225,1.750) (1.275,1.875) (1.323,2.000) (0,2)} -- cycle;
+ \addplot[fill=c2!25,draw=none] coordinates {(0,-0.25) (-0.000,-0.250) (-0.401,-0.089) (-0.567,0.071) (-0.694,0.232) (-0.802,0.393) (-0.896,0.554) (-0.982,0.714) (-1.061,0.875) (-1.134,1.036) (-1.203,1.196) (-1.268,1.357) (-1.330,1.518) (-1.389,1.679) (-1.445,1.839) (-1.500,2.000) (0,2)} -- cycle;
+ \addplot[c1,thick,domain=0.25:3,samples=60] ({sqrt(x-0.25)},{x});
+ \addplot[c2,thick,domain=-0.25:3,samples=60] ({-sqrt(x+0.25)},{x});
+ \draw[dashed] (axis cs:-1.8,2)--(axis cs:1.8,2);
+ \node[font=\scriptsize,above] at (axis cs:1.5,2) {$\EF$};
+ \node[c1,font=\scriptsize] at (axis cs:0.55,1.4) {shifted up};
+ \node[c2,font=\scriptsize] at (axis cs:-0.7,1.4) {shifted down};
+\end{axis}
+\end{tikzpicture}
+}{Zeeman-split DOS. One spin band is shifted up and the other down by $\tfrac12\Delta_Z$. Filling to a common $\EF$ leaves a spin imbalance proportional to $g(\EF)$.}
+
+\begin{formula}[Wiedemann--Franz]
+Electrons carry both charge and heat, with the same $\tau$:
+\[
+\kappa_{el}=\frac{\pi^2}{3}\frac{n\kB^2T\tau}{m},
+\]
+\[
+\frac{\kappa}{\sigma T}=\frac{\pi^2}{3}\Big(\frac{\kB}{e}\Big)^2 .
+\]
+The Lorentz number is universal.
+\end{formula}

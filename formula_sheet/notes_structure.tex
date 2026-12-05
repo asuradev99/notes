@@ -1,0 +1,281 @@
+%=====================================================================
+\section{Crystal Structure}
+
+\subsection{Lattices, bases and unit cells}
+
+A crystal is a \emph{Bravais lattice} plus a \emph{basis}. The lattice says where the repeating unit sits; the basis says what sits there. Every lattice point has an identical environment:
+\[
+\RR=n_1\aaa_1+n_2\aaa_2+n_3\aaa_3,\qquad n_i\in\mathbb Z .
+\]
+If two sites look different (different atom, or a mirror-image neighbourhood, as in honeycomb), they cannot both be lattice points. One of them belongs to the basis.
+
+\fig{
+\begin{tikzpicture}[scale=0.95]
+  % triangular lattice with WS hexagon
+  \foreach \i in {-2,...,2} \foreach \j in {-2,...,2} {
+    \pgfmathsetmacro{\x}{\i+0.5*\j} \pgfmathsetmacro{\y}{0.8660*\j}
+    \fill (\x,\y) circle (2.2pt);}
+  \draw[-{Stealth},thick,c2] (0,0)--(1,0) node[below right]{$\aaa_1$};
+  \draw[-{Stealth},thick,c2] (0,0)--(0.5,0.866) node[above]{$\aaa_2$};
+  \draw[c1,thick,fill=c1!12,fill opacity=0.6] (0.5,0.2887)--(0,0.5774)--(-0.5,0.2887)--(-0.5,-0.2887)--(0,-0.5774)--(0.5,-0.2887)--cycle;
+  \draw[dashed,gray] (0,0)--(1,0)--(1.5,0.866)--(0.5,0.866)--cycle;
+  \node[c1,font=\scriptsize] at (-1.3,-1.25) {WS cell};
+  \node[gray,font=\scriptsize] at (2.3,1.25) {primitive cell};
+\end{tikzpicture}
+}{Triangular lattice. The parallelogram (dashed) and the Wigner--Seitz hexagon (blue) are both primitive cells: each holds one lattice point.}
+
+\begin{formula}[Primitive cell]
+\[
+V_c=|\aaa_1\cdot(\aaa_2\times\aaa_3)|=\frac{V_{\text{conv}}}{\#\text{ points per conv.\ cell}}.
+\]
+The Wigner--Seitz (WS) cell is the set of points closer to one lattice point than to any other. Build it by drawing the perpendicular bisector planes to the neighbours; the smallest enclosed region is the cell. It has the full point symmetry of the lattice.
+\end{formula}
+
+\textbf{Counting.} There are 5 Bravais nets in 2D (square, rectangular, centred rectangular, hexagonal, oblique) and 14 lattices in 3D (7 crystal systems plus centrings).
+
+\subsection{The cubic family}
+
+\fig{
+\begin{tikzpicture}[scale=1.05, x={(1cm,0cm)}, y={(0.38cm,0.28cm)}, z={(0cm,1cm)}]
+ \foreach \o/\t/\lab in {0/0/SC, 2.1/1/BCC, 4.2/2/FCC} {
+  \begin{scope}[shift={(\o,0,0)}]
+   \draw[gray] (0,0,0)--(1,0,0)--(1,1,0)--(0,1,0)--cycle;
+   \draw[gray] (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+   \foreach \x in {0,1} \foreach \y in {0,1} \draw[gray] (\x,\y,0)--(\x,\y,1);
+   \foreach \x in {0,1} \foreach \y in {0,1} \foreach \z in {0,1} \fill (\x,\y,\z) circle (1.6pt);
+   \ifnum\t=1 \fill[c2] (0.5,0.5,0.5) circle (2pt); \fi
+   \ifnum\t=2
+     \foreach \p in {(0.5,0.5,0),(0.5,0.5,1),(0.5,0,0.5),(0.5,1,0.5),(0,0.5,0.5),(1,0.5,0.5)} \fill[c2] \p circle (2pt);
+   \fi
+   \node[font=\small] at (0.5,0,-0.35) {\lab};
+  \end{scope}}
+\end{tikzpicture}
+}{Conventional cubes. BCC adds the body centre; FCC adds the six face centres.}
+
+{\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & SC & BCC & FCC \\
+\midrule
+pts/cube & 1 & 2 & 4\\
+$V_c$ & $a^3$ & $a^3/2$ & $a^3/4$\\
+NN dist. & $a$ & $\tfrac{\sqrt3}{2}a$ & $\tfrac{a}{\sqrt2}$\\
+$z$ & 6 & 8 & 12\\
+WS cell & cube & trunc.\ oct. & rhomb.\ dodec.\\
+\bottomrule
+\end{tabular}}
+
+Primitive vectors (side $a$):
+\[
+\text{BCC: }\tfrac a2(-1,1,1),\ \tfrac a2(1,-1,1),\ \tfrac a2(1,1,-1);
+\]
+\[
+\text{FCC: }\tfrac a2(0,1,1),\ \tfrac a2(1,0,1),\ \tfrac a2(1,1,0).
+\]
+The FCC vectors point from a corner to the three nearest face centres. Each has length $a/\sqrt2$, not $a$.
+
+\textbf{Lattice plus basis.} Diamond is FCC with a second atom at $\tfrac a4(1,1,1)$. A structure with two different atoms on the BCC positions (CsCl type) is SC with a basis. Because the two sites are inequivalent, it is not BCC.
+
+\subsection{The reciprocal lattice}
+
+The reciprocal lattice is the set of wavevectors whose plane waves have the periodicity of the lattice:
+\[
+e^{i\GG\cdot\RR}=1\ \ \forall\RR .
+\]
+It exists because any lattice-periodic function can be Fourier expanded using only these waves.
+
+\begin{formula}
+\[
+\bbb_i\cdot\aaa_j=2\pi\delta_{ij},\qquad
+\bbb_1=2\pi\frac{\aaa_2\times\aaa_3}{\aaa_1\cdot(\aaa_2\times\aaa_3)}\ \ (\text{cyclic}).
+\]
+\[
+V_{\BZ}=\frac{(2\pi)^3}{V_c},\qquad A_{\BZ}=\frac{(2\pi)^2}{A_c}.
+\]
+\end{formula}
+
+\begin{deriv}{why $\bbb_i\cdot\aaa_j=2\pi\delta_{ij}$}
+A plane wave $e^{i\GG\cdot\rr}$ is lattice periodic iff $\GG\cdot\aaa_j\in2\pi\mathbb Z$ for each $j$. Write $\GG=\sum_im_i\bbb_i$; then
+\[
+\GG\cdot\aaa_j=2\pi m_j\in2\pi\mathbb Z\quad\forall\,m_i\in\mathbb Z .
+\]
+The cross-product formula is the unique solution: $\aaa_2\times\aaa_3$ is perpendicular to $\aaa_2,\aaa_3$, and the denominator normalises $\bbb_1\cdot\aaa_1=2\pi$.
+
+Volume: $\bbb_1\cdot(\bbb_2\times\bbb_3)=(2\pi)^3/V_c$.
+\end{deriv}
+
+
+\begin{deriv}{FCC $\to$ BCC}
+With $\aaa_{1,2,3}=\tfrac a2(1,1,0),\ \tfrac a2(0,1,1),\ \tfrac a2(1,0,1)$, we have $V_c=a^3/4$ and $\aaa_2\times\aaa_3=\tfrac{a^2}{4}(1,1,-1)$, so
+\[
+\bbb_{1,2,3}=\frac{2\pi}{a}(1,1,\bar1),\ \frac{2\pi}{a}(\bar1,1,1),\ \frac{2\pi}{a}(1,\bar1,1).
+\]
+These are cube-corner-to-centre vectors of a cube of side $4\pi/a$: BCC.
+\end{deriv}
+
+\textbf{Duality.}
+\begin{itemize}
+\item SC($a$) $\leftrightarrow$ SC($2\pi/a$).
+\item FCC($a$) $\leftrightarrow$ BCC($4\pi/a$).
+\item Triangular($a$) $\leftrightarrow$ triangular($4\pi/\sqrt3a$), rotated by $30^\circ$.
+\end{itemize}
+Long real-space vectors give short reciprocal ones, and vice versa.
+
+\subsection{Brillouin zones}
+
+The first Brillouin zone (BZ) is the WS cell of the reciprocal lattice. Its faces are \emph{Bragg planes}: the perpendicular bisectors of $\GG$. A point $\kk$ on such a plane is equally far from $0$ and from $\GG$:
+\[
+|\kk|=|\kk-\GG|\iff\kk\cdot\hat\GG=\tfrac12|\GG| .
+\]
+
+\fig{
+\begin{tikzpicture}[scale=0.95]
+  \foreach \i in {-1,0,1} \foreach \j in {-1,0,1} {
+     \pgfmathsetmacro{\x}{1.732*\i+0.866*\j} \pgfmathsetmacro{\y}{1.5*\j}
+     \fill[gray] (\x,\y) circle (1.6pt);}
+  \draw[c1,thick,fill=c1!10] (0,1)--(0.866,0.5)--(0.866,-0.5)--(0,-1)--(-0.866,-0.5)--(-0.866,0.5)--cycle;
+  \draw[-{Stealth},c2,thick] (0,0)--(1.732,0) node[right,font=\scriptsize]{$\bbb_1$};
+  \draw[-{Stealth},c2,thick] (0,0)--(0.866,1.5) node[above,font=\scriptsize]{$\bbb_2$};
+  \draw[dashed,gray] (0.866,-1.2)--(0.866,1.2);
+  \fill (0,0) circle (1.5pt) node[below left,font=\scriptsize]{$\Gamma$};
+  \fill[c3] (0.866,0) circle (1.5pt) node[below right,font=\scriptsize,c3]{$M$};
+  \fill[c4] (0,1) circle (1.5pt) node[above left,font=\scriptsize,c4]{$K$};
+  \fill[c4] (0.866,0.5) circle (1.5pt) node[right,font=\scriptsize,c4]{$K'$};
+\end{tikzpicture}
+}{Hexagonal BZ of the triangular lattice. The dashed line is the Bragg plane bisecting $\bbb_1$. $|\Gamma K|=4\pi/3a$, $|\Gamma M|=2\pi/\sqrt3a$.}
+
+\begin{deriv}{zone boundary}
+$\kk$ is equidistant from $0$ and $\GG$:
+\[
+|\kk|^2=|\kk-\GG|^2\ \Rightarrow\ 2\kk\cdot\GG=|\GG|^2 .
+\]
+This is a plane normal to $\GG$ through $\GG/2$.
+\end{deriv}
+
+\textbf{3D zones.} FCC has a truncated-octahedron BZ:
+\begin{itemize}
+\item The 8 $\{111\}$ reciprocal vectors alone would cut out an octahedron $|k_x|+|k_y|+|k_z|=3\pi/a$.
+\item The 6 $\{200\}$ bisectors at $k=2\pi/a$ slice off its six tips, leaving square faces.
+\end{itemize}
+BCC has a rhombic-dodecahedron BZ.
+
+\subsection{Lattice planes}
+
+Each family of parallel lattice planes is perpendicular to a reciprocal vector. The shortest such vector $\GG_0$ sets the spacing:
+\[
+d=\frac{2\pi}{|\GG_0|},\qquad d^{\text{cubic}}_{hkl}=\frac{a}{\sqrt{h^2+k^2+l^2}}.
+\]
+The planes are the level sets of $e^{i\GG_0\cdot\rr}$.
+
+\subsection{Fourier sums over the lattice}
+
+\begin{formula}
+\[
+\sum_{\RR}e^{i\kk\cdot\RR}=N\sum_{\GG}\delta_{\kk,\GG},\qquad
+\frac1N\sum_{\kk\in\BZ}e^{i\kk\cdot\RR}=\delta_{\RR,0}.
+\]
+Periodic $f$: $f=\sum_{\GG}f_{\GG}e^{i\GG\cdot\rr}$ with $f_{\GG}=\frac1{V_c}\int_{\text{cell}}fe^{-i\GG\cdot\rr}$.
+
+Born--von Karman: $N$ allowed $\kk$ per BZ, each occupying $(2\pi)^3/V$.
+\end{formula}
+These two identities underlie everything that follows. A sum over many cells kills every wave except those commensurate with the lattice.
+
+%=====================================================================
+\section{Diffraction}
+
+\subsection{Laue and Bragg}
+
+An elastically scattered wave picks up phase $e^{-i\qq\cdot\rr_j}$ from each scatterer, where $\qq=\kk'-\kk$. Summed over the lattice, the first identity above says the amplitude vanishes unless $\qq$ is a reciprocal vector.
+
+\begin{formula}[Laue condition]
+\[
+\kk'-\kk=\GG,\qquad|\kk'|=|\kk|\ \Longleftrightarrow\ \kk\ \text{on a Bragg plane}.
+\]
+\end{formula}
+
+\begin{deriv}{Laue from the lattice sum}
+With atoms at $\RR$, the scattered amplitude is $\propto\sum_{\RR}e^{-i\qq\cdot\RR}=N\sum_{\GG}\delta_{\qq,\GG}$. So $\qq=\GG$.
+
+Elastic scattering means $|\kk+\GG|^2=|\kk|^2$, so $2\kk\cdot\GG=-|\GG|^2$. Relabelling $\GG\to-\GG$ gives the Bragg-plane condition.
+\end{deriv}
+
+\fig{
+\begin{tikzpicture}[scale=0.9]
+  \foreach \y in {0,-0.9} {\draw[thick,gray] (-2.2,\y)--(2.2,\y);
+    \foreach \x in {-2,-1,...,2} \fill (\x,\y) circle (1.6pt);}
+  \draw[-{Stealth},c1,thick] (-2,1.4)--(0,0);
+  \draw[-{Stealth},c1,thick] (0,0)--(2,1.4);
+  \draw[c1,thick] (-2.2,0.6)--(0,-0.9)--(2.2,0.6);
+  \draw[dashed] (0,0)--(-0.52,-0.37);
+  \draw[dashed] (0,0)--(0.52,-0.37);
+  \draw[c2,very thick] (-0.52,-0.37)--(0,-0.9)--(0.52,-0.37);
+  \draw[<->] (2.5,0)--node[right]{$d$}(2.5,-0.9);
+  \draw (-1.3,0) arc (180:145:0.7);
+  \node at (-1.15,0.22) {$\theta$};
+  \node[c2,font=\scriptsize] at (0,-1.25) {extra path $2d\sin\theta$};
+\end{tikzpicture}
+}{Bragg reflection: waves from successive planes add when the extra path is a whole number of wavelengths.}
+
+\begin{formula}[Bragg law]
+\[
+2d\sin\theta=n\lambda,\qquad |\qq|=2k\sin\theta=\frac{4\pi\sin\theta}{\lambda}.
+\]
+$\theta$ is measured from the planes; the deflection is $2\theta$. This is Laue with $\GG=n\GG_0$ and $|\GG_0|=2\pi/d$.
+\end{formula}
+
+\begin{deriv}{Bragg from Laue}
+Take $\GG=n\GG_0$ with $|\GG_0|=2\pi/d$. The angle between $\kk$ and the planes is $\theta$, so $\kk\cdot\hat\GG_0=k\sin\theta$. The Laue condition $2\kk\cdot\GG=|\GG|^2$ becomes
+\[
+2k\sin\theta\cdot n\frac{2\pi}{d}=n^2\frac{4\pi^2}{d^2}
+\ \Rightarrow\ 2d\sin\theta=n\lambda ,
+\]
+using $k=2\pi/\lambda$.
+\end{deriv}
+
+\subsection{Structure factor: what the basis does}
+
+For a basis $\{\bm d_j\}$, each lattice peak is weighted by interference \emph{within} the cell:
+\begin{formula}
+\[
+S_{\GG}=\sum_jf_j(\GG)\,e^{-i\GG\cdot\bm d_j},\qquad I_{\GG}\propto|S_{\GG}|^2.
+\]
+$f_j$ is the scattering strength of atom $j$ (the atomic form factor, roughly its electron number).
+\end{formula}
+
+\begin{deriv}{factorisation}
+Atom positions are $\RR+\bm d_j$, so
+\[
+\sum_{\RR,j}f_je^{-i\qq\cdot(\RR+\bm d_j)}=\Big(\sum_{\RR}e^{-i\qq\cdot\RR}\Big)\Big(\sum_jf_je^{-i\qq\cdot\bm d_j}\Big).
+\]
+The first factor fixes the peak positions ($\qq=\GG$); the second, $S_{\GG}$, sets their weights.
+
+BCC as SC plus basis $\{0,\tfrac a2(1,1,1)\}$, with $\GG=\tfrac{2\pi}a(h,k,l)$:
+\[
+S=f\big[1+e^{-i\pi(h+k+l)}\big]=f\big[1+(-1)^{h+k+l}\big].
+\]
+\end{deriv}
+
+\textbf{The cubic extinction rules} are the same calculation done once, writing a centred lattice as SC with a basis:
+\begin{itemize}
+\item BCC: $S\propto1+(-1)^{h+k+l}$, so only $h+k+l$ even survives.
+\item FCC: $S\propto1+(-1)^{h+k}+(-1)^{k+l}+(-1)^{l+h}$, so only unmixed $hkl$ survive (all even or all odd).
+\item Diamond: the FCC factor times $1+i^{-(h+k+l)}$, which additionally kills all-even peaks with $h+k+l=4n+2$.
+\end{itemize}
+The surviving peaks always form the reciprocal lattice of the true Bravais lattice. For example, the BCC peaks form an FCC lattice.
+
+\textbf{Two species.} If the basis atoms differ, peaks that cancelled for identical atoms come back, weakly:
+\[
+|S|^2\propto|f_1-f_2|^2 .
+\]
+The pattern of strong and weak peaks reveals the chemistry of the basis.
+
+\begin{fact}[Reading a diffraction pattern]
+Work in three steps.
+\begin{enumerate}
+\item The peak positions give the reciprocal lattice. Invert it to find the Bravais lattice.
+\item Missing peaks (relative to a simple lattice) reveal centring or a basis.
+\item Intensity patterns among the allowed peaks reveal which atoms sit where.
+\end{enumerate}
+\end{fact}

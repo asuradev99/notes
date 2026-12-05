@@ -1,0 +1,290 @@
+%=====================================================================
+\section{Bloch Bands}
+
+\subsection{Bloch's theorem}
+
+A periodic Hamiltonian commutes with lattice translations, so its eigenstates can be chosen to be translation eigenstates:
+\begin{theorem}[Bloch]
+\[
+\psi_{n\kk}(\rr)=e^{i\kk\cdot\rr}u_{n\kk}(\rr),\qquad u_{n\kk}(\rr+\RR)=u_{n\kk}(\rr).
+\]
+\end{theorem}
+\begin{deriv}{Bloch}
+Translations $T_{\RR}$ commute with $H$ and with each other, so pick simultaneous eigenstates. $T_{\RR}T_{\RR'}=T_{\RR+\RR'}$ and unitarity force the eigenvalues to be $e^{i\kk\cdot\RR}$. Then $u\equiv e^{-i\kk\cdot\rr}\psi$ is periodic.
+
+Born--von Karman ($T_{N\aaa_i}=1$) gives $N$ allowed $\kk$ per BZ.
+\end{deriv}
+\begin{itemize}
+\item $\kk$ and $\kk+\GG$ label the same state, so $E_n(\kk)$ is periodic and $\kk$ can be restricted to the BZ.
+\item Each band has $N$ states, i.e.\ $2N$ electrons with spin.
+\item $\hbar\kk$ is crystal momentum, not true momentum: it is conserved only modulo $\hbar\GG$.
+\end{itemize}
+
+\begin{formula}[Central equation]
+Expanding in plane waves couples $\kk$ only to $\kk-\GG$:
+\[
+\Big(\frac{\hbar^2|\kk-\GG|^2}{2m}-E\Big)c_{\kk-\GG}+\sum_{\GG'}U_{\GG'-\GG}\,c_{\kk-\GG'}=0 .
+\]
+\end{formula}
+
+\subsection{Nearly free electrons}
+
+Start from free electrons, viewed in the reduced zone (the \emph{empty lattice}): bands $\hbar^2|\kk-\GG|^2/2m$, folded back. A weak potential matters only where two folded parabolas cross, i.e.\ on Bragg planes, because only there are the coupled waves degenerate.
+
+\begin{formula}[Two-wave approximation]
+Near the Bragg plane of $\GG$:
+\[
+\begin{pmatrix}\varepsilon^0_{\kk}&U_{\GG}^*\\U_{\GG}&\varepsilon^0_{\kk-\GG}\end{pmatrix},\qquad
+E_\pm=\bar\varepsilon\pm\sqrt{\Delta^2+|U_{\GG}|^2},
+\]
+where $\bar\varepsilon=\tfrac12(\varepsilon^0_{\kk}+\varepsilon^0_{\kk-\GG})$ and $\Delta=\tfrac12(\varepsilon^0_{\kk}-\varepsilon^0_{\kk-\GG})$.
+
+On the plane the gap is $2|U_{\GG}|$, and the states are standing waves, $\cos$ or $\sin(\GG\cdot\rr/2)$.
+\end{formula}
+\begin{deriv}{two-wave}
+Keep only $c_{\kk}$ and $c_{\kk-\GG}$ in the central equation:
+\[
+(\varepsilon^0_{\kk}-E)c_{\kk}+U_{\GG}^*c_{\kk-\GG}=0,
+\]
+\[
+U_{\GG}c_{\kk}+(\varepsilon^0_{\kk-\GG}-E)c_{\kk-\GG}=0 .
+\]
+The determinant vanishes when $(\varepsilon^0_{\kk}-E)(\varepsilon^0_{\kk-\GG}-E)=|U_{\GG}|^2$, which is solved by $E_\pm$.
+
+Far from the plane, $|\Delta|\gg|U|$, and you recover the second-order shift $\pm|U|^2/2\Delta$.
+
+At the plane $c_{\kk-\GG}=\pm c_{\kk}$, giving $e^{i\GG\cdot\rr/2}\pm e^{-i\GG\cdot\rr/2}$: charge piles up on or between the ions, which is why the two energies differ.
+\end{deriv}
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.8cm,xmin=-1,xmax=1,ymin=0,ymax=2.6,axis lines=left,
+  xtick={-1,0,1},xticklabels={$-\frac{\pi}{a}$,$0$,$\frac{\pi}{a}$},ytick=\empty,ylabel={$E$},legend style={font=\scriptsize,draw=none,at={(0.5,1.02)},anchor=south,legend columns=2}]
+ \addplot[gray,dashed,domain=-1:1,samples=60]{x^2};
+ \addlegendentry{empty lattice}
+ \addplot[gray,dashed,domain=0:1,samples=60,forget plot]{(x-2)^2};
+ \addplot[gray,dashed,domain=-1:0,samples=60,forget plot]{(x+2)^2};
+ \addplot[c1,thick,domain=0:1,samples=80]{0.5*(x^2+(x-2)^2)-sqrt((0.5*(x^2-(x-2)^2))^2+0.12^2)};
+ \addlegendentry{weak $U$}
+ \addplot[c1,thick,domain=-1:0,samples=80,forget plot]{0.5*(x^2+(x+2)^2)-sqrt((0.5*(x^2-(x+2)^2))^2+0.12^2)};
+ \addplot[c1,thick,domain=0:1,samples=80,forget plot]{0.5*(x^2+(x-2)^2)+sqrt((0.5*(x^2-(x-2)^2))^2+0.12^2)};
+ \addplot[c1,thick,domain=-1:0,samples=80,forget plot]{0.5*(x^2+(x+2)^2)+sqrt((0.5*(x^2-(x+2)^2))^2+0.12^2)};
+ \draw[<->,c2] (axis cs:0.93,0.88)--node[left,font=\scriptsize]{$2|U_G|$}(axis cs:0.93,1.12);
+\end{axis}
+\end{tikzpicture}
+}{1D nearly-free-electron bands in the reduced zone. Gaps open where folded parabolas cross: at the zone edge (shown) and at $k=0$ for higher bands.}
+
+\begin{fact}[When is $2\times2$ enough?]
+It is enough when every other plane wave is far away in energy compared with $|U|$. Near zone corners or edges, three or more waves are degenerate at once, and you must keep all of them, giving an $n\times n$ matrix.
+\end{fact}
+
+\subsection{Fermi surfaces and band filling}
+
+\begin{formula}[Size of the Fermi sea]
+With $Z$ electrons per primitive cell, the free-electron Fermi sea occupies $Z/2$ Brillouin zones:
+\[
+\pi\kF^2=\frac Z2A_{\BZ}\ \ (2D),\qquad \tfrac43\pi\kF^3=\frac Z2V_{\BZ}\ \ (3D).
+\]
+\end{formula}
+
+\fig{
+\begin{tikzpicture}[scale=0.62]
+  \fill[c1!8] (-1,-1) rectangle (1,1);
+  \foreach \x in {-1,1} \draw[thick] (\x,-2.3)--(\x,2.3);
+  \foreach \y in {-1,1} \draw[thick] (-2.3,\y)--(2.3,\y);
+  \draw[gray] (-2,0)--(0,2)--(2,0)--(0,-2)--cycle;
+  \draw[c2,very thick] (0,0) circle (1.3);
+  \node[font=\scriptsize] at (0,0) {1st};
+  \node[font=\scriptsize] at (1.42,0.3) {2nd};
+  \node[font=\scriptsize] at (2.0,1.7) {3rd};
+  \node[c2,font=\scriptsize] at (-2.2,-2.5) {Fermi circle};
+\end{tikzpicture}
+}{Harrison construction. Draw the free-electron Fermi circle over the Bragg lines (square lattice). The pieces in each zone, translated back by $\GG$, form that band's Fermi surface.}
+
+\textbf{Procedure.}
+\begin{enumerate}
+\item Draw the free-electron sphere or circle in the extended zone.
+\item Cut it along the Bragg planes.
+\item Translate the pieces lying in zone $n$ back into the first BZ. Together they form band $n$'s Fermi surface.
+\item A weak $U$ rounds the corners and shrinks small pockets.
+\end{enumerate}
+
+\textbf{Electron- vs.\ hole-like.}
+\begin{itemize}
+\item Electron-like: the occupied states are inside the orbit.
+\item Hole-like: the empty states are inside, so energy increases inward.
+\end{itemize}
+An even $Z$ can still give a metal if bands overlap in energy. Electron and hole pockets then coexist, with equal total volumes.
+
+\textbf{Kronig--Penney.} The exactly solvable 1D model with delta barriers, $V=\lambda\sum_n\delta(x-na)$, interpolates between nearly free and tight-binding behaviour:
+\[
+\cos ka=\cos qa+\frac{m\lambda}{\hbar^2q}\sin qa,\qquad E=\frac{\hbar^2q^2}{2m}.
+\]
+Bands exist where the right-hand side lies in $[-1,1]$. As $\lambda$ grows, the bands narrow toward the bound-state level.
+
+%=====================================================================
+\section{Tight Binding}
+
+\subsection{Bands from atomic orbitals}
+
+Now start from the opposite limit: isolated atoms whose orbitals overlap slightly. Bloch sums of localised orbitals form the band:
+\begin{formula}
+\[
+\psi_{\kk}=\frac1{\sqrt N}\sum_{\RR}e^{i\kk\cdot\RR}\phi(\rr-\RR),
+\]
+\[
+E(\kk)=\varepsilon_0-\sum_{\bm\delta}t_{\bm\delta}\,e^{i\kk\cdot\bm\delta}.
+\]
+Hopping $-t$ to neighbours $\bm\delta$ turns one atomic level into a band of width $\sim2zt$, where $z$ is the coordination number.
+\end{formula}
+\begin{deriv}{band energy}
+Take $\langle\phi_{\RR'}|H|\phi_{\RR}\rangle=\varepsilon_0$ on-site and $-t$ for neighbours, and neglect overlaps. Then
+\[
+E(\kk)=\langle\psi_{\kk}|H|\psi_{\kk}\rangle=\frac1N\sum_{\RR,\RR'}e^{i\kk\cdot(\RR-\RR')}\langle\phi_{\RR'}|H|\phi_{\RR}\rangle ,
+\]
+and the double sum reduces to $N$ copies of the sum over $\bm\delta=\RR-\RR'$.
+
+Band-edge mass: expand $\cos ka\approx1-\tfrac12k^2a^2$, so $E\approx\varepsilon_0-2t+ta^2k^2$, i.e.\ $m^*=\hbar^2/2ta^2$.
+\end{deriv}
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4cm,xmin=-1,xmax=1,ymin=-2.4,ymax=2.4,axis lines=left,
+  xtick={-1,0,1},xticklabels={$-\frac\pi a$,$0$,$\frac\pi a$},ytick={-2,2},yticklabels={$-2t$,$2t$},ylabel={$E-\varepsilon_0$}]
+ \addplot[c1,thick,domain=-1:1,samples=80]{-2*cos(deg(pi*x))};
+ \addplot[c2,dashed,domain=-0.45:0.45]{-2+pi^2*x^2};
+ \node[c2,font=\scriptsize] at (axis cs:0,-0.9) {$m^*=\frac{\hbar^2}{2ta^2}$};
+ \node[font=\scriptsize] at (axis cs:0.55,2.0) {$m^*<0$};
+\end{axis}
+\end{tikzpicture}
+}{1D chain: $E=\varepsilon_0-2t\cos ka$, bandwidth $4t$. The bottom is parabolic (positive mass); the top has negative mass, i.e.\ hole-like.}
+
+\textbf{Common results} (nearest-neighbour hopping $-t$):
+\begin{itemize}
+\item Square lattice: $-2t(\cos k_xa+\cos k_ya)$, width $8t$, with saddle points at $(\pi/a,0)$.
+\item SC: width $12t$.
+\item Triangular: width $9t$, asymmetric about $\varepsilon_0$ because the lattice is not bipartite.
+\end{itemize}
+
+\subsection{Lattices with a basis}
+
+With several orbitals or sites $\alpha$ per cell, at positions $\bm\rho_\alpha$, form a Bloch sum for each one. $H(\kk)$ becomes a matrix, and its eigenvalues give one band per orbital:
+\begin{formula}
+\[
+H_{\alpha\beta}(\kk)=\varepsilon_\alpha\delta_{\alpha\beta}-\sum_{\text{bonds }\alpha\to\beta}t_{\alpha\beta}\,e^{i\kk\cdot(\bm r_\beta-\bm r_\alpha)} .
+\]
+\[
+E_\pm=\frac{\varepsilon_A+\varepsilon_B}2\pm\sqrt{\Big(\frac{\varepsilon_A-\varepsilon_B}2\Big)^2+|h_{AB}|^2}.
+\]
+\end{formula}
+\begin{itemize}
+\item Dropping the $\bm\rho_\alpha$ from the phases is a $\kk$-dependent unitary change of basis. The bands are unchanged.
+\item An onsite difference $\varepsilon_A\neq\varepsilon_B$ opens a gap wherever $h_{AB}=0$.
+\end{itemize}
+
+\subsection{Graphene}
+
+\fig{
+\begin{tikzpicture}[scale=0.62]
+  \foreach \i in {0,1,2} \foreach \j in {0,1} {
+    \pgfmathsetmacro{\x}{1.732*\i+0.866*\j} \pgfmathsetmacro{\y}{1.5*\j}
+    \coordinate (A) at (\x,\y); \coordinate (B) at (\x,\y+1);
+    \draw[gray] (A)--(B);
+    \draw[gray] (A)--++(0.866,-0.5); \draw[gray] (A)--++(-0.866,-0.5);
+    \fill[c1] (A) circle (3.5pt); \fill[c2] (B) circle (3.5pt);}
+  \node[c1,font=\scriptsize] at (-0.9,0.4) {A};
+  \node[c2,font=\scriptsize] at (-0.4,1.3) {B};
+\end{tikzpicture}
+\quad
+\begin{tikzpicture}
+\begin{axis}[width=0.52\linewidth,height=4cm,xmin=-1,xmax=1,ymin=-1.3,ymax=1.3,axis lines=middle,ticks=none,xlabel={$q$},ylabel={$E$}]
+ \addplot[c1,thick,domain=-1:1]{abs(x)};
+ \addplot[c1,thick,domain=-1:1]{-abs(x)};
+ \addplot[c2,thick,dashed,domain=-1:1,samples=60]{sqrt(x^2+0.12)};
+ \addplot[c2,thick,dashed,domain=-1:1,samples=60]{-sqrt(x^2+0.12)};
+\end{axis}
+\end{tikzpicture}
+}{Honeycomb: a triangular lattice with a two-site basis (A, B). Near $K$ and $K'$ the bands form Dirac cones. A sublattice mass (dashed) gaps them.}
+
+\begin{formula}
+With $f(\kk)=\sum_{j=1}^3e^{i\kk\cdot\bm\delta_j}$ over the three nearest-neighbour vectors:
+\[
+E_\pm=\pm\sqrt{\Delta^2+t^2|f(\kk)|^2}.
+\]
+$f(K)=f(K')=0$. Expanding nearby gives
+\[
+H_{K,K'}\approx\hbar v(\pm q_x\sigma_x+q_y\sigma_y)+\Delta\sigma_z,\qquad v=\frac{3ta_{cc}}{2\hbar}.
+\]
+DOS with spin and valley: $g(E)=\dfrac{2|E|}{\pi\hbar^2v^2}$, so $E_F=\hbar v\sqrt{\pi n}$.
+\end{formula}
+\begin{deriv}{Dirac cone}
+Let $\bm\delta_1=a_{cc}(0,1)$ and $\bm\delta_{2,3}=a_{cc}(\pm\tfrac{\sqrt3}{2},-\tfrac12)$, with $K=(\frac{4\pi}{3\sqrt3a_{cc}},0)$. Then
+\[
+K\cdot\bm\delta_1=0,\qquad K\cdot\bm\delta_{2,3}=\pm\tfrac{2\pi}{3},
+\]
+\[
+f(K)=1+e^{2\pi i/3}+e^{-2\pi i/3}=0 ,
+\]
+because the three phases are the cube roots of unity. Expanding to first order, $f(K+\qq)\approx\qq\cdot\nabla f=\frac{3a_{cc}}{2}(\mp q_x+iq_y)$ up to a phase. So
+\[
+|E|=\tfrac32ta_{cc}|\qq|=\hbar v|\qq| .
+\]
+\end{deriv}
+
+The two valleys have opposite chirality: the $\pm$ on $q_x$. This becomes the key to their opposite Berry phases (Section~\ref{sec:topo}).
+
+\subsection{Flat bands}
+
+A band is flat when hopping amplitudes interfere destructively. A \emph{compact localised state} is supported on a few sites, with signs chosen so the amplitude hopping onto every outside neighbour cancels. It is then an exact eigenstate.
+
+\textbf{Sublattice counting.} On a bipartite lattice with $N_A\ne N_B$ sites per cell, the $N_A\times N_B$ hopping block has a null space of dimension $|N_A-N_B|$ at every $\kk$. So there are at least
+\[
+|N_A-N_B|\ \text{flat bands at}\ E=\varepsilon_0 .
+\]
+
+\textbf{No conflict with Bloch.} A flat band is degenerate in $\kk$, so localised combinations of Bloch states are also eigenstates.
+
+\subsection{Wannier functions}
+
+The Fourier transform of a band's Bloch states gives orthonormal, localised orbitals, one per cell:
+\[
+w_{\RR}(\rr)=\frac{V_c}{(2\pi)^3}\int_{\BZ}d^3k\,e^{-i\kk\cdot\RR}\psi_{\kk}(\rr) .
+\]
+They are copies of each other, $w_{\RR}(\rr)=w_0(\rr-\RR)$. This is why tight binding works: any isolated band is exactly a tight-binding model in its own Wannier basis. Their centres encode the Berry phase (Section~\ref{sec:topo}).
+
+\subsection{Filling: metal or insulator}
+
+\begin{itemize}
+\item Each band holds 2 electrons per cell.
+\item Filled bands with a gap above them give an insulator; a partially filled band gives a metal.
+\item An odd electron count per cell always gives a metal (in band theory).
+\item An even count gives an insulator unless the bands overlap.
+\end{itemize}
+
+%=====================================================================
+\section{Density of States and van Hove Singularities}
+
+The DOS follows from the band structure:
+\[
+g(E)=\frac{2}{(2\pi)^d}\oint\frac{dS}{|\nabla_{\kk}E|}.
+\]
+It diverges or kinks wherever $\nabla_{\kk}E=0$ (band edges, saddles), because many states pile up at nearly the same energy.
+
+\fig{
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.2cm,xmin=-4.3,xmax=4.3,ymin=0,ymax=0.34,axis lines=left,
+  xtick={-4,0,4},xticklabels={$-4t$,$0$,$4t$},ytick=\empty,xlabel={$E$},ylabel={$g(E)$}]
+ \addplot[c1,thick,const plot mark mid] coordinates {(-4,0) (-3.95,0.0801) (-3.85,0.0811) (-3.75,0.0818) (-3.65,0.0836) (-3.55,0.0843) (-3.45,0.0854) (-3.35,0.0869) (-3.25,0.0883) (-3.15,0.0891) (-3.05,0.0905) (-2.95,0.0923) (-2.85,0.0939) (-2.75,0.0945) (-2.65,0.0969) (-2.55,0.0986) (-2.45,0.1003) (-2.35,0.1020) (-2.25,0.1038) (-2.15,0.1061) (-2.05,0.1076) (-1.95,0.1107) (-1.85,0.1130) (-1.75,0.1153) (-1.65,0.1183) (-1.55,0.1211) (-1.45,0.1242) (-1.35,0.1275) (-1.25,0.1310) (-1.15,0.1352) (-1.05,0.1392) (-0.95,0.1447) (-0.85,0.1497) (-0.75,0.1559) (-0.65,0.1633) (-0.55,0.1714) (-0.45,0.1813) (-0.35,0.1943) (-0.25,0.2106) (-0.15,0.2385) (-0.05,0.3106) (0.05,0.3042) (0.15,0.2385) (0.25,0.2106) (0.35,0.1943) (0.45,0.1813) (0.55,0.1714) (0.65,0.1633) (0.75,0.1559) (0.85,0.1497) (0.95,0.1447) (1.05,0.1392) (1.15,0.1352) (1.25,0.1310) (1.35,0.1275) (1.45,0.1243) (1.55,0.1211) (1.65,0.1183) (1.75,0.1153) (1.85,0.1130) (1.95,0.1107) (2.05,0.1076) (2.15,0.1061) (2.25,0.1038) (2.35,0.1020) (2.45,0.1003) (2.55,0.0986) (2.65,0.0969) (2.75,0.0945) (2.85,0.0939) (2.95,0.0923) (3.05,0.0905) (3.15,0.0891) (3.25,0.0883) (3.35,0.0869) (3.45,0.0854) (3.55,0.0843) (3.65,0.0836) (3.75,0.0818) (3.85,0.0811) (3.95,0.0801) (4,0)};
+ \node[c2,font=\scriptsize,align=center] at (axis cs:1.7,0.29) {log divergence\\(saddle at $X$)};
+ \node[c2,font=\scriptsize] at (axis cs:-3.1,0.14) {step};
+\end{axis}
+\end{tikzpicture}
+}{DOS of the square-lattice tight-binding band. It steps at the band edges (2D parabolic minimum) and diverges logarithmically at the saddle points.}
+
+\begin{formula}[Critical points]
+\begin{itemize}
+\item 1D: band edges give $g\propto|E-E_0|^{-1/2}$.
+\item 2D: band edges give a step of $m^*/\pi\hbar^2$; saddles give $\ln|E-E_s|$.
+\item 3D: band edges give $\sqrt{|E-E_0|}$; saddles give kinks.
+\end{itemize}
+\end{formula}

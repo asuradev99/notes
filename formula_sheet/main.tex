@@ -1,0 +1,68 @@
+\documentclass[10pt]{article}
+\input{../shared/preamble}
+\hypersetup{hidelinks}
+\usepackage{array}
+\usepackage{pdfpages}
+\usepackage{multicol}
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.3pt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, decorations.markings, decorations.pathreplacing, patterns, angles, quotes, positioning, shapes.geometric, 3d}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{every axis/.append style={font=\footnotesize, label style={font=\footnotesize}, tick label style={font=\scriptsize}}}
+\setstretch{1.05}
+\geometry{top=0.75in, bottom=0.75in, left=0.8in, right=0.8in}
+\tcbset{before skip=5pt, after skip=5pt, left=4pt, right=4pt, top=3pt, bottom=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% notation (solid-state convention: capital lattice/field vectors upright bold)
+\newcommand{\kk}{\bm{k}}
+\renewcommand{\qq}{\bm{q}}
+\newcommand{\GG}{\mathbf{G}}
+\newcommand{\RR}{\mathbf{R}}
+\newcommand{\rr}{\bm{r}}
+\newcommand{\vv}{\bm{v}}
+\newcommand{\EE}{\mathbf{E}}
+\newcommand{\BB}{\mathbf{B}}
+\newcommand{\aaa}{\bm{a}}
+\newcommand{\bbb}{\bm{b}}
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\muB}{\mu_{\mathrm B}}
+\newcommand{\EF}{E_{\mathrm F}}
+\newcommand{\kF}{k_{\mathrm F}}
+\newcommand{\BZ}{\mathrm{BZ}}
+
+% derivation sketches (local, unnumbered)
+\newtcolorbox{deriv}[1]{breakable, colback=white, colframe=black!35, boxrule=0.4pt, arc=3pt, left=4pt, right=4pt, top=2pt, bottom=2pt, fonttitle=\small\bfseries, coltitle=black, colbacktitle=black!6, title={Derivation: #1}}
+
+% figure helpers
+\newcommand{\fig}[2]{\par\begin{center}#1\par\vspace{2pt}\begin{minipage}{0.9\linewidth}\centering\small\itshape #2\end{minipage}\end{center}}
+\colorlet{c1}{RoyalBlue}
+\colorlet{c2}{BrickRed}
+\colorlet{c3}{ForestGreen}
+\colorlet{c4}{Orange}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 8.511 Theory of Solids}\\[4pt]
+{\Large Condensed Notes}\\[6pt]
+{\large Ethan Suresh \quad Fall 2026}
+\end{center}
+
+\tableofcontents
+\newpage
+
+\begin{multicols}{2}
+\input{notes_structure}
+\input{notes_vibrations}
+\input{notes_electrons}
+\input{notes_bands}
+\input{notes_dynamics}
+\input{notes_landau}
+\input{notes_topology}
+\end{multicols}
+
+\end{document}
