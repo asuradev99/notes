@@ -135,6 +135,23 @@ Substitute $x=\hbar\omega/\kB T$, which gives $U\propto T^4\int_0^{\theta_D/T}\f
 High $T$: each mode has $\langle E\rangle\to\kB T$, so $C\to3N\kB$.
 \end{deriv}
 
+\begin{formula}[Thermal integrals for bosons]
+Energy and heat capacity of a gapless mode reduce to:
+\[
+\int_0^\infty\frac{x^{n}dx}{e^x-1}=n!\,\zeta(n+1),
+\]
+\[
+\int_0^\infty\frac{x^{n+1}e^x\,dx}{(e^x-1)^2}=(n+1)!\,\zeta(n+1).
+\]
+\begin{itemize}
+\item 3D phonons ($n=3$): $\pi^4/15$ and $4\pi^4/15$.
+\item 2D phonons ($n=2$): $2\zeta(3)$ and $6\zeta(3)$, with $\zeta(3)\approx1.202$.
+\item 1D phonons ($n=1$): $\pi^2/6$ and $\pi^2/3$.
+\item 3D magnons ($x^{1/2}$ and $x^{3/2}$): $\Gamma(\tfrac32)\zeta(\tfrac32)=\tfrac{\sqrt\pi}{2}(2.612)$ for $\Delta M$, and $\Gamma(\tfrac52)\zeta(\tfrac52)=\tfrac{3\sqrt\pi}{4}(1.341)$ for $U$.
+\end{itemize}
+High $T$ ($x\ll1$): $\dfrac{x^2e^x}{(e^x-1)^2}\to1$ per mode, which gives Dulong--Petit.
+\end{formula}
+
 \textbf{Dimension counting.} A gapless mode with $\omega\propto k^s$ in $d$ dimensions has $g\propto\omega^{d/s-1}$ and gives $C\propto T^{d/s}$:
 \begin{itemize}
 \item phonons ($s=1$): $C\propto T^d$;
