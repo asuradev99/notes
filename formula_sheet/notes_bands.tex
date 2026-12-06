@@ -31,6 +31,25 @@ Expanding in plane waves couples $\kk$ only to $\kk-\GG$:
 
 Start from free electrons, viewed in the reduced zone (the \emph{empty lattice}): bands $\hbar^2|\kk-\GG|^2/2m$, folded back. A weak potential matters only where two folded parabolas cross, i.e.\ on Bragg planes, because only there are the coupled waves degenerate.
 
+\begin{formula}[Non-degenerate]
+\[
+E_n^{(1)}=\langle n|V|n\rangle,\qquad
+E_n^{(2)}=\sum_{m\ne n}\frac{|\langle m|V|n\rangle|^2}{E_n-E_m},
+\]
+\[
+|n^{(1)}\rangle=\sum_{m\ne n}\frac{\langle m|V|n\rangle}{E_n-E_m}|m\rangle .
+\]
+Second order always pushes the ground state down (level repulsion).
+\end{formula}
+
+\begin{formula}[Degenerate (secular equation)]
+If $d$ states are (nearly) degenerate, diagonalise $H$ exactly in that subspace:
+\[
+\det\big[\langle i|H|j\rangle-E\,\delta_{ij}\big]_{i,j=1}^{d}=0 .
+\]
+The remaining states can be added at second order. This is the nearly-free-electron gap ($d=2$ at a zone face, $d>2$ at corners).
+\end{formula}
+
 \begin{formula}[Two-wave approximation]
 Near the Bragg plane of $\GG$:
 \[

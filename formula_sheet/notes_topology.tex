@@ -46,6 +46,29 @@ $\bm{\mathcal A}$ is real because $\langle n|n\rangle=1$ makes $\langle n|\nabla
 \end{tikzpicture}
 }{For $H=\bm d\cdot\bm\sigma$, the Berry phase is half the solid angle swept by $\hat{\bm d}$. The degeneracy at $\bm d=0$ acts as a monopole of strength $\tfrac12$. No single smooth gauge covers the whole sphere: the Dirac-string obstruction.}
 
+\textbf{Two-level toolkit.}
+\begin{formula}
+\[
+\sigma_i\sigma_j=\delta_{ij}+i\epsilon_{ijk}\sigma_k,
+\]
+\[
+(\bm a\cdot\bm\sigma)(\bm b\cdot\bm\sigma)=\bm a\cdot\bm b+i(\bm a\times\bm b)\cdot\bm\sigma .
+\]
+$H=d_0+\bm d\cdot\bm\sigma$ has
+\[
+E_\pm=d_0\pm|\bm d|,\qquad (\bm d\cdot\bm\sigma)^2=|\bm d|^2 .
+\]
+With $\hat{\bm d}=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$:
+\[
+|+\rangle=\begin{pmatrix}\cos\frac\theta2\\ e^{i\phi}\sin\frac\theta2\end{pmatrix},\qquad
+|-\rangle=\begin{pmatrix}-e^{-i\phi}\sin\frac\theta2\\ \cos\frac\theta2\end{pmatrix}.
+\]
+\end{formula}
+\begin{itemize}
+\item General $2\times2$: $\lambda=\tfrac12\operatorname{tr}\pm\sqrt{\tfrac14(\operatorname{tr})^2-\det}$.
+\item $e^{i\alpha\hat n\cdot\bm\sigma}=\cos\alpha+i\sin\alpha\,\hat n\cdot\bm\sigma$.
+\end{itemize}
+
 \subsection{Bloch bands: connection, curvature, Chern number}
 
 For Bloch bands the parameter is $\kk$ and the states are $|u_{n\kk}\rangle$. (Not $\psi_{n\kk}$: Bloch states at different $\kk$ are orthogonal.)
@@ -304,8 +327,4 @@ End state: on the A sublattice at $E=0$, the $B_n$ row requires $t_1c_n+t_2c_{n+
 \item A domain wall between the two phases binds a zero mode and charge $\pm e/2$. This is half an electron, fixed by $\Delta P=e/2$.
 \end{itemize}
 
-\textbf{Adiabatic pumping.} Cycling $H(k,t)$ in time shifts the polarisation by
-\[
-\Delta P=e\,C_{(k,t)},
-\]
-the Chern number on the $(k,t)$ torus. This is the Thouless pump, and it is Laughlin's flux argument in 1D form.
+\textbf{Adiabatic pumping.} Cycling $H(k,t)$ in time shifts the polarisation by $\Delta P=e\,C_{(k,t)}$ (the Chern number on the $(k,t)$ torus): the Thouless pump, Laughlin's argument in 1D.
