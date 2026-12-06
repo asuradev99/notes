@@ -30,6 +30,25 @@ Steady state, $\dot{\bm p}=0$: $\bm p/\tau=-e(\EE+\vv\times\BB)$.
 \item The sign of $R_H$ can come out positive, and the heat capacity comes out far too large. Drude cannot explain either; Sommerfeld (quantum statistics) and band theory (holes) fix them.
 \end{itemize}
 
+\begin{formula}[Relaxation-time equation of motion]
+\[
+m^*\Big(\frac{d}{dt}+\frac1\tau\Big)\vv=-e(\EE+\vv\times\BB)
+\]
+gives the tensor $\bm j=\sigma\EE$. Boltzmann form (any band, isotropic):
+\[
+\sigma=e^2\tau\!\int\!\frac{2\,d^dk}{(2\pi)^d}\frac{v^2}{d}\Big(-\frac{\partial f}{\partial\varepsilon}\Big)=e^2\tau\,g(E_F)\frac{v_F^2}{d}.
+\]
+For a parabolic band this is $ne^2\tau/m^*$.
+\end{formula}
+
+\begin{formula}[Combining tensors (used for Hall measurements)]
+Parallel carriers add conductivities: $\sigma=\sum_i\sigma_i$. Then invert:
+\[
+\rho=\sigma^{-1},\qquad
+\begin{pmatrix}a&b\\-b&a\end{pmatrix}^{-1}=\frac{1}{a^2+b^2}\begin{pmatrix}a&-b\\b&a\end{pmatrix}.
+\]
+\end{formula}
+
 \subsection{Sommerfeld: the Fermi sea}
 
 Fill plane-wave states $\varepsilon=\hbar^2k^2/2m$, two per $\kk$ (spin), up to $\kF$.
@@ -64,6 +83,58 @@ Then $N(E)\propto E^{3/2}$, so $g=dn/dE=\frac32\frac nE$. Mean energy: $\langle 
 
 \subsection{Density of states}
 
+\begin{formula}[Composition rule]
+If $f$ has simple zeros at $x_i$:
+\[
+\delta\big(f(x)\big)=\sum_i\frac{\delta(x-x_i)}{|f'(x_i)|}.
+\]
+Only zeros inside the integration range count. In particular, $k=|\kk|\ge0$ has a single root.
+\end{formula}
+
+\begin{formula}[Representations]
+\[
+\delta(x)=\int\frac{dk}{2\pi}e^{ikx},
+\]
+\[
+\delta(x)=\lim_{\eta\to0}\frac1\pi\frac{\eta}{x^2+\eta^2},
+\]
+\[
+\delta(\varepsilon-\mu)=-\frac{\partial f}{\partial\varepsilon}\Big|_{T\to0}.
+\]
+On a lattice (Kronecker version):
+\[
+\frac1N\sum_{\RR}e^{i(\kk-\kk')\cdot\RR}=\delta_{\kk\kk'}\ \ (\kk,\kk'\in\BZ).
+\]
+\end{formula}
+\begin{formula}[Counting states]
+Periodic boundary conditions give one $\kk$ per $(2\pi)^d/V$:
+\[
+\sum_{\kk}F(\kk)\ \to\ V\!\int\!\frac{d^dk}{(2\pi)^d}F(\kk),\qquad
+\sum_{\kk\in\BZ}1=N .
+\]
+Measures:
+\[
+d^2k=k\,dk\,d\phi\to2\pi k\,dk,\qquad d^3k\to4\pi k^2dk .
+\]
+\end{formula}
+
+\begin{formula}[DOS from a delta function]
+\[
+g(E)=\frac{g_sg_v}{(2\pi)^d}\int d^dk\,\delta\big(E-E(\kk)\big)
+\]
+\[
+\phantom{g(E)}=\frac{g_sg_v}{(2\pi)^d}\oint_{E}\frac{dS}{|\nabla_{\kk}E|}.
+\]
+For an isotropic band in 2D:
+\[
+g(E)=\frac{g_sg_v}{2\pi}\,\frac{k}{|dE/dk|}\Big|_{E(k)=E}.
+\]
+Parabolic: $k/(dE/dk)=m/\hbar^2$, which is constant. Dirac: $k/(dE/dk)=|E|/\hbar^2v^2$.
+\end{formula}
+
+\textbf{Degeneracy checklist.} Before integrating, multiply in $g_s=2$ (spin, unless split by a field) and $g_v$ (valleys: $g_v=2$ in graphene, and multivalley semiconductors have more). Missing $g_v$ is the most common error.
+
+
 Counting states in $\kk$-space, $(2\pi)^d/V$ per state, and converting to energy:
 \begin{formula}
 \[
@@ -96,6 +167,22 @@ In general $g(\EF)=\dfrac d2\dfrac n{\EF}$.
 
 Any property that needs electrons to change state samples only the shell near $\EF$, so it is proportional to $g(\EF)$.
 
+\begin{formula}[Grand potential (independent fermions)]
+\[
+\Omega=-\kB T\sum_s\ln\big(1+e^{-\beta(\varepsilon_s-\mu)}\big),
+\]
+\[
+N=-\frac{\partial\Omega}{\partial\mu},\qquad M=-\frac{\partial\Omega}{\partial B}.
+\]
+At $T=0$: $\Omega=\sum_{\varepsilon_s<\mu}(\varepsilon_s-\mu)$. Each state is occupied with $f_{FD}=1/(e^{\beta(\varepsilon-\mu)}+1)$.
+\end{formula}
+
+\textbf{Fixed $n$ vs.\ fixed $\mu$.} In a metal $n$ is fixed. So $\mu$ (equivalently $E_F$) is \emph{determined} by
+\[
+n=\int g(\varepsilon)f(\varepsilon)\,d\varepsilon .
+\]
+Every time $g$ changes (field, Zeeman splitting, Landau levels), re-solve for $\mu$ first.
+
 \begin{formula}[Sommerfeld expansion]
 \[
 \int H(\varepsilon)f(\varepsilon)\,d\varepsilon=\int^{\mu}H\,d\varepsilon+\frac{\pi^2}{6}(\kB T)^2H'(\mu)+\dots
@@ -112,6 +199,14 @@ $-\partial_\varepsilon f$ is a peak of width $\kB T$ at $\mu$. Taylor-expand $K$
 Heat capacity: hold $n$ fixed, so $\mu$ shifts to keep $\int gf$ constant. Then $U(T)-U(0)=\frac{\pi^2}6(\kB T)^2g(\EF)$, and differentiating gives $C_{el}$.
 \end{deriv}
 
+Fermi integrals:
+\[
+\int_0^\infty\frac{x^{s-1}dx}{e^x+1}=(1-2^{1-s})\Gamma(s)\zeta(s),
+\]
+\[
+\int_{-\infty}^{\infty}\frac{x^2e^x\,dx}{(e^x+1)^2}=\frac{\pi^2}3 .
+\]
+
 \begin{formula}[Linear-$T$ heat capacity]
 \[
 C_{el}=\frac{\pi^2}{3}\kB^2T\,g(\EF)=\frac{\pi^2}2n\kB\frac{T}{T_F}.
@@ -127,7 +222,7 @@ M=\muB(n_\uparrow-n_\downarrow)\approx\muB^2g(\EF)B,
 \[
 \chi_P=\mu_0\muB^2g(\EF).
 \]
-It is temperature independent, unlike Curie's $1/T$ for free spins.
+It is temperature independent, unlike Curie's $1/T$ for free spins. For comparison, free moments give the Curie law $M=n\mu^2B/\kB T$.
 \end{formula}
 \begin{deriv}{Pauli}
 Each spin band holds half the DOS and is shifted by $\mp\muB B$. Filling to a common $\EF$ gives

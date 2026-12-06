@@ -16,6 +16,25 @@ Expand the crystal energy to second order in the displacements $u$. Newton's law
 \end{tikzpicture}
 }{Monatomic chain: masses $m$ joined by springs $K$.}
 
+\textbf{General method.} The same plane-wave substitution works for every periodic linear problem in this course:
+\begin{formula}[Bloch ansatz for any periodic linear problem]
+If a linear equation (Schr\"odinger, Newton, spin precession) is invariant under $\RR\to\RR+\aaa$, try
+\[
+x_\alpha(\RR)=x_\alpha\,e^{i\kk\cdot\RR}\quad(\alpha=\text{site or orbital in the cell}).
+\]
+Every coupling between cells $\RR$ and $\RR+\bm\delta$ becomes a phase $e^{i\kk\cdot\bm\delta}$, and the problem collapses to a $p\times p$ matrix ($p$ = degrees of freedom per cell):
+\[
+\det\big[M(\kk)-\lambda\big]=0 .
+\]
+\end{formula}
+\begin{itemize}
+\item Phonons: $\lambda=m\omega^2$, with $M$ the dynamical matrix.
+\item Tight binding: $\lambda=E$, with $M=H(\kk)$.
+\item Magnons: $\lambda=\hbar\omega$, from the one-flip hopping.
+\item Nearly free electrons: work in the plane-wave basis $\kk-\GG$ instead.
+\end{itemize}
+The number of branches equals $p$, and $\kk$ is defined modulo $\GG$.
+
 \begin{formula}[Monatomic chain]
 \[
 \omega=2\sqrt{\frac Km}\left|\sin\frac{ka}2\right|,\qquad v_s=a\sqrt{\frac Km}.
@@ -71,6 +90,16 @@ where $\mu^{-1}=1/m_1+1/m_2$. At the zone edge the branches sit at $\sqrt{2K/m_{
 \subsection{Phonons as bosons}
 
 Each normal mode is a harmonic oscillator. Its quanta, phonons, obey Bose statistics with zero chemical potential:
+\begin{formula}[Partition function]
+\[
+Z=\sum e^{-\beta E},\qquad F=-\kB T\ln Z,
+\]
+\[
+U=-\partial_\beta\ln Z,\qquad C=\partial_TU .
+\]
+For one oscillator, $\langle E\rangle=\hbar\omega(n_{BE}+\tfrac12)$, which tends to $\kB T$ at high $T$.
+\end{formula}
+
 \begin{formula}
 \[
 \langle n\rangle=\frac1{e^{\hbar\omega/\kB T}-1},
@@ -151,6 +180,8 @@ Energy and heat capacity of a gapless mode reduce to:
 \end{itemize}
 High $T$ ($x\ll1$): $\dfrac{x^2e^x}{(e^x-1)^2}\to1$ per mode, which gives Dulong--Petit.
 \end{formula}
+
+Expansions: $\dfrac{1}{e^x-1}\approx\dfrac1x-\dfrac12+\dfrac{x}{12}$ for $x\ll1$, and $\approx e^{-x}$ for $x\gg1$.
 
 \textbf{Dimension counting.} A gapless mode with $\omega\propto k^s$ in $d$ dimensions has $g\propto\omega^{d/s-1}$ and gives $C\propto T^{d/s}$:
 \begin{itemize}

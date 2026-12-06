@@ -5,6 +5,26 @@
 
 In a field $B\hat z$ the in-plane motion of a 2D electron is a harmonic oscillator at the cyclotron frequency. Its guiding centre is free, so each level is hugely degenerate.
 
+\begin{formula}[Minimal coupling (charge $-e$)]
+\[
+H=\frac{(\bm p+e\bm A)^2}{2m}-e\phi,\qquad \BB=\nabla\times\bm A .
+\]
+Gauge freedom: $\bm A\to\bm A+\nabla\Lambda$, $\psi\to e^{-ie\Lambda/\hbar}\psi$. Common gauges for $\BB=B\hat z$:
+\[
+\bm A_{\text{Landau}}=(0,Bx,0),
+\]
+\[
+\bm A_{\text{sym}}=\tfrac B2(-y,x,0).
+\]
+\end{formula}
+\begin{itemize}
+\item Physical phases are gauge invariant only around closed loops:
+\[
+\oint\bm A\cdot d\bm l=\Phi\ \Rightarrow\ \text{Aharonov--Bohm phase }e\Phi/\hbar.
+\]
+\item A whole flux quantum $\phi_0=h/e$ is a pure gauge change: the spectrum maps to itself. This is behind the Laughlin argument and Dirac quantisation.
+\end{itemize}
+
 \begin{formula}
 \[
 E_n=\hbar\omega_c\big(n+\tfrac12\big),\qquad \omega_c=\frac{eB}{m},\qquad \ell_B=\sqrt{\frac{\hbar}{eB}}.
@@ -73,9 +93,22 @@ including a zero-energy level shared by electrons and holes. Each level is 4-fol
 }{Clean 2D gas at fixed density. $E_F$ sits in the highest partly filled level and jumps down each time a level empties as $B$ grows (i.e.\ as $\nu$ decreases):
 $E_F=E_F^{(0)}\,([\nu]+\tfrac12)/\nu$ (spin-resolved levels).}
 
+A level broadened by lifetime $\tau$ has a Lorentzian DOS of half-width $\Gamma=\hbar/2\tau$:
+\[
+\frac1\pi\frac{\Gamma}{(E-E_n)^2+\Gamma^2}\ \xrightarrow{\Gamma\to0}\ \delta(E-E_n).
+\]
+
 \subsection{Onsager quantisation}
 
 Semiclassically, a closed orbit is allowed only if it encloses a quantised area. This works for any band shape, not just parabolic.
+\begin{formula}[Bohr--Sommerfeld]
+\[
+\oint p\,dq=2\pi\hbar\,(n+\gamma),
+\]
+with $\gamma=\tfrac12$ for two soft turning points.
+With a field use the canonical momentum $\bm P=\hbar\kk-e\bm A$; this leads to Onsager. A Berry phase shifts $\gamma$.
+\end{formula}
+
 \begin{formula}[Onsager]
 \[
 A(E_n,k_\parallel)=\frac{2\pi eB}{\hbar}\,(n+\gamma),\qquad \gamma=\frac12-\frac{\gamma_{\text{Berry}}}{2\pi}.
@@ -134,6 +167,8 @@ R_D=e^{-\pi/\omega_c\tau_q}.
 \]
 Heavy orbits die first as $T$ rises, so fitting $R_T(T)$ measures $m_c$. Disorder damps the oscillations through the quantum lifetime $\tau_q$.
 \end{formula}
+
+Limits: $\dfrac{x}{\sinh x}\approx1-\dfrac{x^2}{6}$ for $x\ll1$, and $\approx2xe^{-x}$ for $x\gg1$ (exponential damping at high $T$).
 
 \textbf{dHvA vs.\ SdH.}
 \begin{itemize}

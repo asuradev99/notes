@@ -12,6 +12,13 @@ Build a wave packet from Bloch states of one band, centred at $\kk$. It moves at
 (M^{-1})_{ij}=\frac1{\hbar^2}\frac{\partial^2E}{\partial k_i\partial k_j}.
 \]
 \end{formula}
+\begin{formula}[Hellmann--Feynman]
+\[
+\frac{\partial E_n}{\partial\lambda}=\Big\langle n\Big|\frac{\partial H}{\partial\lambda}\Big|n\Big\rangle .
+\]
+With $\lambda=\kk$ this gives $\hbar\vv=\nabla_{\kk}E$. With $\lambda=B$ it gives $M=-\partial E/\partial B$.
+\end{formula}
+
 \begin{deriv}{velocity and force}
 \begin{itemize}
 \item Group velocity of a packet: $\vv=\partial\omega/\partial\kk=\nabla_{\kk}E/\hbar$. (Also $\langle\psi_{n\kk}|\hat{\bm p}/m|\psi_{n\kk}\rangle=\nabla_{\kk}E/\hbar$.)
@@ -186,6 +193,16 @@ np=n_i^2=N_cN_ve^{-E_g/\kB T},
 \mu_i=\frac{E_c+E_v}{2}+\frac34\kB T\ln\frac{m_h}{m_e}.
 \]
 \end{formula}
+\begin{formula}[Gaussian and related integrals]
+\[
+\int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt{\frac\pi a},\qquad
+\int_0^\infty x^{n}e^{-x}dx=n!,
+\]
+\[
+\int_0^\infty\sqrt x\,e^{-x}dx=\frac{\sqrt\pi}2 .
+\]
+\end{formula}
+
 \begin{deriv}{$N_c$}
 For $E_c-\mu\gg\kB T$, $f\approx e^{-(E-\mu)/\kB T}$, so
 \[
