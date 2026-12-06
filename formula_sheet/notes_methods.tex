@@ -1,0 +1,284 @@
+%=====================================================================
+\section{General Methods}
+
+Almost every result in this course comes from a small set of moves. They are collected here first; the later sections apply them.
+
+\subsection{Translation symmetry: the plane-wave ansatz}
+
+\begin{formula}[Bloch ansatz for any periodic linear problem]
+If a linear equation (Schr\"odinger, Newton, spin precession) is invariant under $\RR\to\RR+\aaa$, try
+\[
+x_\alpha(\RR)=x_\alpha\,e^{i\kk\cdot\RR}\quad(\alpha=\text{site or orbital in the cell}).
+\]
+Every coupling between cells $\RR$ and $\RR+\bm\delta$ becomes a phase $e^{i\kk\cdot\bm\delta}$, and the problem collapses to a $p\times p$ matrix ($p$ = degrees of freedom per cell):
+\[
+\det\big[M(\kk)-\lambda\big]=0 .
+\]
+\end{formula}
+\begin{itemize}
+\item Phonons: $\lambda=m\omega^2$, with $M$ the dynamical matrix.
+\item Tight binding: $\lambda=E$, with $M=H(\kk)$.
+\item Magnons: $\lambda=\hbar\omega$, from the one-flip hopping.
+\item Nearly free electrons: work in the plane-wave basis $\kk-\GG$ instead.
+\end{itemize}
+The number of branches equals $p$, and $\kk$ is defined modulo $\GG$.
+
+\subsection{Perturbation theory}
+
+\begin{formula}[Non-degenerate]
+\[
+E_n^{(1)}=\langle n|V|n\rangle,\qquad
+E_n^{(2)}=\sum_{m\ne n}\frac{|\langle m|V|n\rangle|^2}{E_n-E_m},
+\]
+\[
+|n^{(1)}\rangle=\sum_{m\ne n}\frac{\langle m|V|n\rangle}{E_n-E_m}|m\rangle .
+\]
+Second order always pushes the ground state down (level repulsion).
+\end{formula}
+
+\begin{formula}[Degenerate (secular equation)]
+If $d$ states are (nearly) degenerate, diagonalise $H$ exactly in that subspace:
+\[
+\det\big[\langle i|H|j\rangle-E\,\delta_{ij}\big]_{i,j=1}^{d}=0 .
+\]
+The remaining states can be added at second order. This is the nearly-free-electron gap ($d=2$ at a zone face, $d>2$ at corners).
+\end{formula}
+
+\begin{formula}[Hellmann--Feynman]
+\[
+\frac{\partial E_n}{\partial\lambda}=\Big\langle n\Big|\frac{\partial H}{\partial\lambda}\Big|n\Big\rangle .
+\]
+With $\lambda=\kk$ this gives $\hbar\vv=\nabla_{\kk}E$. With $\lambda=B$ it gives $M=-\partial E/\partial B$.
+\end{formula}
+
+\subsection{Fields and gauges}
+
+\begin{formula}[Minimal coupling (charge $-e$)]
+\[
+H=\frac{(\bm p+e\bm A)^2}{2m}-e\phi,\qquad \BB=\nabla\times\bm A .
+\]
+Gauge freedom: $\bm A\to\bm A+\nabla\Lambda$, $\psi\to e^{-ie\Lambda/\hbar}\psi$. Common gauges for $\BB=B\hat z$:
+\[
+\bm A_{\text{Landau}}=(0,Bx,0),
+\]
+\[
+\bm A_{\text{sym}}=\tfrac B2(-y,x,0).
+\]
+\end{formula}
+\begin{itemize}
+\item Physical phases are gauge invariant only around closed loops:
+\[
+\oint\bm A\cdot d\bm l=\Phi\ \Rightarrow\ \text{Aharonov--Bohm phase }e\Phi/\hbar.
+\]
+\item A whole flux quantum $\phi_0=h/e$ is a pure gauge change: the spectrum maps to itself. This is behind the Laughlin argument and Dirac quantisation.
+\end{itemize}
+
+\begin{formula}[Bohr--Sommerfeld]
+\[
+\oint p\,dq=2\pi\hbar\,(n+\gamma),
+\]
+with $\gamma=\tfrac12$ for two soft turning points.
+With a field use the canonical momentum $\bm P=\hbar\kk-e\bm A$; this leads to Onsager. A Berry phase shifts $\gamma$.
+\end{formula}
+
+\subsection{Statistical mechanics}
+
+\begin{formula}[Partition functions]
+\[
+Z=\sum e^{-\beta E},\qquad F=-\kB T\ln Z,
+\]
+\[
+U=-\partial_\beta\ln Z,\qquad C=\partial_TU .
+\]
+Grand potential for independent fermions:
+\[
+\Omega=-\kB T\sum_s\ln\big(1+e^{-\beta(\varepsilon_s-\mu)}\big),
+\]
+\[
+N=-\frac{\partial\Omega}{\partial\mu},\qquad M=-\frac{\partial\Omega}{\partial B}.
+\]
+At $T=0$: $\Omega=\sum_{\varepsilon_s<\mu}(\varepsilon_s-\mu)$.
+\end{formula}
+
+\begin{formula}[Occupations]
+\[
+f_{FD}=\frac1{e^{\beta(\varepsilon-\mu)}+1},\qquad n_{BE}=\frac1{e^{\beta\hbar\omega}-1},
+\]
+with $\mu=0$ for phonons and magnons.
+Oscillator: $\langle E\rangle=\hbar\omega(n_{BE}+\tfrac12)$, which tends to $\kB T$ at high $T$. Free moments: $M=n\mu^2B/\kB T$ (Curie).
+\end{formula}
+
+\textbf{Fixed $n$ vs.\ fixed $\mu$.} In a metal $n$ is fixed. So $\mu$ (equivalently $E_F$) is \emph{determined} by
+\[
+n=\int g(\varepsilon)f(\varepsilon)\,d\varepsilon .
+\]
+Every time $g$ changes (field, Zeeman splitting, Landau levels), re-solve for $\mu$ first.
+
+\begin{fact}[Low-$T$ scaling]
+A gapless mode $\omega\propto k^s$ in $d$ dimensions has $g\propto\omega^{d/s-1}$, which gives
+\[
+U\propto T^{d/s+1},\qquad C\propto T^{d/s}.
+\]
+A gap $\Delta$ gives $C\propto e^{-\Delta/\kB T}$. For fermions only a shell $\kB T$ wide at $E_F$ participates, so $C\propto g(E_F)T$.
+\end{fact}
+
+\subsection{Transport and response}
+
+\begin{formula}[Relaxation-time equation of motion]
+\[
+m^*\Big(\frac{d}{dt}+\frac1\tau\Big)\vv=-e(\EE+\vv\times\BB)
+\]
+gives the tensor $\bm j=\sigma\EE$. Boltzmann form (any band, isotropic):
+\[
+\sigma=e^2\tau\!\int\!\frac{2\,d^dk}{(2\pi)^d}\frac{v^2}{d}\Big(-\frac{\partial f}{\partial\varepsilon}\Big)=e^2\tau\,g(E_F)\frac{v_F^2}{d}.
+\]
+For a parabolic band this is $ne^2\tau/m^*$.
+\end{formula}
+
+\begin{formula}[Combining tensors]
+Parallel carriers add conductivities: $\sigma=\sum_i\sigma_i$. Then invert:
+\[
+\rho=\sigma^{-1},\qquad
+\begin{pmatrix}a&b\\-b&a\end{pmatrix}^{-1}=\frac{1}{a^2+b^2}\begin{pmatrix}a&-b\\b&a\end{pmatrix}.
+\]
+\end{formula}
+
+\textbf{Kinetic theory:} $\kappa=\tfrac13Cv\ell$. \textbf{Landauer:} each ballistic channel gives $G=e^2/h$ per spin.
+
+\subsection{Delta functions}
+
+\begin{formula}[Composition rule]
+If $f$ has simple zeros at $x_i$:
+\[
+\delta\big(f(x)\big)=\sum_i\frac{\delta(x-x_i)}{|f'(x_i)|}.
+\]
+Only zeros inside the integration range count. In particular, $k=|\kk|\ge0$ has a single root.
+\end{formula}
+
+\begin{formula}[Representations]
+\[
+\delta(x)=\int\frac{dk}{2\pi}e^{ikx}=\lim_{\eta\to0}\frac1\pi\frac{\eta}{x^2+\eta^2},
+\]
+\[
+\delta(\varepsilon-\mu)=-\frac{\partial f}{\partial\varepsilon}\Big|_{T\to0}.
+\]
+On a lattice (Kronecker version):
+\[
+\frac1N\sum_{\RR}e^{i(\kk-\kk')\cdot\RR}=\delta_{\kk\kk'}\ \ (\kk,\kk'\in\BZ).
+\]
+\end{formula}
+
+\subsection{Sums to integrals}
+
+\begin{formula}[Counting states]
+Periodic boundary conditions give one $\kk$ per $(2\pi)^d/V$:
+\[
+\sum_{\kk}F(\kk)\ \to\ V\!\int\!\frac{d^dk}{(2\pi)^d}F(\kk),\qquad
+\sum_{\kk\in\BZ}1=N .
+\]
+Measures:
+\[
+d^2k=k\,dk\,d\phi\to2\pi k\,dk,\qquad d^3k\to4\pi k^2dk .
+\]
+\end{formula}
+
+\begin{formula}[DOS from a delta function]
+\[
+g(E)=\frac{g_sg_v}{(2\pi)^d}\int d^dk\,\delta\big(E-E(\kk)\big)
+\]
+\[
+\phantom{g(E)}=\frac{g_sg_v}{(2\pi)^d}\oint_{E}\frac{dS}{|\nabla_{\kk}E|}.
+\]
+For an isotropic band in 2D:
+\[
+g(E)=\frac{g_sg_v}{2\pi}\,\frac{k}{|dE/dk|}\Big|_{E(k)=E}.
+\]
+Parabolic: $k/(dE/dk)=m/\hbar^2$, which is constant. Dirac: $k/(dE/dk)=|E|/\hbar^2v^2$.
+\end{formula}
+
+\textbf{Degeneracy checklist.} Before integrating, multiply in $g_s=2$ (spin, unless split by a field) and $g_v$ (valleys: $g_v=2$ in graphene, and multivalley semiconductors have more). Missing $g_v$ is the most common error.
+
+\subsection{Thermal integrals}
+
+\begin{formula}[Bose and Fermi integrals]
+\[
+\int_0^\infty\frac{x^{s-1}}{e^x-1}dx=\Gamma(s)\zeta(s),
+\]
+\[
+\int_0^\infty\frac{x^{s-1}}{e^x+1}dx=(1-2^{1-s})\Gamma(s)\zeta(s).
+\]
+Useful values:
+\[
+\int_0^\infty\frac{x^3}{e^x-1}dx=\frac{\pi^4}{15},\quad
+\int_0^\infty\frac{x^4e^x}{(e^x-1)^2}dx=\frac{4\pi^4}{15},
+\]
+\[
+\int_0^\infty\frac{x\,dx}{e^x-1}=\frac{\pi^2}{6},\qquad
+\int_{-\infty}^{\infty}\frac{x^2e^x}{(e^x+1)^2}dx=\frac{\pi^2}3 .
+\]
+Also $\zeta(3/2)\approx2.612$, $\zeta(5/2)\approx1.341$, $\zeta(3)\approx1.202$.
+\end{formula}
+
+\begin{formula}[Gaussian and related integrals]
+\[
+\int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt{\frac\pi a},\qquad
+\int_0^\infty x^{n}e^{-x}dx=n!,
+\]
+\[
+\int_0^\infty\sqrt x\,e^{-x}dx=\frac{\sqrt\pi}2 .
+\]
+\end{formula}
+
+\subsection{Pauli matrices and $2\times2$ problems}
+
+\begin{formula}
+\[
+\sigma_i\sigma_j=\delta_{ij}+i\epsilon_{ijk}\sigma_k,
+\]
+\[
+(\bm a\cdot\bm\sigma)(\bm b\cdot\bm\sigma)=\bm a\cdot\bm b+i(\bm a\times\bm b)\cdot\bm\sigma .
+\]
+$H=d_0+\bm d\cdot\bm\sigma$ has
+\[
+E_\pm=d_0\pm|\bm d|,\qquad (\bm d\cdot\bm\sigma)^2=|\bm d|^2 .
+\]
+With $\hat{\bm d}=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$:
+\[
+|+\rangle=\begin{pmatrix}\cos\frac\theta2\\ e^{i\phi}\sin\frac\theta2\end{pmatrix},\qquad
+|-\rangle=\begin{pmatrix}-e^{-i\phi}\sin\frac\theta2\\ \cos\frac\theta2\end{pmatrix}.
+\]
+\end{formula}
+\begin{itemize}
+\item General $2\times2$: $\lambda=\tfrac12\operatorname{tr}\pm\sqrt{\tfrac14(\operatorname{tr})^2-\det}$.
+\item $e^{i\alpha\hat n\cdot\bm\sigma}=\cos\alpha+i\sin\alpha\,\hat n\cdot\bm\sigma$.
+\end{itemize}
+
+\subsection{Expansions and limits}
+
+\begin{formula}
+\[
+\cos x\approx1-\frac{x^2}{2},\quad \sqrt{1+x}\approx1+\frac x2-\frac{x^2}8,
+\]
+\[
+\frac{x}{\sinh x}\approx\begin{cases}1-\frac{x^2}6,&x\ll1\\2xe^{-x},&x\gg1\end{cases}
+\]
+\[
+\frac{1}{e^x-1}\approx\frac1x-\frac12+\frac{x}{12}\ (x\ll1);\ \ e^{-x}\ (x\gg1).
+\]
+\end{formula}
+
+\subsection{Fourier conventions}
+
+\begin{formula}
+\[
+f(\rr)=\int\frac{d^dk}{(2\pi)^d}\tilde f(\kk)e^{i\kk\cdot\rr},
+\]
+\[
+\tilde f(\kk)=\int d^dr\,f(\rr)e^{-i\kk\cdot\rr}.
+\]
+Coulomb: $\widetilde{1/r}=4\pi/k^2$ (3D) and $2\pi/k$ (2D). Lorentzian:
+\[
+\int\frac{dx}{\pi}\frac{\Gamma}{x^2+\Gamma^2}=1 .
+\]
+A level broadened by lifetime $\tau$ has a Lorentzian DOS of half-width $\Gamma=\hbar/2\tau$.
+\end{formula}
