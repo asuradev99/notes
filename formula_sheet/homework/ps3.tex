@@ -1,0 +1,199 @@
+\hwset{3}{Nearly-free electrons and van Hove singularities}{3}
+\begin{hwsol}
+
+\hwprob{1}
+
+\hwpart{a}
+\begin{itemize}
+\item These operations are: $\sigma_x,\sigma_y$, $\sigma_d$ (mirror through diagonal), $C_4$ (rotation by $90^\circ$).
+\item The potential must have the same symmetries as the lattice, so the lattice is square.
+\item Thus, notice that
+\end{itemize}
+\[
+U(x+a)=V_1\cos(G(x+a))\cos(Gy)+V_2\cos(G(x+y+a))
+\]
+\[
++V_3\cos(G(x-y+a))=U(x)
+\]
+Thus the lattice spacing must be $a$. So the lattice vectors are $\vec a_1=a\binom10$ and $\vec a_2=a\binom01$. Thus for reciprocal space
+\[
+\left.\begin{aligned}\vec b_1\cdot\vec a_1&=2\pi\\\vec b_1\cdot\vec a_2&=0\end{aligned}\right\}\Rightarrow b_xa=2\pi\Rightarrow\vec b_1=\frac{2\pi}a\binom10
+\]
+Similarly, $\vec b_2=\frac{2\pi}a\binom01$. So the reciprocal lattice looks like
+\hwimg{ps3_recip}{0.95}
+
+\hwpart{b} The two degenerate states at $X$ are $\vec k=(\frac G2,0)$ and $\vec k=(-\frac G2,0)$. The four degenerate states at $M$ are $\vec k=(\pm\frac G2,\pm\frac G2)$.
+
+\hwpart{c}
+\[
+U(x,y)=\frac{V_1}2\big[e^{iGx}+e^{-iGx}+e^{iGy}+e^{-iGy}\big]
+\]
+\[
++\frac{V_3}2\big[e^{iG(x+y)}+e^{-iG(x+y)}+e^{iG(x-y)}+e^{-iG(x-y)}\big]
+\]
+So $U(x,y)$ couples lattice points separated by $\binom G0,\binom{-G}0,\binom0G,\binom0{-G},\binom GG,\binom{-G}{-G},\binom G{-G},\binom{-G}G$
+\[
+\Rightarrow\ \boxed{\begin{aligned}&U_{G,0}=U_{-G,0}=U_{0,G}=U_{0,-G}=\tfrac{V_1}2\\&U_{G,G}=U_{-G,-G}=U_{G,-G}=U_{-G,G}=\tfrac{V_3}2\end{aligned}}
+\]
+\fbox{\parbox{0.92\linewidth}{Thus $U_{G,0}$ and $U_{-G,0}$ couple the $X$ states, while all 8 components couple the $M$ states.}}
+
+\hwprob{2}
+
+\hwpart{a} Consider a basis of $|1\rangle=e^{i\binom{G/2+q_x}{q_y}\cdot x}$, $|2\rangle=e^{i\binom{-G/2+q_x}{q_y}\cdot x}$:
+\[
+\langle1|H|1\rangle=\frac{\hbar^2((\frac G2+q_x)^2+(q_y)^2)}{2m},\qquad
+\langle2|H|2\rangle
+\]
+\[
+=\frac{\hbar^2((-\frac G2+q_x)^2+(q_y)^2)}{2m}
+\]
+\[
+\langle2|H|1\rangle=\langle1|H|2\rangle=\frac{V_1}2
+\]
+$V_3$ does not appear because it only couples $k$-states separated by diagonal vectors, e.g.\ $\binom{\pm G}{\pm G}$.
+
+\hwpart{b} $H_X(\vec q)|\psi\rangle=E(\vec q)|\psi\rangle$
+\[
+\Rightarrow\begin{bmatrix}\frac{\hbar^2}{2m}\big[(\frac G2+q_x)^2+q_y^2\big]&V_1/2\\V_1/2&\frac{\hbar^2}{2m}\big[(\frac G2-q_x)^2+q_y^2\big]\end{bmatrix}-E
+\]
+\[
+\to\begin{bmatrix}\frac{\hbar^2}{2m}\big[(\frac G2)^2+Gq_x+q_y^2+q_x^2\big]&V_1/2\\V_1/2&\frac{\hbar^2}{2m}\big[(\frac G2)^2-Gq_x+q_y^2+q_x^2\big]\end{bmatrix}
+\]
+\[
+=\underbrace{\begin{bmatrix}\frac{\hbar^2}{2m}\big[(\frac G2)^2+q_y^2+q_x^2\big]&0\\0&\frac{\hbar^2}{2m}\big[(\frac G2)^2+q_y^2+q_x^2\big]\end{bmatrix}}_{E_0=\frac{\hbar^2}{2m}[(\frac G2)^2+q_y^2+q_x^2]}
+\]
+\[
++\begin{bmatrix}Gq_x\frac{\hbar^2}{2m}&V_1/2\\V_1/2&-Gq_x\frac{\hbar^2}{2m}\end{bmatrix}
+\]
+So
+\[
+\det\begin{bmatrix}Gq_x\frac{\hbar^2}{2m}-E&V_1/2\\V_1/2&-Gq_x\frac{\hbar^2}{2m}-E\end{bmatrix}
+\]
+\[
+=\Big(Gq_x\frac{\hbar^2}{2m}-E\Big)\Big(-Gq_x\frac{\hbar^2}{2m}-E\Big)-\frac{V_1^2}4=0
+\]
+\[
+\Rightarrow E^2-G^2q_x^2\Big(\frac{\hbar^2}{2m}\Big)^2-\frac{V_1^2}4=0
+\]
+Adding the two contributions,
+\[
+\boxed{E=\frac{\hbar^2}{2m}\Big[\Big(\frac G2\Big)^2+q_y^2+q_x^2\Big]\pm\sqrt{\Big(Gq_x\frac{\hbar^2}{2m}\Big)^2+\Big(\frac{V_1}2\Big)^2}}
+\]
+Thus at $X$ ($q_x=q_y=0$), $E=\frac{\hbar^2}{2m}(\frac G2)^2\pm\frac{V_1}2$. Thus the gap is $V_1$.
+
+\hwpart{c}
+\[
+E-E_0=\frac{\hbar^2}{2m}\big[q_x^2+q_y^2\big]\pm\frac{V_1}2\sqrt{1+\frac{(Gq_x\frac{\hbar^2}{2m})^2}{(V_1/2)^2}}
+\]
+Assume that $\frac{V_1}2\gg\frac{Gq_x\hbar^2}{2m}$ \hwnote{(physical meaning of this?)}
+\[
+=\frac{\hbar^2}{2m}\big[q_x^2+q_y^2\big]\pm\frac{V_1}2\Big(1+\frac12\frac{(Gq_x\frac{\hbar^2}{2m})^2}{(V_1/2)^2}\Big)
+\]
+\[
+=\frac{\hbar^2}{2m}\big[q_x^2+q_y^2\big]\pm\Big(\frac{V_1}2+\frac{(\frac{G\hbar^2}{2m})^2q_x^2}{V_1}\Big)
+\]
+\[
+=\Big[\frac{\hbar^2}{2m}\pm\frac{G^2\hbar^4}{4m^2V_1}\Big]q_x^2+\Big[\frac{\hbar^2}{2m}\Big]q_y^2\ \pm\cancel{\frac{V_1}2}\ \text{constant term}
+\]
+\[
+\text{Thus}\quad\frac{\hbar^2}{2m_x^*}=\frac{\hbar^2}{2m}\pm\frac{G^2\hbar^4}{4m^2V_1}
+\]
+\[
+\approx\pm\frac{G^2\hbar^4}{4m^2V_1}\quad\text{because }V_1\ll\Big(\frac{\hbar^2}{2m}G\Big)^2
+\]
+\[
+\text{Thus}\quad m_x^*=\pm\frac{\hbar^2\,4m^2V_1}{2\,G^2\hbar^4}=\boxed{\pm\frac{2m^2V_1}{G^2\hbar^2}=m_x^*}\qquad\boxed{m_y^*=m}
+\]
+Thus for the lower band
+\[
+\boxed{\begin{aligned}&E_-(\vec q)-E_0=\frac{-\hbar^2}{2|m_x^*|}q_x^2+\frac{\hbar^2}{2m}q_y^2\ \Rightarrow\ \text{saddle point}\\
+\text{while}\ &E_+(\vec q)-E_0=\frac{\hbar^2}{2|m_x^*|}q_x^2+\frac{\hbar^2}{2m}q_y^2\ \Rightarrow\ \text{local min}\end{aligned}}
+\]
+
+\hwpart{d}
+\[
+\vec v_g^+(\vec q)=\frac1\hbar\nabla_kE_n(\vec k)\Big|=\Big(\frac{\hbar}{m_x^*}q_x,\frac\hbar mq_y\Big)\Big|_{q_x,q_y}
+\]
+\[
+=(0,0)\ \ \text{\color{Orange}?}
+\]
+\[
+\vec v_g^-(\vec q)=\Big(\frac{-\hbar}{m_x^*}q_x,\frac{\hbar q_y}m\Big)\Big|=(0,0)\quad\times
+\]
+By reflection symmetry, $V(\vec k)=V(-\vec k)$; additionally,
+\[
+H_{-k}=\frac{\hbar^2k^2}{2m}+V(-k)=\frac{\hbar^2k^2}{2m}+V(k)=H_k\ \Rightarrow\ E_n(\vec k)=E_n(-\vec k)
+\]
+Similarly, $E_n(\vec k+G)=E_n(\vec k)$.
+\[
+\text{Thus}\quad E_n\big(\tfrac G2+q_x,q_y\big)=E_n\big(-\tfrac G2-q_x,q_y\big)=E\big(\tfrac G2-q_x,q_y\big)
+\]
+\[
+\text{Thus}\quad V_g(q_x,q_y)=-V_g(q_x,q_y)\Rightarrow V_g(q_x,q_y)=0
+\]
+
+\hwpart{e}
+\[
+E_-(q)-E_0=\frac{\hbar^2}{2m}q_y^2-\frac{\hbar^2q_x^2}{2|m_x^*|}\ \to\ \text{saddle point}
+\]
+\hwimg{ps3_saddle}{0.75}
+$E$ increases in the $y$-direction, so
+\hwimg{ps3_contours}{0.75}
+The two horizontal contours connect as $E$ increases, then disconnect into two vertical halves.
+
+\hwprob{3}
+\hwimg{ps3_paraboloid}{0.55}
+\[
+\nu(E)=2\int\frac{d^2q}{(2\pi)^2}\delta\Big(E-\Big(\frac{\hbar^2q_x^2}{2m_x}+\frac{\hbar^2q_y^2}{2m_y}+E_c\Big)\Big)
+\]
+Let $p_x=\sqrt{\frac{\hbar^2}{2m_x}}q_x$, $p_y=\sqrt{\frac{\hbar^2}{2m_y}}q_y$
+\[
+\Rightarrow dq_xdq_y=\sqrt{\frac{2m_x}{\hbar^2}}\sqrt{\frac{2m_y}{\hbar^2}}=\frac{2\sqrt{m_xm_y}}{\hbar^2}d^2p
+\]
+\[
+=\frac{2\cdot2\sqrt{m_xm_y}}{(2\pi)^2\hbar^2}\int d^2p\,\delta\big(E-(p_x^2+p_y^2+E_c)\big)
+\]
+Now switch to polar coords: $p^2=p_x^2+p_y^2$
+\[
+=\frac{2\cdot2\sqrt{m_xm_y}}{(2\pi)^2\hbar^2}2\pi\int_0^\infty dp\,p\,\delta((E-E_c)-p^2)
+\]
+$\Rightarrow p=\sqrt{E-E_c}$; thus $\frac{d}{dp}((E-E_c)-p^2)=-2p$, thus $\delta((E-E_c)-p^2)=\frac{\delta(p-\sqrt{E-E_c})}{2p}$
+\[
+=\frac{4\sqrt{m_xm_y}}{2\pi\hbar^2}\frac12\int_0^\infty\delta(p-\sqrt{E-E_c})
+\]
+\[
+\boxed{\nu(E)=\frac{\sqrt{m_xm_y}}{\pi\hbar^2}\Theta(E-E_c)}
+\]
+For the saddle point,
+\[
+\nu(E)=\frac{4\sqrt{m_xm_y}}{(2\pi)^2\hbar^2}\int d^2p\,\delta\big(E-E_c-(p_y^2-p_x^2)\big)
+\]
+\[
+\nabla\big(E-E_c-(p_y^2-p_x^2)\big)=-2p_x\hat p_x+2p_y\hat p_y\ \Rightarrow\ |\nabla|=2\sqrt{p_x^2+p_y^2}
+\]
+\[
+\text{Thus}\quad\nu(E)=\frac{4\sqrt{m_xm_y}}{(2\pi)^2\hbar^2}\int_{E(p_x,p_y)=E_0-E_c}ds\,\frac1{2\sqrt{p_y^2+p_x^2}}
+\]
+Now parametrize: $p_x=\sqrt{E-E_c}\sinh(t)$, $p_y=\sqrt{E-E_c}\cosh(t)$, so that $p_y^2-p_x^2=(E-E_c)(\cosh^2(t)-\sinh^2(t))=E-E_c$ \checkmark
+\[
+\text{Thus}\quad ds=\sqrt{E-E_c}\sqrt{\sinh^2(t)+\cosh^2(t)}\,dt
+\ \Rightarrow\ \nu(E)
+\]
+\[
+=\frac{4\sqrt{m_xm_y}}{(2\pi)^2\hbar^2}\int_0\frac{dt}2
+\]
+Let the upper bound cutoff on $t=\sinh^{-1}\big(\frac{p_{\text{cut}}}{\sqrt{E-E_0}}\big)$ where $p_{\text{cut}}$ is when the Taylor-expansion dispersion no longer becomes appropriate. Thus
+\[
+\nu(E)=\frac{4\sqrt{m_xm_y}}{(2\pi)^2\hbar^2\cdot2}2\cdot\sinh^{-1}\Big(\frac{p_{\text{cut}}}{\sqrt{E-E_0}}\Big)
+\]
+But $\sinh^{-1}\big(\frac{p_{\text{cut}}}{\sqrt{E-E_0}}\big)\approx\ln\big(\frac{p_{\text{cut}}}{4\sqrt{E-E_0}}\big)$ for $p_{\text{cut}}\ll\sqrt{E-E_0}$.
+\[
+\text{Thus}\quad\boxed{\nu(E)\approx\frac{4\sqrt{m_xm_y}}{(2\pi)^2\hbar^2}\ln\Big(\frac{p_{\text{cut}}^2}{E-E_0}\Big)}
+\]
+So there is a singularity in the DOS.
+
+\hwpart{c} For a local min/max, the constant-energy contour's perimeter goes like $\sim p$, but $\nabla E$ also $\sim p$, so $\int\frac{ds}{|\nabla E|}\sim\int\frac pp\sim$ constant.
+
+But for a saddle point, the constant-energy contour doesn't shrink but $\nabla E$ still goes like $p$, so $\int\frac{ds}{|\nabla E|}\sim\int\frac1p\to\infty$ as $p\to0$.
+
+\end{hwsol}

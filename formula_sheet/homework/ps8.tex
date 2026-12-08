@@ -1,0 +1,143 @@
+\hwset{8}{Integer and fractional quantum Hall effect}{3}
+\begin{hwsol}
+
+\hwprob{1}
+
+\hwpart{a} Guiding center picture: electrons oscillate about center $\vec R$ w/ frequency $\omega_c$ and radius $\ell_B$.
+\begin{itemize}
+\item Guiding center coordinate $y_0=\ell_B^2k_x$
+\end{itemize}
+\hwimg{ps8_pot}{0.6}
+Taylor-expand $V(y)$ about $y_0$:
+\[
+V(y)\approx V(y_0)+(y-y_0)V'(y_0)=\underbrace{V(y_0)-V'(y_0)y_0}_{\text{constant}}+\underbrace{V'(y_0)y}_{\text{linear in }y}
+\]
+Thus the Hamiltonian is, neglecting cons[tants],
+\[
+H=\frac{\hat p_x^2}{2m}+\frac1{2m}\Big(\hat p_y^2-\frac{2eB}c\hat y\hat p_x+\frac{B^2}{c^2}\hat y^2\Big)+\hat yV'(y_0)+y_0-V'(y_0)y_0
+\]
+Thus by analogy w/ the res[ult] of problem 7,
+\[
+E_n(k_x)=\hbar\omega_c\Big(n+\frac12\Big)+y_0V'(y_0)+V(y_0)-V'(y_0)y_0
+\]
+\fbox{$E_n(k_x)=\hbar\omega_c(n+\frac12)+V(y_0)$}
+\hwimg{ps8_edge}{0.8}
+
+\hwpart{b}
+\[
+v_x=\frac1\hbar\frac{dE_n}{dk_x}=\frac1\hbar\frac{dV(y_0)}{dk_x}=\frac1\hbar V'(y_0)\frac{dy_0}{dk_x}=\frac1\hbar eE_y\ell_B^2
+\]
+but $\ell_B^2=\frac\hbar{eB}$, so \fbox{$v_x=\frac{E_y}B\hat x$; in general $\vec v=\frac{\vec E\times\vec B}{|B|^2}$}
+\begin{itemize}
+\item At the right edge $E_y$ is $+$ because $V'(y_0)$ is $+$, but at the left edge $E_y$ is $-$, so the right edge has opposite $v_x$.
+\item In order for an electron to flip its velocity it must go to a state which is on the opposite side of the sample, so cannot scatter within a single edge channel.
+\end{itemize}
+
+\hwpart{c} By Landauer--B\"uttiker,
+\[
+I=e\int\frac{dk}{2\pi}v(k)[f_L(k)-f_R(k)]=e\int\frac{dk}{2\pi}\frac1\hbar\frac{\partial E(k)}{\partial k}[f_L(k)-f_R(k)]
+\]
+\[
+=\frac e\hbar\int[f_L(k)-f_R(k)]\,dE=\frac eh\mu_L-\mu_R
+\]
+\[
+I=\frac{e^2}h\nabla V\ \Rightarrow\ \boxed{I_{\text{net}}=N\frac{e^2}h\nabla V}
+\]
+On the same side, $\rho_{xx}=0$ because $\nabla V=0$.
+\[
+\text{Thus}\quad R_H=\frac{\nabla V}{I_{\text{net}}}=\frac h{Ne^2}=\rho_H=\rho_{xy},\qquad
+\text{Thus}\quad\sigma_{xy}
+\]
+\[
+=\frac{-\rho_{xy}}{\rho_{xy}^2}=\frac{-1}{\rho_{xy}}=\boxed{\frac{-Ne^2}h=\sigma_{xy}}
+\]
+\begin{itemize}
+\item The disorder localizes states at tails of each LL, so when the Fermi level is between LL's it sits in a mobility gap; bulk carries no current.
+\item Edge states: carry current as they have group velocity, but only in one edge-dependent direction.
+\end{itemize}
+
+\hwprob{2}
+
+\hwpart{a} If $\nu=1$, then $N_e=N_\phi=\frac{BA}{\phi_0}\Rightarrow n_e=\frac B{\phi_0}$.
+\begin{itemize}
+\item Recall that the degeneracy per LL is $g(E)\Delta E=\frac m{2\pi\hbar^2}\cdot\frac{\hbar eB}m=\frac{eB}h=\frac B{\phi_0}$, so \# of filled states is exactly \# of states in one LL.
+\item Non-integer $\nu$ means at least one LL is partially filled. Then the ground state is degenerate as those electrons in the partially-filled LL can rearrange themselves in any occupation in that level.
+\end{itemize}
+
+\hwpart{b} $E(N=1)=\hbar\omega_c(\text{[illegible]}+\frac12)$
+\begin{itemize}
+\item All of the available states are degenerate at energy $\frac{-eB}{2m_e}$, and $\frac{\partial E}{\partial k}=0$, so $v_g=0$, so electrons don't drift.
+\end{itemize}
+The \# of possible configurations is
+\[
+\binom{N_\phi}{N_e}\propto\exp(A\cdot N_e)\ \text{for some const. }A
+\]
+which all have the same KE.
+\begin{itemize}
+\item Suppose the cyclotron energy $\frac{\hbar eB}m$ is large relative to e-e energy, e.g.\ $\frac{\hbar eB}m\gg\frac{e^2}{4\pi\epsilon_0\ell_B}$.
+\end{itemize}
+\hwimg{ps8_disks}{0.3}
+So electrons can't scatter into higher LL; thus the only other interaction left is the Coulomb interaction.
+
+\hwpart{c} (i) Consider the magnitude
+\[
+|(z_i-z_j)^m|=|(R_{ij}e^{i\theta_{ij}})^m|=R_{ij}^m
+\]
+Thus $|\psi|^2\sim R_{ij}^{2m}$ (assuming constant $|z_i|$'s). As $i,j$ grow closer together, $R_{ij}^{2m}$ is suppressed like $2m$, so $|\psi|^2\to0$ like $R_{ij}^{2m}$.
+
+But an arbitrary antisymmetric wavefunction
+\[
+\psi(z_1,\dots z_n)=\text{Polynomial}(z_1,\dots z_N)\prod_{i=1}^Ne^{-|z_i|^2/4\ell^2}
+\]
+which [has] minimum power 1, so at minimum $|\psi(z_1\dots z_n)|^2\to0$ like $R_{ij}^2$, which is slower than $R_{ij}^m$.
+
+So $V\propto\frac1{R_{ij}}$ decreases as states w/ higher $R_{ij}$ favored.
+
+(ii)
+\hwimg{ps8_hole}{0.75}
+Larger exponent $m$ means steeper rise so flatter small area, so hole grows w/ exponent size.
+
+For the spacing, recall that
+\[
+N_e=\nu\cdot\frac A{2\pi\ell_B^2}\Rightarrow n_e=\frac\nu{2\pi\ell_B^2},\qquad n_e=\frac1{2\pi m\ell_B^2}
+\]
+the total area is
+\[
+A=\frac{N_e2\pi\ell_B^2}\nu=N_e2\pi\ell_B^2m
+\]
+So the average area per electron is $\frac A{N_e}=2\pi\ell_B^2m=\pi r_e^2$.
+
+Thus $r_e=\ell_0\sqrt{2m}$, which increases as $m$ increases.
+
+(iii) Pauli exclusion principle: if $m$ odd, then
+\[
+\psi(z_1\dots z_i\leftrightarrow z_j,\dots z_N)=(z_j-z_i)^m\prod_{\substack{k<\ell\\k\neq i\\\ell\neq j}}(z_k-z_\ell)^m\exp(\cdots)
+\]
+\[
+(\text{iff and only if }m\text{ odd})\quad=-(z_i-z_j)^m\prod_{\substack{k<\ell\\k\neq i\\\ell\neq j}}(z_k-z_\ell)^m\exp(\cdots)
+\]
+\[
+=-\psi(z_1,\dots z_i,z_j,\dots z_N)
+\]
+So Pauli exclusion holds iff $m$ odd.
+
+\hwpart{d}
+\hwimg{ps8_laughlin}{0.3}
+By Faraday's Law,
+\[
+\oint\vec E\cdot d\vec\ell=2\pi rE_\theta=-\frac{d\Phi}{dt}
+\]
+\[
+\text{Thus}\quad j_r=\sigma_{xy}\cdot-\frac{d\Phi}{dt}\cdot\frac1{2\pi r},\qquad
+I(r)=2\pi r\,j_r=-\sigma_{xy}\frac{d\Phi}{dt}=I,
+\]
+so it is the same everywhere in the bulk $\Rightarrow$ no charge accumulation in bulk.
+\[
+\text{Thus}\quad|Q_{\text{edge}}|=\Big|\int I\,dt\Big|=\Big|\int\sigma_{xy}\frac{d\Phi}{dt}dt\Big|=\frac{\nu e^2}h\Phi=\nu e=\frac em
+\]
+When $Q_{\text{edge}}$ is positive $\frac{+e}m$, then a quasihole is added.
+
+\hwprob{3}
+\hwpart{a} \hwnote{[left blank]}
+
+\end{hwsol}

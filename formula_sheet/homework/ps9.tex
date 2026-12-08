@@ -1,0 +1,287 @@
+\hwset{9}{Berry phase and Berry curvature}{2}
+\begin{hwsol}
+
+\hwprob{1}
+
+\hwpart{a} When $\theta=0$ or $\pi$, $|\chi,\theta=0,\phi\rangle=|\uparrow\rangle$, $|\chi,\theta=\pi,\phi\rangle=e^{i\phi}|\downarrow\rangle$.
+
+So at $\theta=\pi$, the state is not well-defined in this gauge. Since we can multiply by an arbitrary phase, define
+\[
+|\chi_{\theta,\phi}\rangle=e^{-i\phi}\cos\frac\theta2|\uparrow\rangle+\sin\frac\theta2|\downarrow\rangle
+\]
+which has no discontinuity near $\theta=\pi$.
+
+\hwpart{b}
+\[
+\partial_\theta|\chi_{\theta,\phi}\rangle=\frac{\partial}{\partial\theta}\begin{bmatrix}\cos\theta/2\\\sin\theta/2\,e^{i\phi}\end{bmatrix}
+\]
+\[
+=\frac12\begin{bmatrix}-\sin\theta/2\\\cos\theta/2\,e^{i\phi}\end{bmatrix}
+\]
+\[
+\text{So}\quad\langle\chi_{\theta,\phi}|\partial_\theta|\chi_{\theta,\phi}\rangle
+\]
+\[
+=\begin{bmatrix}\cos\theta/2\\\sin\theta/2\,e^{-i\phi}\end{bmatrix}\cdot\frac12\begin{bmatrix}-\sin\theta/2\\\cos\theta/2\,e^{i\phi}\end{bmatrix}
+\]
+\[
+=0
+\]
+\[
+\langle\chi_{\theta,\phi}|\partial_\phi|\chi_{\theta,\phi}\rangle
+\]
+\[
+=\begin{bmatrix}\cos\theta/2\\\sin\theta/2\,e^{-i\phi}\end{bmatrix}\cdot\begin{bmatrix}0\\i\sin\theta/2\,e^{i\phi}\end{bmatrix}
+\]
+\[
+=i\sin^2\theta/2
+\]
+Thus the Berry connection is $\begin{bmatrix}0\\-\sin^2(\frac\theta2)\end{bmatrix}$.
+
+Now we evaluate over the hemisphere outlined by $\theta=\frac\pi2$:
+\hwimg{ps9_hemi}{0.2}
+\[
+\Rightarrow\gamma=\int_0^{2\pi}-\sin^2\Big(\frac\pi4\Big)d\phi=-2\pi\sin^2\Big(\frac\pi4\Big)=-\pi
+\]
+\begin{itemize}
+\item The solid angle is $2\pi$, so $\gamma=-\frac12\Omega$.
+\end{itemize}
+
+\hwpart{c}
+\[
+\partial_\theta A_\phi=-2\sin\Big(\frac\theta2\Big)\cos\Big(\frac\theta2\Big)\cdot\frac12=-\frac12\sin(\theta),
+\]
+\[
+\qquad\partial_\phi A_\theta=0
+\]
+Thus the Berry curvature is $F=-\frac12\sin\theta$ \ ($\hat\theta\times\hat\phi=\hat r$). Thus $\frac FB=-\frac12$.
+
+But notice that in spherical coordinates the radial component of the curl is (letting $r=1$)
+\[
+(\nabla\times A)_r=\frac1{\sin\theta}\Big(\frac{\partial(A_\phi\sin\theta)}{\partial\theta}-\frac{\partial A_\theta}{\partial\varphi}\Big)\hat r
+\]
+\hwimg{ps9_sphcoord}{0.8}
+Since $\gamma=\int\vec A_\lambda\cdot d\vec\lambda$, to turn this into an integral over physical space, apply the transformation
+\[
+A_\theta'=A_\theta,\qquad A_\phi'=\frac{A_\phi}{\sin\phi}
+\]
+\[
+=\int\vec A'\cdot d\vec r=\int\nabla\times A'\,d\vec a
+\]
+\[
+\text{But}\quad\nabla\times\vec A'=\frac1{\sin\theta}\Big(\frac{\partial A_\phi}{\partial\theta}-\frac{\partial A_\theta}{\partial\phi}\Big)\hat r
+\]
+\[
+=\frac{F\hat r}{\sin\theta}=B\hat r
+\]
+\[
+\text{Thus}\quad\int\nabla\times A'\,d\vec a=\int B\,da=B\int da=B\Omega
+\]
+Since $B=-\frac12$, \fbox{$\gamma=-\frac12\Omega$, which matches} earlier result.
+
+\hwprob{2}
+\hwimg{ps9_cone}{0.18}
+
+\hwpart{a} The Hamiltonian is of the form $H(\vec k)=\begin{bmatrix}k_x\\k_y\\m\end{bmatrix}\cdot\vec\sigma$; the ground state is
+\[
+\text{let}\ \sin\theta=\frac{\sqrt{k_x^2+k_y^2}}{\sqrt{k_x^2+k_y^2+m^2}}=\frac KL,\qquad\cos\theta
+\]
+\[
+=\frac m{\sqrt{k_x^2+k_y^2+m^2}}=\frac mL
+\]
+\[
+|\hat n,-\rangle=-e^{-i\phi}\sin\frac\theta2|\uparrow\rangle+\cos\frac\theta2|\downarrow\rangle,
+\]
+\[
+\qquad\sin\Big(\frac12\cos^{-1}\Big(\frac m{\sqrt{m^2+K^2}}\Big)\Big)
+\]
+\begin{itemize}
+\item Compute $A_r,A_\phi$ rather than $A_x,A_y$.
+\end{itemize}
+\hwimg{ps9_loop}{0.15}
+Since $m,K$ do not change, only need to compute contribution from $A_\phi$:
+\[
+A_\phi=(\langle\hat n,-|i\nabla_k|\hat n-\rangle)_\phi=\frac1K\langle\hat n,-|i\partial_\phi|\hat n,-\rangle
+\]
+\[
+=\langle\hat n,-|i\frac{\partial}{\partial\phi}(-e^{-i\phi}\sin\tfrac\theta2)|\uparrow\rangle\frac1K
+\]
+\[
+=\langle\hat n,-|i\cdot-i\cdot-e^{-i\phi}\cdot\sin\tfrac\theta2|\uparrow\rangle\cdot\frac1K
+\]
+\[
+=-\langle\hat n,-|e^{-i\phi}\sin\tfrac\theta2|\uparrow\rangle\frac1K
+\]
+\[
+=\langle\uparrow|e^{-i\phi}\sin\tfrac\theta2e^{i\phi}\sin\tfrac\theta2|\downarrow\rangle\frac1K
+\]
+\[
+=\frac{\sin^2(\frac\theta2)}K
+\]
+\[
+\text{Thus}\quad\gamma=\int_0^{2\pi}A_\phi\cdot K\,d\phi=\sin^2\frac\theta2\cdot2\pi=2\pi\Big(\frac{1-\cos\theta}2\Big)
+\]
+\[
+\text{Thus}\quad\boxed{\gamma_-=\pi\Big(1-\frac m{\sqrt{K^2+m^2}}\Big)}
+\]
+
+\hwpart{b}
+\begin{itemize}
+\item Since $\vec A(k_x,k_y)$ has no vertical component, only $z$ component of curl contributes.
+\item In cylindrical coordinates
+\end{itemize}
+\[
+(\nabla\times A)_z=\frac1K\Big(\frac{\partial}{\partial K}(KA_\phi)-\frac{\partial A_K}{\partial\phi}\Big),
+\]
+\[
+\qquad
+\frac{\partial}{\partial K}(KA_\phi)=\frac{\partial}{\partial K}\Big(-\cos^2\Big(\frac\theta2\Big)\Big)
+\]
+\[
+\cos^2\Big(\frac\theta2\Big)=\frac{1+\cos\theta}2=\frac{1+\frac m{\sqrt{K^2+m^2}}}2=\frac12\Big(1+\frac m{\sqrt{K^2+m^2}}\Big)
+\]
+\[
+\text{Thus}\quad\frac{\partial}{\partial K}\Big(-\cos^2\Big(\frac\theta2\Big)\Big)
+\]
+\[
+=-\frac{\partial}{\partial K}\Big(\frac12\Big(1+\frac m{\sqrt{K^2+m^2}}\Big)\Big)=\frac m{4(K^2+m^2)^{3/2}}\cdot2K
+\]
+\[
+=\frac{\partial}{\partial K}(KA_\phi)
+\]
+\[
+A_K=\langle n,-|i\partial_K|\hat n,-\rangle=i\langle\hat n,-|\frac{\partial}{\partial K}\Big(-\sin\frac\theta2|\uparrow\rangle
+\]
+\[
++e^{i\phi}\cos\frac\theta2|\downarrow\rangle\Big)
+\]
+\[
+\frac{\partial}{\partial K}\Big(-\sin\frac\theta2|\uparrow\rangle+e^{i\phi}\cos\frac\theta2|\downarrow\rangle\Big)
+\]
+\[
+=\Big(-\frac12\cos\frac\theta2\cdot\frac{\partial\theta}{\partial K}|\uparrow\rangle+
+\]
+\[
+-e^{i\phi}\frac12\sin\Big(\frac\theta2\Big)\cdot\frac{\partial\theta}{\partial K}|\downarrow\rangle\Big)
+\]
+\[
+\text{Thus}\quad A_K=i\begin{bmatrix}-\sin\frac\theta2\\e^{i\phi}\cos\frac\theta2\end{bmatrix}\begin{bmatrix}-\frac12\cos\frac\theta2\frac{\partial\theta}{\partial K}\\-e^{i\phi}\frac12\sin\frac\theta2\frac{\partial\theta}{\partial K}\end{bmatrix}
+\]
+\[
+=i\Big[\frac12\sin\frac\theta2\cos\frac\theta2\frac{\partial\theta}{\partial K}-\sin\frac\theta2\cos\frac\theta2\frac{\partial\theta}{\partial K}\Big]
+\]
+\[
+=0
+\]
+\[
+\boxed{\text{Thus}\quad(\nabla\times\vec A)_z=\frac12\frac m{(K^2+m^2)^{3/2}}}
+\]
+
+\hwpart{c} Integrating,
+\[
+\int_{\{k_x,k_y\}}(\nabla\times A)_zda=\int\frac12\frac{Km}{(K^2+m^2)^{3/2}}\partial K\partial\phi
+\]
+\[
+=\pi m\int_0^K\frac K{(K^2+m^2)^{3/2}}\partial K=\pi m\frac{-1}{\sqrt{K^2+m^2}}\Big|_0^K
+\]
+\[
+=\pi m\Big(\frac{-1}{\sqrt{K^2+m^2}}+\frac1{|m|}\Big)=\boxed{\pi\Big(\mathrm{sgn}(m)-\frac m{\sqrt{K^2+m^2}}\Big)=\gamma}
+\]
+\[
+\text{Thus}\quad\gamma_1=\int(\nabla\times A_z)\cdot d\vec n=\int\vec A_n\cdot d\lambda=\pi\Big(1-\frac m{\sqrt{K^2+m^2}}\Big)
+\]
+which agrees with the previous answer for positive mass. For $m\ll K$, the Berry phase depends heavily on the sign of $m$.
+
+\hwprob{3}
+
+\hwpart{a}
+\[
+\text{Convention 1:}\quad|\chi_1\rangle\equiv\cos\frac\theta2|\uparrow\rangle+\sin\frac\theta2e^{i\phi}|\downarrow\rangle\quad\text{pole at }\theta
+\]
+\[
+=\pi
+\]
+\[
+\text{Convention 2:}\quad|\chi_2\rangle\equiv\cos\frac\theta2e^{-i\phi}|\uparrow\rangle+\sin\frac\theta2|\downarrow\rangle
+\]
+By problem 1, $\langle\chi_1|\partial_\theta|\chi_1\rangle=\langle\chi_2|\partial_\theta|\chi_2\rangle=0$
+\[
+i\langle\chi_1|\partial_\phi|\chi_1\rangle=i\langle\chi_1|i\sin\tfrac\theta2e^{i\phi}|\downarrow\rangle
+\]
+\[
+=-\sin^2\tfrac\theta2,\qquad
+i\langle\chi_2|\partial_\phi|\chi_2\rangle
+\]
+\[
+=i\langle\chi_2|-i\cos\tfrac\theta2e^{-i\phi}|\uparrow\rangle=\cos^2\tfrac\theta2
+\]
+\[
+\text{Thus}\quad A_1=\begin{bmatrix}0\\-\sin^2\frac\theta2\end{bmatrix},\qquad A_2=\begin{bmatrix}0\\\cos^2\frac\theta2\end{bmatrix}
+\]
+Converting them into physical vectors,
+\[
+A_1^{phy}=\begin{bmatrix}0\\-\frac{\sin^2\frac\theta2}{\sin\theta}\end{bmatrix},\qquad A_2^{phy}
+\]
+\[
+=\begin{bmatrix}0\\\frac{\cos^2\frac\theta2}{\sin\theta}\end{bmatrix}
+\]
+\[
+B_1=\nabla\times A_1=\frac1{\sin\theta}\Big[\frac{\partial(A_\phi\sin\theta)}{\partial\theta}\Big]\hat r
+\]
+\[
+=\frac1{\sin\theta}\Big[\frac{\partial}{\partial\theta}\Big(-\sin^2\frac\theta2\Big)\Big]\hat r
+\]
+\[
+=\frac{-1}{\sin\theta}2\sin\frac\theta2\cos\frac\theta2\cdot\frac12=-\frac12
+\]
+\[
+B_2=\nabla\times A_2=\frac1{\sin\theta}\Big[\frac{\partial}{\partial\theta}\Big(\cos^2\frac\theta2\Big)\Big]\hat r
+\]
+\[
+=\frac1{\sin\theta}\Big[2\cos\frac\theta2\cdot-\sin\frac\theta2\cdot\frac12\Big]=-\frac12;
+\]
+Thus $B_1=B_2$ as expected. Additionally,
+\[
+\oint_S\vec A_1\cdot d\lambda=\oint_S-\sin^2\Big(\frac\theta2\Big)d\phi,\qquad\oint_S\vec A_2\cdot d\lambda
+\]
+\[
+=\oint_S\cos^2\Big(\frac\theta2\Big)d\phi
+\]
+\[
+\oint\vec A_2-\vec A_1\,d\phi=\oint d\phi=2\pi n\ \text{for a closed loop}
+\]
+\[
+\text{Thus}\quad\gamma_1=\int\vec A_1\cdot d\lambda=\int\vec A_2\cdot d\lambda=\gamma_2\ \text{modulo }2\pi
+\]
+
+\hwpart{b} Using the analogy w/ magnetic monopoles:
+\[
+\gamma=-\tfrac12\Omega\leftrightarrow\int\vec B\cdot d\vec a=4\pi e_m,\qquad\vec A_{phs}\leftrightarrow\vec A,
+\]
+\[
+\qquad\nabla\times\vec A_{phs}\leftrightarrow\vec B
+\]
+This goal is to show a contradiction between $\gamma=-\frac12\Omega$ and $\gamma$ when you go around N and S hemispheres.
+\begin{itemize}
+\item Suppose that there is a globally-smooth gauge where
+\end{itemize}
+\[
+\text{(1)}\ \gamma=\int\vec A_\lambda\cdot d\lambda=\int\vec A_{phys}\cdot d\vec r=\int\nabla\times\vec A_{phys}\cdot d\vec a
+\]
+(2) $\gamma=-\frac12\Omega$ where $\Omega$ is the solid angle enclosed by the loop.
+
+Now we find $\gamma$ for loops that enclose the north \& south hemisphere:
+\hwimg{ps9_ns}{0.3}
+\[
+\gamma_N=\oint_{\phi=0}^{\phi=2\pi}\vec A_{phys}\cdot d\vec r,\qquad\gamma_S=\oint_{\phi=2\pi}^{\phi=0}\vec A_{phys}\cdot d\vec r
+\]
+Thus $\gamma_N=-\gamma_S$. Now consider $\int B\cdot d\vec a=-\frac12\Omega$ regardless of gauge as shown in part (a).
+\[
+\text{But}\quad\int B\cdot d\vec a=\int_SB\cdot d\vec a+\int_NB\cdot d\vec a
+\]
+\[
+=\int_N\vec A_{phs}\cdot d\vec r+\int_S\vec A_{phys}\cdot d\vec r=\gamma_N+\gamma_S=0
+\]
+Thus there is a contradiction, so there cannot be a smooth gauge globally.
+
+\end{hwsol}

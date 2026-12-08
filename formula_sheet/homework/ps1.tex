@@ -1,0 +1,225 @@
+\hwset{1}{Phonons and magnons}{2}
+\begin{hwsol}
+
+\hwprob{1}
+
+\hwpart{a} A normal mode is a solution to a physical system that undergoes oscillation at a particular frequency.
+
+A phonon is a quasiparticle or quantized excitation [of the] collective vibrations of the atoms of periodic solids from their equilibrium positions.
+
+A phonon obeys Bose--Einstein statistics because a phonon has no spin, as it is made out of atomic displacements. Each phonon mode can be quantized as a harmonic oscillator
+\[
+E_n=\hbar\omega(n+\tfrac12)
+\]
+with bosonic creation/annihilation operators $\hat a^\dagger_{k_j},\hat a_{k_j}$; there are no restrictions on the occupation $n$.
+
+\hwpart{b}
+\hwimg{ps1_chain}{0.45}
+Let $x_j\equiv$ displacement of atom $j$ from equilibrium.
+\[
+U=\sum_j\tfrac12K(u_{j+1}-u_j)^2=\sum_j\tfrac12K\big(u_{j+1}^2-2u_{j+1}u_j+u_j^2\big)
+\]
+\[
+F_j=\frac{\partial U}{\partial x_j}=-2Ku_j+Ku_{j+1}+Ku_{j-1}=m\ddot u_j
+\]
+The equations have translational symmetry. Thus label displacement by atomic position: $u_j\equiv u(x=ja)$. Apply plane wave ansatz $u(ja)=A\exp(ikja-i\omega t)$:
+\[
+KAe^{ik(j-1)a-i\omega t}-2KAe^{ikja-i\omega t}+KAe^{ik(j+1)a-i\omega t}=-\omega^2Ae^{ikja-i\omega t}m
+\]
+\[
+\Rightarrow\ -Ke^{-ika}+2K-Ke^{ika}=\omega^2m
+\]
+\[
+\Rightarrow\ \omega^2=-\frac Km\,2\cos(ka)+\frac{2K}m
+\]
+\[
+\Rightarrow\ \omega=\sqrt{\frac{2K}m\big(1-\cos(ka)\big)}=\sqrt{\frac{2K}m\Big(2\sin^2\frac{ka}2\Big)}
+\]
+\[
+\boxed{\omega=2\sqrt{\frac Km}\,\Big|\sin\Big(\frac{ka}2\Big)\Big|}
+\]
+Check limits: as $k\to0$: $\omega(k)\approx2\sqrt{\frac Km}\cdot\frac{ka}2\to0$.
+
+\hwpart{c}
+\[
+u_n\big(k+\tfrac{2\pi}a\big)=A\exp\big(i(k+\tfrac{2\pi}a)na-\omega t\big)
+\]
+\[
+=A\exp(i2\pi n)\exp(ikna-\omega t)=A\exp(ikna-\omega t)=u_n(k)
+\]
+Thus the plane wave with wavevector $k+\frac{2\pi}a$ is exactly the same physically as the plane wave with $k$. So substituting it in the equations of motion gives the same frequency, $\omega(k+\frac{2\pi}a)=\omega(k)$.
+
+\hwpart{d} This means $u_{N+1}=u_1\Rightarrow\exp(ik(N+1)a)=\exp(ika)$
+\[
+\Rightarrow\ \exp(ikNa)=1\ \Rightarrow\ kNa=2\pi n,
+\]
+thus $k=\frac{2\pi}{Na}m$ for $m\in\mathbb Z$. Since unique $k$ only goes up to $\frac{2\pi}a$,
+\[
+\frac{2\pi}{Na}m=\frac{2\pi}a\ \Rightarrow\ m=N .
+\]
+\fbox{\parbox{0.92\linewidth}{Thus $m$ can range from $0\dots N-1$, so there are $N$ normal modes.}}
+
+\hwprob{2}
+
+\hwpart{a} Consider the discrete E.O.M.\ for lattice spacing $a$:
+\[
+m\ddot u_n=K(u_{n-1}+u_{n+1}-2u_n)
+\]
+\[
+m\ddot u(x)=K\big(u(x-a)-2u(x)+u(x+a)\big)
+\]
+\[
+m\ddot u(x)=K\Big(u(x)-au'(x)+\frac{a^2}2u''(x)+u(x)+au'(x)+\frac{a^2}2u''(x)-2u(x)\Big)
+\]
+\[
+m\ddot u=Ka^2u''(x),\qquad\text{thus}\quad u''(x)=\frac{m}{Ka^2}\ddot u .
+\]
+To handle the limit as $a\to0$, define the stiffness $\kappa\equiv Ka$ and mass density $\rho\equiv\frac ma$.
+
+\fbox{\parbox{0.92\linewidth}{Thus $\dfrac{\partial^2u}{\partial x^2}=\dfrac\rho\kappa\dfrac{\partial^2u}{\partial t^2}$, where $v=\sqrt{\kappa/\rho}$ is the speed of sound.}}
+
+\hwpart{b} The plane-wave solutions $u_k(x)=e^{ikx}$ form an orthonormal basis:
+\[
+\langle u_k(x)|u_q(x)\rangle=\frac1N\sum_xe^{-ikx}e^{iqx}=\frac1N\sum e^{i(q-k)x}=\frac NN\delta_{q,k}
+\]
+Thus as there are $N$ allowed wavevectors, there are $N$ basis functions for $N$ displacements, so the basis is complete. $\blacksquare$
+
+Now consider some spatially-localized wave profile:
+\hwimg{ps1_wavepacket}{0.85}
+\[
+u_q(x,t)=e^{iqx-i\omega(q)t},\qquad u(x,t)\propto\sum_qu(q)e^{iqx-i\omega(q)t}
+\]
+Assume that the function is localized about a specific wavenumber $k_0$. Then the greatest contribution to the above sum is when the phase is approximately constant, e.g.
+\[
+\frac{d}{dq}\big(qx-\omega(q)t\big)\Big|_{q=k_0}=x-\frac{d\omega}{dq}\Big|_{q=k_0}t=0
+\]
+\[
+\Rightarrow\ \boxed{\frac xt=v_g=\frac{d\omega}{dq}\Big|_{q=k_0}}\ \text{ is the group velocity.}
+\]
+Alternative: approximate $\omega(q)=\omega(q_0)+\frac{d\omega}{dq}\big|_{q_0}(q-q_0)+\dots$
+\[
+u(x,t)=\int\frac{dq}{2\pi}u(q)e^{iqx-i\omega(q_0)t-i\frac{d\omega}{dq}|_{q_0}(q-q_0)t}
+\]
+\[
+=e^{i\cdots}\int\frac{dq}{2\pi}u(q)e^{iq(x-\frac{d\omega}{dq}|_{q_0}t)}
+\]
+$=f(x-v_gt)\Rightarrow v_g=\frac{d\omega}{dq}\big|_{q_0}$.
+
+Using the dispersion from Problem 1,
+\[
+\omega(q)=2\sqrt{\frac Km}\Big|\sin\Big(\frac{qa}2\Big)\Big|\ \Rightarrow\ v_g=\frac{d\omega}{dq}=a\sqrt{\frac Km}\Big|\cos\Big(\frac{qa}2\Big)\Big|
+\]
+\hwimg{ps1_vg}{0.7}
+
+\hwpart{c}
+\[
+\frac{d}{dt}m\sum_{i=1}^N\dot u_i=\sum_{i=1}^Nm\ddot u_i
+=m\sum_x\sum_q\frac{d^2}{dt^2}u(q)e^{iqx-i\omega(q)t}
+\]
+\[
+=m\sum_q\frac{d^2}{dt^2}u(q)e^{-i\omega(q)t}\sum_xe^{iqx}
+\]
+Due to the periodic boundary conditions, $\sum_xe^{iq(x+\frac{2\pi}q)}=\sum_xe^{iqx}$.
+Thus $\big(\sum_xe^{iqx}\big)\big(e^{i\frac{2\pi}{a}\cdot q}-1\big)=0$: if $q\neq0$ then $\sum e^{iqx}=0$; if $q=0$ then $\sum e^{iqx}\neq0$. Thus $\sum_xe^{iqx}\propto\delta_{q=0}$.
+\[
+\text{Thus}\quad\frac{dP}{dt}=m\frac{d^2}{dt^2}u(0)e^{i0x-\omega(0)t}=0 .\qquad\blacksquare
+\]
+
+\hwprob{3}
+
+\hwpart{a} All spins should be aligned with each other to minimize the energy. To see this, we calculate the energy of $|\uparrow\uparrow\dots\uparrow\uparrow\rangle$:
+\[
+\hat H|\uparrow\dots\uparrow\rangle=-2J\Big[\sum_r\hat S^z_r\hat S^z_{r+1}|\uparrow\dots\uparrow\rangle+0\Big]
+\]
+Assuming periodic boundary conditions,
+\[
+\sum_r\hat S^z_r\hat S^z_{r+1}|\uparrow\dots\uparrow\rangle=\sum_r\frac\hbar2\cdot\frac\hbar2|\uparrow\dots\uparrow\rangle=N\cdot\frac{\hbar^2}4,
+\qquad\text{thus } E=-\frac{N\hbar^2}2J .
+\]
+But if two spins point in opposite directions, the energy of those two are
+\[
+-2J\hat{\bm S}_1\cdot\hat{\bm S}_2|\uparrow\downarrow\rangle=-2J\big[\hat S^z_1\hat S^z_2+\tfrac12(\hat S^-_1\hat S^+_2+0)\big]|\uparrow\downarrow\rangle
+\]
+\[
+=-2J\Big[-\frac{\hbar^2}4\Big]|\uparrow\downarrow\rangle+\tfrac12\cdot(-2J)\hbar^2|\downarrow\uparrow\rangle
+\]
+\[
+=\frac{J\hbar^2}2|\uparrow\downarrow\rangle-J\hbar^2|\downarrow\uparrow\rangle .
+\]
+Similarly $-2J\hat{\bm S}_1\cdot\hat{\bm S}_2|\downarrow\uparrow\rangle=\frac{J\hbar^2}2|\downarrow\uparrow\rangle-J\hbar^2|\uparrow\downarrow\rangle$. Thus
+\[
+-2J\hat{\bm S}_1\cdot\hat{\bm S}_2\Big(\frac{|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle}2\Big)=\Big(\frac{J\hbar^2}2-J\hbar^2\Big)=-\frac{J\hbar^2}2\Big(\frac{|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle}2\Big)
+\]
+Similarly
+\[
+-2J\hat{\bm S}_1\cdot\hat{\bm S}_2\Big(\frac{|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle}2\Big)=\Big(\frac{J\hbar^2}2+J\hbar^2\Big)=\frac32J\hbar^2\Big(\frac{|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle}2\Big)
+\]
+So all possible individual pair energies are $\ge-\frac{J\hbar^2}2$. Thus the state $|\uparrow\uparrow\dots\uparrow\rangle$, which is composed of minimum-energy pairs, must have the lowest possible energy.
+
+While superpositions like $\frac{|\uparrow\uparrow\rangle+|\downarrow\downarrow\rangle}{\sqrt2}$ also have equivalent energy, they are more complicated to work with. $\blacksquare$
+
+\hwpart{b} Slightly rewrite the Hamiltonian:
+\[
+H=-2\sum_rJ\hat{\bm S}_r\cdot\hat{\bm S}_{r+1}\quad\text{since }[\hat S_i,\hat S_j]=0 .
+\]
+Now just consider some $|p\rangle\equiv|\uparrow\dots\downarrow_p\dots\uparrow\rangle=S^-_p|\phi\rangle$:
+\[
+\hat H|p\rangle=-2\sum_rJ\hat{\bm S}_r\cdot\hat{\bm S}_{r+1}|p\rangle
+\]
+\[
+=-2J\Big[\sum_r\big(\hat S^z_r\hat S^z_{r+1}\big)|p\rangle+\frac12\sum_r\big(\hat S^-_r\hat S^+_{r+1}+\hat S^+_r\hat S^-_{r+1}\big)|p\rangle\Big]
+\]
+\[
+\sum_r\hat S^z_r\hat S^z_{r+1}|p\rangle=\sum_{r\neq p-1,p}\frac{\hbar^2}4|p\rangle+\sum_{r=p-1,p}-\frac{\hbar^2}4|p\rangle
+\]
+\[
+=(N-2)\frac{\hbar^2}4-2\frac{\hbar^2}4|p\rangle=(N-4)\frac{\hbar^2}4|p\rangle
+\]
+\[
+\sum_r\hat S^-_r\hat S^+_{r+1}|p\rangle=\sum_r\hbar^2\delta_{r=p-1}|p-1\rangle=\hbar^2|p-1\rangle,
+\]
+\[
+\text{similarly}\ \sum_r\hat S^+_r\hat S^-_{r+1}|p\rangle=\hbar^2|p+1\rangle .
+\]
+\[
+\text{Thus}\quad\hat H|p\rangle=-2J\Big[(N-4)\frac{\hbar^2}4|p\rangle+\frac{\hbar^2}2|p+1\rangle+\frac{\hbar^2}2|p-1\rangle\Big]
+\]
+\[
+=2J\Big(1-\frac N4\Big)\hbar^2|p\rangle-\hbar^2J|p+1\rangle-\hbar^2J|p-1\rangle
+\]
+\[
+=\underbrace{-\frac{JN\hbar^2}2}_{E_{GS}}|p\rangle+2J\hbar^2|p\rangle-\hbar^2J|p+1\rangle-\hbar^2J|p-1\rangle
+\]
+\textit{From recitation:} $(H-E_{GS})|r\rangle=-\frac J2\big(-4|r\rangle+2(|r+1\rangle+|r-1\rangle)\big)$.
+
+Therefore applying $\hat H$ to $|\{\phi_r\}\rangle$ mixes the coefficients $\{\phi_r\}$ such that $\tilde\phi_r=a\phi_r+b\phi_{r+1}+c\phi_{r-1}$, where
+\[
+\boxed{a=\langle r|\hat H|r\rangle=E_{GS}+2J\hbar^2,\qquad b=\langle r|\hat H|r+1\rangle=-\hbar^2J}
+\]
+
+\hwpart{c} Let $|k\rangle\equiv\sum_r\exp(ikr)|r\rangle$.
+\[
+\hat H|k\rangle=\sum_r\exp(ikr)\hat H|r\rangle=\sum_r\exp(ikr)\big(a|r\rangle+b|r+1\rangle+b|r-1\rangle\big)
+\]
+\[
+=\sum_r\exp(ikr)a|r\rangle+b\sum_r\exp(ikr)|r+1\rangle+b\sum_r\exp(ikr)|r-1\rangle
+\]
+\[
+=\sum_r\big(a\exp(ikr)+b\exp(ik(r-1))+b\exp(ik(r+1))\big)|r\rangle
+\]
+\[
+=\sum_r\exp(ikr)\big(a+b[\exp(-ik)+\exp(ik)]\big)|r\rangle
+\]
+\[
+=(a+2b\cos(k))|k\rangle=E|k\rangle .
+\]
+Thus $E(k)=a+2b\cos(k)=2J\big(1-\frac N4\big)\hbar^2-2\hbar^2J\cos(k)$. Subtracting the ground-state energy,
+\[
+E(k)-E_{GS}=2\hbar^2J\big(1-\cos(k)\big).
+\]
+\[
+\text{Thus}\quad\omega(k)=\frac{E(k)-E_{GS}}\hbar=2\hbar J\big(1-\cos(k)\big),\qquad\boxed{\omega(k)=4\hbar J\sin^2\Big(\frac k2\Big)}
+\]
+\fbox{\parbox{0.92\linewidth}{For $k\to0$, $\omega(k)\approx\hbar Jk^2\to0$. Thus $\omega(k)$ does vanish in the long-wavelength limit.}}
+
+\end{hwsol}

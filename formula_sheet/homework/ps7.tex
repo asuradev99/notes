@@ -1,0 +1,303 @@
+\hwset{7}{Cyclotron resonance, Landau levels, and the Hall effect}{3}
+\begin{hwsol}
+
+\hwprob{1}
+
+\hwpart{a} First, rescale coordinates: let $k_i=\sqrt{\frac{m_i}{m_0}}q_i$, $m_0=(m_xm_ym_z)^{1/3}$
+\[
+\Rightarrow\text{Apply transformation}\quad\vec q=\underbrace{\begin{bmatrix}\sqrt{\frac{m_0}{m_x}}&&\\&\sqrt{\frac{m_0}{m_y}}&\\&&\sqrt{\frac{m_0}{m_z}}\end{bmatrix}}_{Q}\vec k
+\]
+\[
+\text{Since}\quad\frac{d\vec k}{dt}=\frac{-e}\hbar(\vec v_g\times\vec B)\ \Rightarrow\ \frac{d}{dt}Q^{-1}\vec q
+\]
+\[
+=\frac{-e}{\hbar^2}(\nabla_{\vec k}\epsilon(\vec k)\times\vec B)
+\]
+\[
+[\nabla_{\vec k}]_i=\frac{\partial}{\partial k_i}\hat k_i=\sum_j\frac{\partial}{\partial q_j}\frac{\partial q_j}{\partial k_i}\hat k_i
+\]
+\[
+=\frac{\partial}{\partial q_i}\hat q_i\cdot\frac{\partial q_i}{\partial k_i},\qquad
+[Q\nabla_{\vec q}]_i
+\]
+\[
+=\sum_jQ_{ij}[\nabla_{\vec q}]_j=Q_{ii}[\nabla_{\vec q}]_i
+\]
+\[
+\text{Thus}\quad\frac{d}{dt}Q^{-1}\vec q=\frac{-e}{\hbar^2}(Q\nabla_{\vec q}\epsilon(\vec q)\times\vec B)
+\
+\]
+\[
+\Rightarrow\ \frac{d\vec q}{dt}=\frac{-e}{\hbar^2}Q(Q\nabla_{\vec q}\epsilon(\vec q)\times QQ^{-1}\vec B)
+\]
+Now use the identity $Q\vec a\times Q\vec b=\det(Q)Q^{-T}(\vec a\times\vec b)$. But $\det(Q)=1$, so
+\[
+\frac{d\vec q}{dt}=\frac{-e}{\hbar^2}\nabla_{\vec q}\epsilon(\vec q)\times Q^{-1}\vec B,\qquad Q^{-1}\vec B
+\]
+\[
+=\begin{pmatrix}\sqrt{\frac{m_x}{m_0}}B_x\\\sqrt{\frac{m_y}{m_0}}B_y\\\sqrt{\frac{m_z}{m_0}}B_z\end{pmatrix}
+\]
+\begin{itemize}
+\item Now apply a unitary rotation to $\vec q\to\vec q\,'$ such that $q'_3\parallel\hat B$.
+\item Because $\epsilon(\vec q)$ is isotropic, $\epsilon(\vec q)$ is unchanged:
+\end{itemize}
+\[
+\epsilon(\vec q\,')=\frac{\hbar^2}{2m_0}|\vec q\,'|^2,\qquad\nabla_{\vec q\,'}\epsilon=\frac{\hbar^2\vec q\,'}{m_0}
+\]
+\[
+\text{Thus}\quad\frac{d\vec q\,'}{dt}=\frac{-e}{\hbar^2}\nabla_{\vec q\,'}\epsilon(\vec q\,')\times\tilde B,
+\]
+\[
+\qquad
+\tilde B=\begin{pmatrix}0\\0\\\underbrace{\sqrt{\frac{m_x}{m_0}B_x^2+\frac{m_y}{m_0}B_y^2+\frac{m_z}{m_0}B_z^2}}_{|\tilde B|}\end{pmatrix}
+\]
+\[
+=\frac{-e}{\hbar^2}\cdot\frac{\hbar^2\vec q\,'}{m_0}\times\begin{pmatrix}0\\0\\|\tilde B|\end{pmatrix},
+\]
+\[
+\qquad
+\frac{d\vec q\,'}{dt}=\frac{-e}{m_0}\vec q\,'\times\begin{pmatrix}0\\0\\|\tilde B|\end{pmatrix}
+\]
+\[
+\text{Thus the solution is}\quad\omega_c=\frac{e|\tilde B|}{m_0}
+\]
+\[
+=\pm e\frac{\sqrt{\frac{m_xB_x^2+m_yB_y^2+m_zB_z^2}{(m_xm_ym_z)^{1/3}}}}{(m_xm_ym_z)^{1/3}}
+\ \Rightarrow\ \omega_c
+\]
+\[
+=\pm e\sqrt{\frac{m_xB_x^2+m_yB_y^2+m_zB_z^2}{m_xm_ym_z}}
+\]
+
+\hwpart{b} Define the energy iso-surface
+\[
+\epsilon=\frac{\hbar^2}{2m_0}(q_1'^2+q_2'^2)+\frac{\hbar^2}{2m_0}(q_3')^2
+\
+\]
+\[
+\Rightarrow\ \epsilon-\frac{\hbar^2}{2m_0}(q_3')^2=\frac{\hbar^2}{2m_0}(q_1'^2+q_2'^2)\ \text{which is a circle}
+\]
+\[
+\Rightarrow\frac{2m_0}{\hbar^2}\epsilon-(q_3')^2=q_1'^2+q_2'^2\
+\]
+\[
+\Rightarrow\ \text{radius is}\ \sqrt{\frac{2m_0\epsilon}{\hbar^2}-(q_3')^2}
+\]
+\begin{itemize}
+\item Thus the area is $A(\epsilon,q_3')=\pi\big(\frac{2m\epsilon}{\hbar^2}-(q_3')^2\big)$.
+\item Taking the extremal area, $A(\epsilon_F)=\frac{2m_0\epsilon\pi}{\hbar^2}$. \quad $A_K=\frac{|\tilde B|}BA_{q'}$
+\end{itemize}
+But consider that by Onsager
+\[
+A_K=2\pi\Big(n+\frac12\Big)\frac{eB}\hbar\quad\text{and}\quad A_{q'}=2\pi\Big(n+\frac12\Big)\frac{e|\tilde B|}\hbar
+\
+\]
+\[
+\Rightarrow\ \text{thus}\ \frac{A_K}B=\frac{A_{q'}}{|\tilde B|}=2\pi\Big(n+\frac12\Big)\frac e\hbar
+\]
+\[
+\text{Thus}\quad A_K=\frac B{|\tilde B|}A_{q'}=\sqrt{\frac{(m_xm_ym_z)^{1/3}}{m_xb_x^2+m_yb_y^2+m_zb_z^2}}\cdot\frac{2m_0\pi\epsilon}{\hbar^2}
+\]
+\[
+=\sqrt{\frac{m_xm_ym_z}{m_xb_x^2+m_yb_y^2+m_zb_z^2}}\frac{2\pi\epsilon}{\hbar^2}
+\]
+\[
+\text{Thus}\quad F=\frac\hbar{2\pi e}\cdot\frac{2\pi\epsilon}{\hbar^2}\sqrt{\cdots}=\frac{\epsilon_F}{e\hbar}\sqrt{\cdots}
+\]
+\[
+\text{Thus}\quad\boxed{\Delta\Big(\frac1B\Big)=\frac1F=\frac{\hbar e}{\epsilon_F}\sqrt{\frac{m_xb_x^2+m_yb_y^2+m_zb_z^2}{m_xm_ym_z}}}
+\]
+
+\hwprob{2}
+
+\hwpart{a} The degeneracy of a free-electron gas (2D) $=g(E)=\frac m{2\pi\hbar^2}$, so
+\[
+\Delta N=A\int_{\epsilon_n-\frac12\hbar\omega_B}^{\epsilon_n+\frac12\hbar\omega_B}g(E)\,dE
+\]
+\[
+=A\hbar\omega_B\frac m{2\pi\hbar^2}=A\hbar\frac{eB}{mc}\cdot\frac m{2\pi\hbar^2}=\frac{eB}{2c\pi\hbar}\cdot A
+\]
+\[
+=\frac{eBA}{ch}=\frac e{ch}\cdot BA=\frac\phi{\phi_0}
+\]
+
+\hwpart{b}
+\[
+H=\frac1{2m}\Big(\hat p-\frac ec\hat A\Big)^2=\frac1{2m}\Big(\hat p^2+-\frac ec\hat p\cdot\hat A+-\frac ec\hat A\cdot\hat p+\frac{e^2}{c^2}\hat A^2\Big)
+\]
+\[
+=\frac1{2m}\Big(\hat p^2+-\frac ec\hat p_yB\hat x+-\frac ecB\hat x\hat p_y+\frac{e^2B^2}{c^2}\hat x^2\Big)
+\]
+\[
+=\frac1{2m}\Big(\hat p^2+-\frac ecB(\hat p_y\hat x+\hat x\hat p_y)+\frac{e^2}{c^2}B^2\hat x^2\Big)
+\]
+\[
+=\frac1{2m}\Big(\hat p^2+-\frac ecB(2\hat x\hat p_y)+\frac{e^2B^2}{c^2}\hat x^2\Big)
+\]
+\[
+=\frac1{2m}\Big(\hat p^2+-\frac{2eB}c\hat x\hat p_y+\frac{e^2B^2}{c^2}\hat x^2\Big),\qquad
+H
+\]
+\[
+=\frac{\hat p_y^2}{2m}+\frac1{2m}\Big(\hat p_x^2-\frac{2eB}c\hat x\hat p_y+\frac{e^2B^2\hat x^2}{c^2}\Big)
+\]
+\[
+\text{Notice that}\quad\Big(\hat p_y-\frac{eB}c\hat x\Big)^2
+\]
+\[
+=\hat p_y^2-\frac{2eB}c\hat p_y\hat x+\frac{e^2B^2}{c^2}\hat x^2
+\ \Rightarrow\ H
+\]
+\[
+=\frac{\hat p_x^2}{2m}+\frac1{2m}\Big(\hat p_y-\frac{eB}c\hat x\Big)^2
+\]
+By translational invariance in $y$, assume ansatz $\psi_k(x,y)=e^{iky}f(x)$
+\[
+\Rightarrow H_k=\frac{\hat p_x^2}{2m}+\frac1{2m}\Big(\hbar k-\frac{eB}c\hat x\Big)^2
+\]
+\[
+=\frac{\hat p_x^2}{2m}+\frac1{2m_e}\frac{e^2B^2}{c^2}\Big(\frac{\hbar kc}{eB}-\hat x\Big)^2
+\]
+\[
+H_k=\frac{\hat p_x^2}{2m}+\frac12m_e\omega_B^2(\hat x-k\ell_0^2)^2,\quad\text{where }\omega_B\equiv\frac{eB}{cm_e},\ \ell_0\equiv\sqrt{\frac{\hbar c}{eB}}
+\]
+The eigenstates of the H.O.\ up to a constant are
+\[
+u=\sqrt{\frac{m\omega_B}\hbar}=\sqrt{\frac m\hbar\frac{eB}{cm}}=\sqrt{\frac{eB}{\hbar c}}=\frac1{\ell_0}
+\]
+Thus the solution is of the form
+\[
+f_{k,n}(x,y)\propto H_n\Big(\frac{x-k\ell_0^2}{\ell_0}\Big)\exp\Big(-\frac{(x-k\ell_0)^2}{2\ell_0^2}\Big)
+\]
+The energy $\hat H\psi(x,y)=E\psi_k(x,y)$ is therefore $E(k,n)=\hbar\omega_B(n+\frac12)$.
+\hwimg{ps7_box}{0.5}
+\begin{itemize}
+\item Quantize $k_y$: $k_y=\frac{2\pi}{L_y}m$, $m\in\mathbb Z$.
+\item But the center of the electron must physically be in the sample $\Rightarrow0<x=k_y\ell_0^2<L_x$
+\end{itemize}
+\[
+\Rightarrow k_y<\frac{L_x}{\ell_0^2}\Rightarrow\frac{2\pi}{L_y}m<\frac{L_x}{\ell_0^2}
+\
+\]
+\[
+\Rightarrow\ m<\frac{L_xL_y}{2\pi\ell_0^2}=\frac A{2\pi\ell_0^2}=\frac A{2\pi\hbar c/eB}=\frac{eBA}{ch}
+\]
+\[
+=\frac\phi{\phi_0}
+\]
+Thus the degeneracy $g(E)\Delta E=\frac\phi{\phi_0}$.
+
+\hwprob{3}
+
+\hwpart{a}
+\[
+H=\frac{\hat p_y^2}{2m}+\frac1{2m}\Big(\hat p_x^2-\frac{2eB}c\hat x\hat p_y+\frac{e^2B^2\hat x^2}{c^2}\Big)+-eE\hat x
+\
+\]
+\[
+\Rightarrow\ H_k=\frac{\hat p_x^2}{2m}+\frac1{2m}\Big((\hbar k)^2-\Big(\frac{2eB\hbar k}c+2m_eE\Big)\hat x+\frac{e^2B^2\hat x^2}{c^2}\Big)
+\]
+\[
+Ax^2+Bx+C\to D(x+E)^2+F=D(x^2+2xE+E^2)+F=Dx^2+2xDE+DE^2+F
+\]
+Matching: $D=A$, $2DE=B\Rightarrow E=\frac B{2A}$, $DE^2+F=C\Rightarrow A(\frac B{2A})^2+F=C\Rightarrow F=C-\frac{B^2}{4A}$.
+\[
+D=\frac{e^2B^2}{c^2},\quad E=\frac{-(\frac{2eB\hbar k}c+2m_eE)}{2e^2B^2/c^2}
+\]
+\[
+=-c^2\Big(\frac{2eB\hbar k}{2e^2B^2c}+\frac{2m_eE}{2e^2B^2}\Big)=-c^2\Big(\frac{\hbar k}{eBc}+\frac{m_eE}{e^2B^2}\Big)
+\]
+\[
+F=\hbar^2k^2-\frac{(\frac{2eB\hbar k}c+2m_eE)^2}{4e^2B^2/c^2}
+\]
+\[
+=\hbar^2k^2-\frac{\frac{4e^2B^2\hbar^2k^2}{c^2}+2\cdot\frac{2eB\hbar k}c\cdot2m_eE+4m_e^2E^2}{4e^2B^2/c^2}
+\]
+\[
+=\hbar^2k^2-\Big(\hbar^2k^2+\frac c{eB}\hbar k\cdot2m_eE+\frac{m_e^2E^2c^2}{B^2}\Big)=-\frac c{eB}\hbar k\cdot2m_eE-\text{const}
+\]
+\[
+\text{Thus}\quad H_k=\frac{\hat p_x^2}{2m}+\frac1{2m}\Big(\frac{e^2B^2}{c^2}\Big(x-c^2\Big(\frac{\hbar k}{eBc}
+\]
+\[
++\frac{m_eE}{e^2B^2}\Big)\Big)^2+-\frac c{eB}\hbar k\cdot2m_eE+\text{const}\Big)
+\]
+\[
+=\underbrace{\frac{\hat p_x^2}{2m}+\frac12m\omega_B^2\Big(x-\frac{\hbar kc}{eB}-\frac{m_eEc^2}{e^2B^2}\Big)}_{\text{harmonic oscillator}}
+\]
+\[
++\underbrace{-k\ell_0^2\cdot eE+\text{const}}_{\text{constant shift}}
+\]
+Thus the solution energies are
+\[
+\boxed{E_{n,k}=\hbar\omega_B\Big(n+\frac12\Big)-k\ell_0^2eE+\text{const}}
+\]
+
+\hwpart{b} Thus the group velocity is
+\[
+v_g=\frac1\hbar\frac{\partial\epsilon_{n,k_y}}{\partial k_y}\hat y=\frac1\hbar(-\ell_0^2eE)=-\frac{\ell_0^2eE}\hbar
+\]
+\[
+=-\frac{\hbar c}{eB}\frac{eE}\hbar=-\frac{cE}B\hat y
+\]
+Since $E=E_x\hat x$ and $B=B\hat z$, $\left(\begin{smallmatrix}E\\0\\0\end{smallmatrix}\right)\times\left(\begin{smallmatrix}0\\0\\B\end{smallmatrix}\right)=(-E_xB)\hat y$:
+\[
+v_g=\frac{-cEB}{|B|^2}\hat y=\boxed{\frac{c\vec E\times\vec B}{|B|^2}=\vec v_g}
+\]
+The classical equation of motion is
+\[
+m\frac{d\vec v}{dt}=-e\Big(\vec E+\frac{\vec v}c\times\vec B\Big)=0\ \ (\text{steady-state condition})\
+\]
+\[
+\Rightarrow\ \vec E=-\vec v\times\vec B
+\]
+now use
+\[
+\vec B\times\vec E=-\frac1c(\vec B\times\vec v\times\vec B)=-\frac1c\big[(\vec B\cdot\vec B)\vec v-\underbrace{(\vec B\cdot\vec v)}_{0}\vec B\big]
+\]
+($0$ because $B=B\hat z$, $v=v_x,v_y$)
+\[
+\Rightarrow\boxed{\vec v=\frac{-c\vec B\times\vec E}{|\vec B|^2}=c\frac{\vec E\times\vec B}{|\vec B|^2}}
+\]
+which exactly matches the result.
+
+\hwpart{c}
+\[
+j_y=env_y=-e\cdot\frac{(\#\text{ states in LL})}{\text{area }A}\cdot\frac{-cE}{|B|}
+\]
+\[
+=-\frac{-ceE}{|B|A}\cdot\frac\phi{\phi_0}=-\frac{\cancel{c}eE}{\cancel{|B|A}}\cdot\frac{e\cancel{BA}}{\cancel{c}h}
+\]
+\[
+j_y=\frac{e^2}hE_x
+\]
+Thus the Hall conductivity \fbox{$\sigma_{yx}=\frac{e^2}h=-\sigma_{xy}$}. But $\sigma_{xx}=0$ because $v_x=0$; thus
+\[
+\rho_{yx}=\frac{-\sigma_{yx}}{\cancel{\sigma_{xx}^2}+\sigma_{xy}^2}=\frac1{\sigma_{xy}}
+\]
+\[
+=\boxed{\frac{-h}{e^2}=\rho_{yx}=-\rho_{xy}}
+\]
+
+\hwpart{d} Then you simply multiply by $\nu$, the \# of filled Landau levels, so $\sigma_{yx}=\frac{\nu e^2}h\Rightarrow\rho_{yx}=\frac h{\nu e^2}$.
+
+\hwprob{4}
+
+\hwpart{a} No because the oscillations appear to be periodic in $B$, not $\frac1B$. Also SdH oscillations occur for $\rho_{xx}$ not $\rho_{xy}$?
+
+\hwpart{b}
+\begin{itemize}
+\item At $T=4$\,K, starts to look like regular bulk Hall effect $\rho_{yx}=\frac B{nec}$.
+\end{itemize}
+\hwimg{ps7_film}{0.75}
+\begin{itemize}
+\item In thin films at low $T$, vertical height of sample $h$ may be less than scattering length $\ell$, so it controls how electrons scatter vertically.
+\item If the time taken to traverse $\frac h{v_z}=n\cdot\frac{2\pi}{\omega_c}=n\cdot\frac{2\pi m}{eB}$ is an integer multiple of cyclotron frequency then
+\[
+B_n=\frac{v_z}h\frac{2\pi m}e\cdot n,
+\]
+so oscillations in $\rho_{yx}$ would be periodic in $B$, not $\frac1B$.
+\item Electrons lose memory of their $k_x,k_y$ when they hit the boundary---gets randomized.
+\end{itemize}
+
+\end{hwsol}

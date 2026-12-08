@@ -1,0 +1,26 @@
+%=====================================================================
+% Part II: homework problems and Ethan's solutions (transcribed).
+\clearpage
+\addcontentsline{toc}{part}{Homework Problems and Solutions}
+\newcommand{\hwset}[3]{%
+  \clearpage
+  \section*{Problem Set #1: #2}\addcontentsline{toc}{section}{Problem Set #1: #2}%
+  \input{homework/ps#1_statement}%
+  \par\medskip\noindent{\large\bfseries Solutions}\par\smallskip}
+\newcommand{\hwdisp}[1]{\par\vspace{2pt}\noindent\makebox[\linewidth]{\adjustbox{max width=\linewidth}{$\displaystyle #1$}}\par\vspace{2pt}}
+\newenvironment{hwsol}{\begin{multicols}{2}\footnotesize\raggedcolumns\def\[##1\]{\hwdisp{##1}}}{\end{multicols}}
+\newcommand{\hwprob}[1]{\par\medskip\noindent{\normalsize\bfseries Problem #1}\par\smallskip}
+\newcommand{\hwpart}[1]{\par\smallskip\noindent\textbf{(#1)}\enspace}
+\newcommand{\hwnote}[1]{\par{\color{Orange}\itshape #1}\par}
+\newcommand{\hwimg}[2]{\par\begin{center}\includegraphics[width=#2\linewidth]{homework/img/#1}\end{center}}
+\IfFileExists{homework/ps1.tex}{\input{homework/ps1}}{}
+\IfFileExists{homework/ps2.tex}{\input{homework/ps2}}{}
+\IfFileExists{homework/ps3.tex}{\input{homework/ps3}}{}
+\IfFileExists{homework/ps4.tex}{\input{homework/ps4}}{}
+\IfFileExists{homework/ps5.tex}{\input{homework/ps5}}{}
+\IfFileExists{homework/ps6.tex}{\input{homework/ps6}}{}
+\IfFileExists{homework/ps7.tex}{\input{homework/ps7}}{}
+\IfFileExists{homework/ps8.tex}{\input{homework/ps8}}{}
+\IfFileExists{homework/ps9.tex}{\input{homework/ps9}}{}
+\IfFileExists{homework/ps10.tex}{\input{homework/ps10}}{}
+\IfFileExists{homework/ps11.tex}{\input{homework/ps11}}{}

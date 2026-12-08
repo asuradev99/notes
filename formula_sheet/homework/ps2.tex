@@ -1,0 +1,445 @@
+\hwset{2}{Heat capacity of quasiparticles}{3}
+\begin{hwsol}
+
+\hwprob{1}
+
+\hwpart{a} The dispersion is $\omega(k)=2\sqrt{\frac Km}\,|\sin(\frac{ka}2)|$. Periodic boundary conditions enforce $\Delta k=\frac{2\pi}L$, so $dk=\frac{2\pi}Ldn$. Thus
+\[
+g(\omega)=\int dn\,\delta(\omega(n)-\omega)
+\]
+\[
+=\frac L{2\pi}\int dk\,\delta\Big(\omega-2\sqrt{\tfrac Km}\big|\sin\big(\tfrac{ka}2\big)\big|\Big)
+\]
+\[
+\omega=2\sqrt{\tfrac Km}\big|\sin\big(\tfrac{ka}2\big)\big|\ \Rightarrow\ \sqrt{\tfrac mK}\frac\omega2
+\]
+\[
+=\big|\sin\big(\tfrac{ka}2\big)\big|
+\]
+\[
+\Rightarrow\ \frac{ka}2=\sin^{-1}\Big(\pm\sqrt{\tfrac mK}\frac\omega2\Big)\ \Rightarrow\ k
+\]
+\[
+=\frac2a\sin^{-1}\Big(\pm\sqrt{\tfrac mK}\frac\omega2\Big)
+\]
+\[
+\cos(\sin^{-1}(x))=\sqrt{1-\sin^2(\sin^{-1}(x))}=\sqrt{1-x^2}
+\]
+\[
+\frac{d}{dk}\Big(\omega-2\sqrt{\tfrac Km}\big|\sin\big(\tfrac{ka}2\big)\big|\Big)
+\]
+\[
+=-2\sqrt{\tfrac Km}\,\mathrm{sgn}(k)\cos\big(\tfrac{ka}2\big)\cdot\frac a2
+\]
+\[
+\text{Thus}\quad g(\omega)=2\cdot\frac{1}{\Big|a\sqrt{\frac Km}\cos\Big(\sin^{-1}\big(\frac12\sqrt{\frac mK}\omega\big)\Big)\Big|}\cdot\frac L{2\pi}
+\]
+\[
+=\frac{L}{a\pi}\sqrt{\frac mK}\frac{1}{\sqrt{1-(\omega/\omega_m)^2}}
+\]
+\[
+\boxed{g(\omega)=\frac{2L}{a\pi}\frac{1}{\sqrt{\omega_m^2-\omega^2}}}\quad\text{where }\omega_m=2\sqrt{\tfrac Km}
+\]
+
+\hwpart{b}
+\[
+C_V(T)=\int_0^\infty g(\omega)\hbar\omega\frac{\partial\langle n(\omega)\rangle}{\partial T}
+\]
+\[
+\frac{\partial\langle n(\omega)\rangle}{\partial T}=\frac{\partial}{\partial T}\Big(\frac{1}{e^{\hbar\omega/k_BT}-1}\Big)
+\]
+\[
+=\frac{-1}{(e^{\beta\hbar\omega}-1)^2}\cdot e^{\frac{\hbar\omega}{k_BT}}\cdot\frac{-\hbar\omega}{k_BT^2}
+\]
+\[
+=\frac{\hbar\omega}{k_BT^2}\frac{\exp(\beta\hbar\omega)}{(\exp(\beta\hbar\omega)-1)^2}
+\]
+\[
+\text{Thus}\quad\boxed{C_V(T)=\int_0^\infty\frac{2L}{a\pi}\frac{1}{\sqrt{\omega_m^2-\omega^2}}\frac{\hbar\omega^2}{k_BT^2}\frac{\exp(\beta\hbar\omega)}{(\exp(\beta\hbar\omega)-1)^2}}
+\]
+
+\hwpart{c} At high $T$,
+\[
+\langle n(\omega)\rangle=\frac1{\exp(\beta\hbar\omega)-1}\approx\frac1{1+\beta\hbar\omega-1}=\frac{k_BT}{\hbar\omega}
+\
+\]
+\[
+\Rightarrow\ \frac{\partial n(\omega)}{\partial T}=\frac{k_B}{\hbar\omega}
+\]
+\[
+\text{Thus}\quad C_V(T)=\frac{2L}{a\pi}\int\frac1{\sqrt{\omega_m^2-\omega^2}}\cdot\frac{k_B}{\hbar\omega}\cdot\hbar\omega
+\]
+\[
+C_V(T)=\frac{2Lk_B}{a\pi}\int_0^{\omega_m}\frac{1}{\sqrt{\omega_m^2-\omega^2}}d\omega
+\]
+\[
+=\frac{2Lk_B}{a\pi}\Big[\sin^{-1}\Big(\frac\omega{\omega_m}\Big)\Big]_0^{\omega_m}
+\]
+\[
+=\frac{2Lk_B}{a\pi}\Big[\frac\pi2\Big]=\frac{Lk_B}a
+\]
+But $L=Na\Rightarrow\boxed{C_V(T)=Nk_B\quad(\text{for }T\gg\hbar\omega_m/k_B)}$ \ (high $T$).
+
+For low $T$, apply the Debye approximation:
+\[
+\omega(k)\approx2\sqrt{\tfrac Km}\Big|\frac{ka}2\Big|=\sqrt{\tfrac Km}|ka|
+\]
+then $\frac{d\omega}{dk}=\sqrt{\frac Km}\,\mathrm{sgn}(ka)\cdot a\Rightarrow\big|\frac{dk}{d\omega}\big|=\frac1a\sqrt{\frac mK}$
+\[
+\Rightarrow\ g(\omega)=\frac L{2\pi}\int dk\,\delta\Big(k-\sqrt{\tfrac mK}\tfrac1a(\pm\omega)\Big)\cdot\frac1a\sqrt{\tfrac mK}
+\]
+\[
+g(\omega)=\frac L{2\pi}\cdot\frac2a\sqrt{\tfrac mK}=\frac L{\pi a}\sqrt{\tfrac mK}
+\]
+\[
+\text{Thus}\quad C_V(T)=\int_0^{\omega_m}\frac L{\pi a}\sqrt{\frac mK}\frac{(\hbar\omega)^2}{k_BT^2}\frac{\exp(\beta\hbar\omega)}{(1-\exp(\beta\hbar\omega))^2}
+\]
+\[
+=\frac{L\hbar^2}{\pi ak_BT^2}\sqrt{\frac mK}\int_0^{\omega_m}\omega^2\frac{\exp(\beta\hbar\omega)}{(1-\exp(\beta\hbar\omega))^2}d\omega
+\]
+\[
+=\frac{L\hbar^2}{\pi ak_BT^2}\sqrt{\frac mK}\Big(\frac{k_BT}\hbar\Big)^3\int\frac{x^2\exp(x)}{(1-\exp(x))^2}dx,
+\]
+with $x=\frac{\hbar\omega}{k_BT}$. For $\hbar\omega\gg k_BT$ the integral upper bound $\to\infty$. Using the integral $\int_0^\infty\frac{x^2\exp(x)}{(1-\exp(x))^2}=\frac{\pi^2}3$,
+\[
+\approx\frac L{\pi a}\cdot\frac{k_B^2T}\hbar\cdot\frac{\pi^2}3\sqrt{\frac mK}
+\]
+\fbox{\parbox{0.92\linewidth}{Thus $C_V=\frac{2\pi}3Nk_B\frac{k_BT}{\hbar\omega_m}$, so $C_V(T)\propto T$ for $k_BT\ll\hbar\omega_m$ (low $T$).}}
+
+\hwprob{2}
+
+\hwpart{a} Periodic BC: $\vec k=\frac{2\pi}L(n_x,n_y,n_z)$, $d\vec k=\big(\frac{2\pi}L\big)^3dn$.
+\begin{itemize}
+\item By symmetry, extrapolate the 1D dispersion $\epsilon(k)=Jk^2\to\epsilon(\vec k)=J\|\vec k\|^2$.
+\item Assume 1 branch.
+\item Low $T$: $k_BT\ll J|\vec k_{\max}|^2$.
+\end{itemize}
+First, find the maximum $|\vec k|$:
+\[
+N=\frac V{(2\pi)^3}\int d^3k=\frac V{(2\pi)^3}\frac43\pi(k_{\max})^3
+\ \Rightarrow\ k_{\max}
+\]
+\[
+=\Big(\frac{(2\pi)^3}VN\frac3{4\pi}\Big)^{1/3}
+\]
+\[
+\langle E\rangle=\int\epsilon(n)n_B(\epsilon)\,dn=\frac V{(2\pi)^3}\int d^3k\,(Jk^2)\frac{1}{e^{Jk^2/k_BT}-1}
+\]
+\[
+=\frac V{(2\pi)^3}4\pi\int_0^{k_{\max}}\frac{Jk^4}{e^{Jk^2/k_BT}-1}dk
+\]
+Let $x=\frac{Jk^2}{k_BT}\Rightarrow dx=\frac J{k_BT}\cdot2k\,dk$:
+\[
+=\frac{4\pi VJ}{(2\pi)^3}\int_0^{x(k_{\max})}\frac{k^4}{e^x-1}\cdot\frac{k_BT}{J\cdot2k}dx
+\]
+\[
+=\frac{2\pi V\cdot k_BT}{(2\pi)^3}\int_0\frac{(\frac{k_BT}Jx)^{3/2}}{e^x-1}dx
+\]
+\[
+=\frac{2\pi V\cdot(k_BT)^{5/2}}{(2\pi)^3J^{3/2}}\int_0\frac{x^{3/2}}{e^x-1}dx
+\]
+Now consider $x(k_{\max})$ for low $T$: approximate $x=\frac{Jk_m^2}{k_BT}\gg1$. Thus replace the upper bound with $\infty$:
+\[
+=\frac{2\pi V\cdot(k_BT)^{5/2}}{(2\pi)^3J^{3/2}}\int_0^\infty\frac{x^{3/2}}{e^x-1}dx .
+\]
+The integral evaluates to $\Gamma(\frac52)\zeta(\frac52)$, so
+\[
+\langle E(T)\rangle=\frac{Vk_B^{5/2}\Gamma(5/2)\zeta(5/2)}{4\pi^2J^{3/2}}T^{5/2}
+\]
+\fbox{\parbox{0.92\linewidth}{Thus $C_V(T)=\dfrac{\partial\langle E\rangle}{\partial T}=\dfrac52\dfrac{Vk_B^{5/2}\Gamma(5/2)\zeta(5/2)}{4\pi^2J^{3/2}}T^{3/2}$ for $k_BT\ll J|k_{\max}|^2$.}}
+
+\hwpart{b} Considering only powers of $T$ for magnon heat capacity,
+\[
+\langle E\rangle=\int\epsilon(n)n_B(\epsilon)\,dn\propto\int d^dk\,(Jk^2)\frac{1}{e^{Jk^2/k_BT}-1}
+\]
+\[
+\propto\int_0^{k_{\max}}dk\,k^{d-1}\cdot k^2\cdot\Big(\exp\Big(\frac{Jk^2}{k_BT}\Big)-1\Big)^{-1}
+\]
+\[
+\propto\int_0^{k_{\max}}k^{d+1}\Big(\exp\Big(\frac{Jk^2}{k_BT}\Big)-1\Big)^{-1}
+\]
+Letting $x=\frac{Jk^2}{k_BT}\dots$
+\[
+\propto T^{\frac{d+2}2}\underbrace{\int_0^\infty\frac{x^{d/2}}{(e^x-1)}dx}_{\text{converges to constant}}\propto T^{\frac{d+2}2}
+\]
+\fbox{\parbox{0.92\linewidth}{Thus $C_V\propto T^{d/2}$ in the low-$T$ limit for $d=1,2,3$ for magnons.}}
+
+For phonons, the dispersion at low $T$ is $\omega(\vec k)=c|\vec k|$:
+\[
+g(\omega)\propto\int d^dk\,\delta\Big(|k|-\frac\omega c\Big)\propto\omega^{d-1}\quad(\text{volume of }d{-}1\text{ dim surface})
+\]
+\[
+\text{Thus}\quad C_V(T)\propto\int_0^{\omega_{\max}}g(\omega)\,\omega\,\frac{\partial}{\partial T}\langle n(\omega)\rangle
+\]
+\[
+\propto\int_0^{\omega_m}\omega^d\frac{\omega}{k_BT^2}\frac{\exp(\beta\hbar\omega)}{(\exp(\beta\hbar\omega)-1)^2}d\omega
+\]
+\[
+\propto\frac1{T^2}\int_0^{\omega_m}\frac{\omega^{d+1}\exp(\beta\hbar\omega)}{(\exp(\beta\hbar\omega)-1)^2}d\omega
+\]
+Let $x=\beta\hbar\omega\Rightarrow dx=\beta\hbar\,d\omega\Rightarrow d\omega\propto T\,dx$:
+\[
+\propto\frac1{T^2}\cdot T\int\frac{(xT)^{d+1}\exp(x)}{(\exp(x)-1)^2}dx\propto T^d\int_0^\infty\frac{x^{d+1}\exp(x)}{(\exp(x)-1)^2}dx
+\]
+\hwnote{does this converge for $d=1,2,3$?}
+
+\fbox{\parbox{0.92\linewidth}{Thus $C_V\propto T^d$ for the low-$T$ limit for phonons.}}
+
+\hwnote{also check Mermin--Wagner theorem}
+
+\hwpart{c}
+\[
+\frac1{(2\pi)^3}\int d^3k\,\frac1{\exp\big(\frac{Jk^2}{k_BT}\big)-1}
+\]
+\[
+=\frac1{(2\pi)^3}\cdot4\pi\int\frac{k^2}{\exp\big(\frac{Jk^2}{k_BT}\big)-1}dk
+\]
+Letting $x=\frac{Jk^2}{k_BT}\Rightarrow dx=\frac J{k_BT}2k\,dk$:
+\[
+=\frac{4\pi}{(2\pi)^3}\cdot\frac{k_BT}{2J}\int\frac{k}{(\exp(x)-1)}dx
+\]
+\[
+=4\pi\frac{k_BT}{(2\pi)^32J}\Big(\frac{k_BT}J\Big)^{1/2}\int_0^\infty\frac{x^{1/2}}{(\exp(x)-1)}dx
+\]
+\[
+=\frac{(k_BT)^{3/2}}{(4\pi)^2J^{3/2}}\Gamma(\tfrac32)\zeta(\tfrac32)
+\]
+\[
+\text{Thus}\quad\boxed{M(T)=M_0-\frac{(k_BT)^{3/2}}{(4\pi)^2J^{3/2}}\Gamma(\tfrac32)\zeta(\tfrac32)}
+\]
+Setting $M(T_c)=0\Rightarrow\dfrac{M_0J^{3/2}(4\pi)^2}{\Gamma(\frac32)\zeta(\frac32)}=(k_BT_c)^{3/2}$
+\[
+\Rightarrow\ T_c=\Big(\frac{M_0J^{3/2}4\pi^2}{\Gamma(\frac32)\zeta(\frac32)k_B^{3/2}}\Big)^{2/3},
+\]
+\[
+\qquad
+\boxed{T_c=\frac{M_0^{2/3}J(4\pi^2)^{2/3}}{(\Gamma(\frac32)\zeta(\frac32))^{2/3}k_B}}
+\]
+\hwnote{Q: how accurate is this critical temperature / what approximations did we make other than low $T$?}
+
+\hwprob{3}
+
+\hwpart{a}
+\begin{itemize}
+\item $E(\vec k)=\frac{\hbar^2|\vec k|^2}{2m}$ for free electrons.
+\item Periodic BC: $\Delta\vec k=\big(\frac{2\pi}L\big)^d\Delta n$.
+\item Density of states:
+\end{itemize}
+\[
+N(E)=\frac V{(2\pi)^d}\int d^dk\,\Theta\Big(E-\frac{\hbar^2|k|^2}{2m}\Big)
+\]
+The integral is just the volume of a $d$-dimensional hypersphere of radius $\sqrt{\frac{2mE}{\hbar^2}}$.
+\[
+\text{Thus}\quad N(E)=\frac V{(2\pi)^d}\frac{\pi^{d/2}}{\Gamma(\frac d2+1)}\Big(\frac{2mE}{\hbar^2}\Big)^{\frac d2}
+\]
+\[
+\text{Differentiating,}\quad g(E)\equiv\frac{dN}{dE}=\underbrace{\frac V{(2\pi)^d}\frac{\pi^{d/2}}{\Gamma(\frac d2+1)}\Big(\frac{2m}{\hbar^2}\Big)^{d/2}\frac d2}_{\gamma}E^{\frac d2-1}
+\]
+Alternatively $g(E)=\frac d2\frac{N(E)}E$. Thus $g(E)\propto E^{\frac d2-1}$.
+
+\hwpart{b} The heat capacity is therefore [from]
+\[
+E(T)=\int_{-\infty}^\infty Eg(E)n(E)\,dE=\gamma\int_{-\infty}^\infty\frac{E^{\frac d2+1}}{\exp\big(\frac{E-\mu}{k_BT}\big)+1}dE
+\]
+Now assume the temperature regime $k_BT\ll E_F$ so that $\mu\approx E_F$. Apply the Sommerfeld expansion:
+\[
+\int H(\epsilon)f(\epsilon)d\epsilon=\int_{-\infty}^\mu H(\epsilon)d\epsilon+\frac{\pi^2}6(k_BT)^2H'(\mu)+O(T^4)
+\]
+\[
+\langle E(T)\rangle\approx\int_{-\infty}^\mu Eg(E)\,dE+\frac{\pi^2}6(k_BT)^2\frac{d}{dE}(Eg(E))\Big|_{E=\mu}+O(T^4)
+\]
+\[
+\int Eg(E)\,dE=\gamma\int_0^\mu E^{\frac d2}dE=\gamma\frac1{d/2+1}E^{\frac d2+1}\Big|_0^\mu=\frac{\gamma}{(\frac d2+1)}\mu^{\frac d2+1}
+\]
+\[
+\frac{d}{dE}(Eg(E))=\gamma\frac{d}{dE}\big(E^{\frac d2}\big)=\gamma\frac d2E^{\frac d2-1}\Big|_{E=\mu}
+\]
+\[
+=\gamma\big(\tfrac d2\big)\mu^{d/2-1}
+\]
+\[
+\text{Thus}\quad\langle E(T)\rangle\approx\frac{\gamma}{(\frac d2+1)}\mu^{\frac d2+1}+\frac{\pi^2}6\gamma\big(\tfrac d2\big)\mu^{\frac d2-1}k_B^2T^2+O(T^4)
+\]
+To find $\mu(T)$, note that by conservation of particle number $N(T)=N(T{=}0)$. Thus by the Sommerfeld expansion,
+\[
+N(T)=\int_0^\mu g(E)\,dE+\frac{\pi^2}6(k_BT)^2g'(\mu)=\int_0^{E_F}g(E)\,dE
+\]
+\[
+\text{Thus}\quad\int_\mu^{E_F}g(E)\,dE\approx(E_F-\mu)g(E_F)=\frac{\pi^2}6(k_BT)^2g'(\mu)
+\]
+\[
+\text{Thus}\quad\mu=E_F-\frac{\pi^2}6(k_BT)^2\frac{g'(\mu)}{g(E_F)}
+\]
+\hwnote{Here, justify $\mu=E_F$}
+\[
+\frac{g'(\mu)}{g(E_F)}=\frac{\gamma(\frac d2-1)\mu^{\frac d2-2}}{\gamma\cdot E_F^{\frac d2-1}}
+\]
+\[
+=\Big(\frac d2-1\Big)\Big(\frac\mu{E_F}\Big)^{d/2}\cdot\frac{E_F}{\mu^2}\approx\Big(\frac d2-1\Big)\frac1{E_F}
+\]
+\[
+\text{Thus}\quad\mu\approx E_F-\frac{\pi^2}6(k_BT)^2\Big(\frac d2-1\Big)\frac1{E_F}
+\]
+\[
+=E_F\Big(1-\frac{\pi^2}6\Big(\frac d2-1\Big)\Big(\frac{k_BT}{E_F}\Big)^2\Big)\ \text{ at low }T
+\]
+Now expand $\langle E(T)\rangle$ about $E_F$:
+\[
+\frac{\gamma\mu^{(\frac d2+1)}}{(\frac d2+1)}\approx\frac{E_F^{d/2+1}\big(1-(\frac d2+1)\frac{\pi^2}6(\frac d2-1)(\frac{k_BT}{E_F})^2\big)}{(\frac d2+1)}\gamma
+\]
+\[
+\approx E_F^{\frac d2+1}\Big(\frac1{\frac d2+1}-\frac{\pi^2}6\Big(\frac d2-1\Big)\Big(\frac{k_BT}{E_F}\Big)^2\Big)\gamma
+\]
+\[
+\approx-\frac{\pi^2}6\Big(\frac d2-1\Big)(k_BT)^2E_F^{\frac d2-1}\gamma
+\]
+\[
+\text{Then}\quad\frac d2\frac{\pi^2}6\gamma(k_BT)^2\mu^{\frac d2-1}
+\]
+\[
+=\frac{\pi^2}6\gamma(k_BT)^2E_F^{d/2-1}\Big(1-\Big(\frac d2-1\Big)\frac{\pi^2}6\Big(\frac d2-1\Big)\Big(\frac{k_BT}{E_F}\Big)^2\Big)
+\]
+\[
+\approx\frac{\pi^2}6\gamma(k_BT)^2E_F^{d/2-1}\cdot\frac d2
+\]
+Ignoring terms of constant order or $O(T^4)$:
+\[
+\langle E(T)\rangle=\frac{\pi^2}6\gamma(k_BT)^2E_F^{\frac d2-1}=\frac{\pi^2}6\cdot g(E_F)(k_BT)^2
+\]
+\fbox{\parbox{0.92\linewidth}{Thus $C_V(T)=\frac{\partial}{\partial T}\langle E(T)\rangle=\frac{\pi^2}3g(E_F)k_B^2T$.\\
+Thus $C_V(T)\sim T$, so $p=1$ is independent of dimension (for $k_BT\ll E_F$).}}
+
+Intuitively, the heat capacity does not depend on $d$ because of Pauli blocking: raising the temperature only changes the energy occupation significantly within a small width $\sim k_BT$ of states near $E_F$. While for phonons and magnons, changing $T$ changes the entire occupation distribution, so the dimension-dependent density of states becomes important.
+
+\hwprob{4}
+
+\hwpart{a} Suppose $C_V(T)=\alpha T^{3/2}+\beta T^3=(\alpha+\beta T^{3/2})T^{3/2}$. Then plotting $\frac{C_V(T)}{T^{3/2}}$ versus $T^{3/2}$ yields a line whose $y$-intercept gives the magnon coefficient and $\beta$, its slope, gives the phonon coefficient.
+
+\hwpart{b} For electrons, $C_V=\frac{\pi^2}3g(E_F)k_B^2T=\frac{\pi^2}3\frac32\frac N{E_F}k_B^2T$
+
+For a free-electron model, the Fermi energy is
+\[
+N_{\text{elect}}=\int_0^{E_F}g(E)\,dE=\int_0^{E_F}\frac V{2\pi^2}\Big(\frac{2m_e}{\hbar^2}\Big)^{3/2}E^{1/2}dE
+\]
+\[
+=\frac V{4\pi^2}\Big(\frac{2m_e}{\hbar^2}\Big)^{3/2}\frac23E^{3/2}=\frac V{3\pi^2}\Big(\frac{2m_e}{\hbar^2}\Big)^{3/2}E^{3/2}=N_e
+\]
+\[
+\text{Thus}\quad E_F=\frac{\hbar^2}{2m_e}(3\pi^2n)^{2/3}
+\]
+For phonons assume the Debye dispersion $\omega\approx c|\vec k|$. For phonons, we calculate $C_V$ for $d=3$:
+\[
+g(\omega)=3\cdot\frac V{8\pi^3}\int d\vec k\,\delta(\omega-c|\vec k|)=3\cdot\frac V{8\pi^3}\cdot4\pi\int k^2\delta(\omega-ck)\,dk
+\]
+\[
+=\frac{3V4\pi}{8\pi^3}\frac1c\int k^2\delta\Big(\frac\omega c-k\Big)dk=\frac{3V4\pi}{8\pi^3}\frac1c\frac{\omega^2}{c^2}
+\]
+\[
+=\frac{3V}{2\pi^2c^3}\omega^2
+\]
+Thus the Debye frequency is
+\[
+3N=\int_0^{\omega_D}g(\omega)\,d\omega=\frac{3V}{2\pi^2c^3}\frac{\omega_D^3}3\ \Rightarrow\ \omega_D
+\]
+\[
+=(6\pi^2c^3n)^{1/3},\quad\omega_D^3=6\pi^2c^3n
+\]
+\[
+\text{Thus}\quad g(\omega)=\frac{9Vn}{6\pi^2c^3n}=\frac{9N}{\omega_D^3}\omega^2
+\]
+\[
+\text{Now}\quad C_V(T)=\int_0^{\omega_D}\hbar\omega\,g(\omega)\frac{\partial n(\omega)}{\partial T}
+\]
+\[
+\approx\int_0^\infty\hbar\omega\cdot\frac{9N\omega^2}{\omega_D^3}\cdot\frac{\hbar\omega}{k_BT^2}\frac{\exp(\beta\hbar\omega)}{(\exp(\beta\hbar\omega)-1)^2}d\omega
+\]
+\[
+\approx\frac{\hbar^29N}{\omega_D^3k_BT^2}\int_0^\infty\frac{\omega^4\exp(\beta\hbar\omega)}{(\exp(\beta\hbar\omega)-1)^2}d\omega
+\]
+Substituting $x=\beta\hbar\omega\Rightarrow dx=\beta\hbar\,d\omega$:
+\[
+\approx\frac{\hbar^29N}{\omega_D^3k_BT^2}\cdot\Big(\frac{k_BT}\hbar\Big)^5\underbrace{\int_0^\infty\frac{x^4\exp(x)}{(\exp(x)-1)^2}dx}_{4\pi^4/15}
+\]
+\[
+C_V\approx9Nk_B\Big(\frac{k_BT}{\hbar\omega_D}\Big)^3\cdot\frac{4\pi^4}{15}
+\]
+Defining $\hbar\omega_D=k_B\Theta_D$, $C_V\approx\frac{12\pi^4}5Nk_B\big(\frac T{\Theta_D}\big)^3$.
+
+Thus, we find the temperature such that
+\[
+\frac{12\pi^4N_ak_B}{5}\Big(\frac T{\Theta_D}\Big)^3=\frac{\pi^2}2\frac{N_e}{E_F}k_B^2T
+\]
+\[
+=\frac{\pi^2}2N_e\Big(\frac{2m_e}{\hbar^2}(3\pi^2n)^{-2/3}\Big)k_BT
+\]
+Letting $Z=\frac{N_e}{N_a}$,
+\[
+\boxed{T_0=\Big(\frac{5Z}{24\pi^2}\frac{2m_ek_B\Theta_D^3}{\hbar^2(3\pi^2n_e)^{2/3}}\Big)^{1/2}}
+\]
+For copper, $\Theta_D\approx343$\,K and $n_e\approx8.47\cdot10^{28}$; substituting in we have
+\[
+\boxed{T^*=(0.02*(343)^3\cdot1.225\cdot10^{-5})^{1/2}\approx3.2\text{ K}}
+\]
+
+\hwprob{5}
+
+\hwpart{a} Notice the potential is periodic:
+\[
+V(x+a)=\sum_{n>0}V_n\cos\Big(\frac{2\pi n}a(x+a)\Big)=\sum_{n>0}V_n\cos\Big(\frac{2\pi nx}a\Big)=V(x)
+\]
+Now $V(x)=\sum_{n>0}\frac{V_n}2\big(e^{\frac{i2\pi nx}a}+e^{-\frac{i2\pi nx}a}\big)$, so $V_G=\frac{V_{\frac{Ga}{2\pi}}}2$.
+
+Now apply the plane wave solution $\psi(x)=e^{ikx}$ where $k=\frac{2\pi}{Na}$:
+\[
+\langle k|V|k'\rangle=\langle k|\sum_G\frac{V_G}2(e^{iGx}+e^{-iGx})|k\rangle
+\]
+\[
+=\langle k|\Big(\sum_x|x\rangle\langle x|\Big)\sum_G\frac{V_G}2(e^{iGx}+e^{-iGx})\Big(\sum_x|x\rangle\langle x|\Big)|k'\rangle
+\]
+\[
+=\sum_xe^{-ikx}\langle x|\Big(\sum_G\frac{V_G}2(e^{iGx}+e^{-iGx})\Big)\sum_x|x\rangle e^{ik'x}
+\]
+\[
+=\sum_G\sum_x\frac{V_G}2\big(e^{i(G-k+k')x}\big)+\sum_G\sum_x\frac{V_G}2\big(e^{i(-G-k+k')x}\big)
+\]
+\[
+\text{Thus}\quad\langle k|V|k'\rangle=2\pi\sum_G\frac{V_G}2\delta(\Delta k\pm G)
+\]
+\[
+\text{Thus}\quad\langle k|\hat H_0|k\rangle=\frac{\hbar^2k^2}{2m}\delta_{k,k'}+2\pi\sum_G\frac{V_G}2\delta(\Delta k\pm G)
+\]
+Now consider two nearly degenerate states $|k\rangle,|k+G\rangle$. They are degenerate when
+\[
+|k|=|k+G|\Rightarrow k=\pm(k+G),\qquad k=-\frac{G_n}2\Rightarrow k'=\frac{G_n}2
+\]
+Now consider states near these degeneracies: $|k\rangle=|{-\tfrac{G_n}2}+q\rangle$, $|k'\rangle=|\tfrac{G_n}2+q\rangle$:
+\[
+H_{\text{eff}}=\begin{pmatrix}\frac{\hbar^2}{2m}(-\frac{G_n}2+q)^2&\frac{V_n}2\\[2pt]\frac{V_n}2&\frac{\hbar^2}{2m}(\frac{G_n}2+q)^2\end{pmatrix}
+\]
+\[
+=\frac{\hbar^2}{2m}\Big(\big(\tfrac{G_n}2\big)^2+q^2\Big)\mathbb I
+\]
+\[
++\underbrace{\begin{pmatrix}-\frac{\hbar^2}{2m}G_q&\frac{V_n}2\\\frac{V_n}2&\frac{\hbar^2}{2m}G_q\end{pmatrix}}_{\tilde H}
+\]
+\[
+|\tilde H-\epsilon|=0:\quad\Big(-\frac{\hbar^2}{2m}G_q-\epsilon\Big)\Big(\frac{\hbar^2}{2m}G_q-\epsilon\Big)-\Big(\frac{V_n}2\Big)^2
+\]
+\[
+=0
+\ \Rightarrow\ \epsilon^2-\Big(\frac{\hbar^2}{2m}G_q\Big)^2-\Big(\frac{V_n}2\Big)^2=0
+\]
+\[
+\text{Thus}\quad\Delta E_n=2\sqrt{\Big(\frac{\hbar^2}{2m}G_nq\Big)^2+\Big(\frac{V_n}2\Big)^2}
+\]
+\fbox{For $q=0$, $\Delta E_n\approx|V_n|$ to 1st order in the potential.}
+
+Due to periodic BC: $\Delta k=\frac{2\pi}L$. The 1st BZ has width $\frac{2\pi}a$; thus $2\frac{BZ}{\Delta k}=2\frac{2\pi/a}{2\pi/L}=2\frac La=2N$ states in each band.
+
+\hwpart{b} If each $|k\rangle$ can be occupied by 2 electrons, then there are $2N$ possible.
+$n=\frac1a\Rightarrow N_{\text{elect}}=n\cdot L=\frac1a\cdot Na=N\Rightarrow$ only $\frac12$ of states in the 1st BZ filled, \fbox{so it is a metal} because there are available states nearby.
+\hwimg{ps2_metal}{0.6}
+
+\hwpart{c} For $n=\frac2a\Rightarrow N_{\text{electrons}}=\frac2a\cdot Na=2N$; thus all states in the first BZ filled $\Rightarrow$ \fbox{it is an insulator}.
+\hwimg{ps2_insulator}{0.6}
+\end{hwsol}

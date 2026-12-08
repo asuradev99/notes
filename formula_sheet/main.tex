@@ -4,6 +4,7 @@
 \usepackage{array}
 \usepackage{pdfpages}
 \usepackage{multicol}
+\usepackage{adjustbox}
 \setlength{\columnsep}{18pt}
 \setlength{\columnseprule}{0.3pt}
 \usepackage{tikz}
@@ -47,8 +48,8 @@
 \begin{document}
 
 \begin{center}
-{\LARGE\bfseries 8.511 Theory of Solids}\\[4pt]
-{\Large Condensed Notes}\\[6pt]
+{\LARGE\bfseries Formula Sheet}\\[4pt]
+{\Large Theory of Solids: Condensed Notes and Homework}\\[6pt]
 {\large Ethan Suresh \quad Fall 2026}
 \end{center}
 
@@ -66,5 +67,8 @@
 \input{notes_landau}
 \input{notes_topology}
 \end{multicols}
+
+% Part II is built only when the homework files are present locally.
+\IfFileExists{homework/ps1.tex}{\input{homework.tex}}{}
 
 \end{document}
