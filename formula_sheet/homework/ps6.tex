@@ -1,0 +1,231 @@
+\hwset{6}{Landau quantization and quantum oscillations}{2}
+\begin{hwsol}
+
+\hwprob{1}
+
+\hwpart{a} Onsager relation: $A_k(E_n)=2\pi(n+\gamma)\frac{eB}\hbar$
+\begin{itemize}
+\item The difference in area $\Delta A$ is therefore $\frac{2\pi eB}\hbar$.
+\end{itemize}
+But $E(k)=\frac{\hbar^2k^2}{2m}$; 2D area is a circle, so $\pi k^2=\frac{\pi\cdot2mE}{\hbar^2}=A$.
+\[
+\text{Thus}\quad\frac{\pi2mE}{\hbar^2}=\frac{2\pi(n+\gamma)eB}\hbar\ \Rightarrow\ E=\frac\hbar meB(n+\gamma)
+\]
+\[
+\boxed{E=\hbar\omega_c(n+\gamma)\quad(\gamma=\tfrac12),\ \omega_c=\frac{eB}m}
+\]
+Recall for a 2D free electron
+\[
+g(E)=\frac2{(2\pi)^2}\int d\vec k\,\delta(\epsilon-\epsilon(\vec k))
+\]
+\[
+=\frac2{(2\pi)^2}\int dk\cdot2\pi k\,\delta\Big(\frac{\hbar^2k^2}{2m}-\epsilon\Big)
+\]
+\[
+=\frac1\pi\int dk\cdot2\pi k\,\delta\Big(\frac{\hbar^2k^2}{2m}-\epsilon\Big)
+\]
+with $k=\sqrt{\frac{2mE}{\hbar^2}}$, $\frac{d}{dk}\big(\frac{\hbar^2k^2}{2m}\big)=\frac{\hbar^2k}m$:
+\[
+=\frac1\pi\int\frac{k\,\delta(k-k_E)}{\frac{\hbar^2k_E}m}dk=\frac1\pi\frac m{\hbar^2}
+\]
+\hwimg{ps6_annulus}{0.3}
+\[
+\text{Thus}\quad\boxed{\frac{\text{the degeneracy}}{\text{unit area}}=g(E)\cdot\Delta E=\frac1\pi\frac m{\hbar^2}\cdot\hbar\omega_c=\frac1\pi\frac{eB}\hbar}
+\]
+
+\hwpart{b} The Onsager frequency
+\[
+F=\frac\hbar{2\pi e}\frac{(2\pi)^2n}{g_s}=\frac{\hbar(2\pi)n}{eg_s},\qquad
+E_F=\frac{\hbar^2A_F}{2m\pi}
+\]
+\[
+=\frac{\hbar^2}{2m\pi}\cdot\frac{(2\pi)^2n}{g_s}=\frac{\hbar^2(2\pi)n}{g_sm}=\frac{\hbar e}mF
+\]
+\begin{itemize}
+\item But when the Fermi level crosses,
+\end{itemize}
+\[
+E_F=\frac{\hbar e}mF=\hbar\omega_c\Big(N+\frac12\Big)=\hbar\frac{eB}m\Big(N+\frac12\Big)
+\
+\]
+\[
+\Rightarrow\ \text{Thus}\ \frac F{B_N}=\Big(N+\frac12\Big)
+\]
+When $\Delta N=1$ (e.g.\ $\frac F{B_{N+1}}-\frac F{B_N}=F\cdot\Delta(\frac1B)=1$) $\Rightarrow\Delta(\frac1B)=\frac1F$.
+
+So changes of $\frac1B$ an amount $\frac1F$ is the period of spikes in the DOS at the Fermi level.
+
+\hwpart{c}
+\begin{itemize}
+\item De Haas--van Alphen effect: measures susceptibility versus magnetic field.
+\item Shubnikov--de Haas: resistivity versus magnetic field.
+\item The Drude equation for electrons in a magnetic field is
+\end{itemize}
+\[
+\frac{d\vec p}{dt}=-\frac{\vec p}\tau-e(\vec E+\vec v\times\vec B)=0
+\
+\]
+\[
+\Rightarrow\ \frac{\vec p}\tau+e(\vec v\times\vec B)=-e\vec E
+\
+\]
+\[
+\Rightarrow\ \frac{m\vec v}{-e\tau}-(\vec v\times B\hat z)=\vec E
+\]
+\[
+\frac{m_e}{-e\tau}\begin{pmatrix}v_x\\v_y\\v_z\end{pmatrix}-\begin{pmatrix}v_yB_z\\-v_xB_z\\0\end{pmatrix}
+\]
+\[
+=\begin{pmatrix}E_x\\E_y\\E_z\end{pmatrix}
+\]
+\[
+\Rightarrow\left.\begin{matrix}\frac{m_e}{-e\tau}v_x-B_zv_y+0v_z\\B_zv_x+\frac{m_e}{-e\tau}v_y+0v_z\\0\quad0\quad\frac{m_e}{-e\tau}v_z\end{matrix}\right\}=\begin{pmatrix}E_x\\E_y\\E_z\end{pmatrix}
+\]
+\[
+\begin{bmatrix}\frac{m_e}{-e\tau}&-B_z&0\\B_z&\frac{m_e}{-e\tau}&0\\0&0&\frac{m_e}{-e\tau}\end{bmatrix}\begin{bmatrix}v_x\\v_y\\v_z\end{bmatrix}
+\]
+\[
+=\begin{bmatrix}E_x\\E_y\\E_z\end{bmatrix}\ \ \text{\color{Orange}?}
+\]
+Now apply transformation $\vec j=-ne\vec v$ to get
+\[
+\underbrace{\begin{bmatrix}\frac{m_e}{ne^2\tau}&\frac B{ne}&0\\\frac B{ne}&\frac{m_e}{ne^2\tau}&0\\0&0&\frac{m_e}{ne^2\tau}\end{bmatrix}}_{\rho_{ij}}\vec j
+\]
+\[
+=\vec E
+\]
+The conductivity is therefore
+\[
+\sigma=\frac{\sigma_0}{1+\omega_c^2\tau^2}\begin{pmatrix}1&-\omega_c\tau&0\\\omega_c\tau&1&0\\0&0&1+\omega_c^2\tau^2\end{pmatrix}
+\]
+For large Hall angle, e.g.\ $\frac{\sigma_{xy}}{\sigma_{xx}}>1\Rightarrow\omega_c\gg\frac1\tau$, so cyclotron frequency is much greater than frequency of collisions. Therefore
+\[
+\rho_{xx}=\frac{\sigma_{xx}}{\sigma_{xx}^2+\sigma_{xy}^2}\approx\frac{\sigma_{xx}}{\sigma_{xy}^2}\quad\text{so }\rho_{xx}
+\]
+\[
+\propto\sigma_{xx}
+\]
+which is not like typical behavior where $\rho_{xx}\sim\frac1{\sigma_{xx}}$, so you have to treat $\rho_{xx}$ maxima also as $\sigma_{xx}$ maxima when doing Landau-fan measurements.
+
+\hwprob{2}
+
+\hwpart{a}
+\[
+A(\epsilon)=\frac{2m^*\pi}{\hbar^2}\epsilon\Rightarrow\frac{\partial A}{\partial\epsilon}=\frac{2m^*\pi}{\hbar^2}\
+\]
+\[
+\Rightarrow\ m_c=\frac{\hbar^2}{2\pi}\cdot\frac{2m^*\pi}{\hbar^2}=m^*
+\]
+
+\hwpart{b} $\sinh x=\frac{e^x-e^{-x}}2\approx\frac{e^x}2$ for $x\gg1$. Thus $R_T=\frac X{\sinh X}\approx2Xe^{-X}$ for $2\pi^2k_BT\gg\hbar\omega_c$.
+
+\fbox{\parbox{0.92\linewidth}{$X\propto m_c(\frac TB)$, so $e^{-X}$ decreases faster as $m_c$ increases.}}
+\[
+R_T\approx CT\exp\Big(-\frac{2\pi^2k_Bm_c}{\hbar eB}T\Big)\quad\text{just measure }R_T
+\]
+\[
+\ln\Big(\frac{R_T}T\Big)=\text{Const}+-\frac{2\pi^2k_Bm_c}{\hbar eB}T,\quad\text{fit data to this and find const value}
+\]
+
+\hwpart{c} $R_D=\exp\big(\frac{-\pi pm^*}{eB\tau_q}\big)\Rightarrow$ increasing $\tau_q$ increases $R_D$, so longer quantum lifetimes $\Rightarrow$ less damping?
+
+\hwprob{3}
+
+\hwpart{a}
+\hwimg{ps6_sphere}{0.2}
+\[
+\epsilon_F=\frac{\hbar^2}{2m}(k_x^2+k_y^2+k_z^2),\qquad\epsilon_F-\epsilon_z=\frac{\hbar^2}{2m}(k_x^2+k_y^2),
+\]
+\[
+\qquad\frac{2m}{\hbar^2}(\epsilon_F-\epsilon_z)=k_x^2+k_y^2
+\]
+Thus a circle of radius $\sqrt{\frac{2m}{\hbar^2}(\epsilon_F-\epsilon_z)}=\sqrt{k_F^2-k_z^2}$. The area is therefore
+\[
+A=\pi R^2=\pi(k_F^2-k_z^2)
+\]
+\fbox{\parbox{0.92\linewidth}{$\frac{\partial A}{\partial k_z}=-2\pi k_z=0\Rightarrow k_z=0$, thus the extremal section is a circle of radius $k_F$, area $\pi k_F^2$, at $k_z=0$,
+so the extremal frequency is $F=\frac\hbar{2\pi e}\pi k_F^2=\frac{\hbar k_F^2}{2e}$.}}
+
+\hwpart{b} Landau levels are a series of concentric orbits stacked in planes perpendicular to the $B$-field, which produces a 1D ``tube''.
+\[
+\chi_{\text{osc}}\sim\int dk_z\exp\Big(2\pi ip\frac{F(k_z)}B\Big)+\text{c.c.}
+\]
+\[
+\phi=2\pi p\frac{F(k_z)}B\ \Rightarrow\ \frac{d\phi}{dk_z}=\frac{2\pi p}BF'(k_0)=0
+\]
+\[
+\text{Thus}\quad\phi(k_z)\approx\frac{2\pi p}B\Big(F(k_0)+\frac12F''(k_0)k_z^2\Big)
+\]
+\[
+\text{Thus}\quad\chi_{\text{osc}}\sim\underbrace{\exp\Big(i\frac{2\pi ip}BF(k_0)\Big)}_{\text{dominant contribution to oscillations in }\frac1B}\int dk_z\exp\Big(i\frac{\pi p}BF''(k_0)k_z^2\Big)
+\]
+The other factor is a Gaussian integral so it is $\propto\sqrt{\frac B{p|F''(k_0)|}}$, which doesn't oscillate. Thus in general
+\[
+\chi_{\text{osc}}\sim\sum_{k_0}\exp\Big(i\frac{2\pi ip\,F(k_0)}B\Big),\quad F'(k_0)=0
+\]
+
+\hwpart{c} Each frequency $F$ is related to a cross-sectional area of a slice of the Fermi surface. Summing the number of states in each allowed Landau orbit gives the carrier density
+\[
+n_{3D}=\frac{\#n}{\#K}\cdot V_F=\frac2{(2\pi)^3}\int dk_zA(k_z)
+\]
+But only the $A$'s are readily obtained from a $\chi(\frac1B)$ signal: the extremal $A(k_0)$'s.
+
+\hwprob{4}
+
+\hwpart{a}
+\hwimg{ps6_cyl}{0.45}
+\[
+A_0=\pi k_0^2,\qquad k'=\frac{k_0}{|\cos\theta|},\ k''=k_0
+\]
+\[
+\text{Thus}\quad A_{cyl}(\theta)=\frac{\pi\cdot k_0\cdot k_0}{|\cos\theta|}=\frac{\pi k_0^2}{|\cos\theta|},
+\]
+\[
+\qquad
+\text{Thus}\quad F(\theta)=\frac\hbar{2\pi e}A_{cyl}(\theta)=\frac{F(0)}{|\cos\theta|}
+\]
+\fbox{\parbox{0.92\linewidth}{Spherical Fermi surface gives $F(\theta)=F=\frac{\hbar k_F^2}{2e}$ independent of angle; offset orbits are not extremal so don't contribute that much.}}
+
+\hwpart{b}
+\hwimg{ps6_warp}{0.35}
+$k_F(k_z)=k_0+\delta k\cos(ck_z)$; min: $k_z=\frac\pi c$; max: $k_z=0$; so $k_F(k_z)=k_0\pm\delta k$.
+\[
+\text{Thus for small }\delta k,\quad F_{\text{extremal}}(\theta=0)=\frac\hbar{2\pi e}\pi(k_0\pm\delta k)^2
+\]
+\[
+F_{\substack{\max\\\min}}\approx\frac\hbar{2e}k_0^2\Big(1\pm\frac{2\delta k}{k_0}\Big)
+\]
+which are two close frequencies, so they produce beats.
+\begin{itemize}
+\item For arbitrary $\theta$, project new cross-section into the horizontal plane:
+\end{itemize}
+\[
+A(\theta)=\frac{A_{\text{proj}}}{\cos\theta};
+\]
+at every point on $x,y$, want to find the $k_z$ point that it was projected from.
+\hwimg{ps6_proj}{0.5}
+\[
+\Rightarrow k_x\approx k_0\cos(\phi),\qquad k_z=k_x\tan\theta=k_0\cos(\phi)\tan(\theta)
+\]
+\[
+\text{Thus}\quad k_F(\phi)=k_0+\delta k\cos(ck_0\cos(\phi)\tan\theta)
+\]
+Integrating,
+\[
+A_{\text{proj}}=\int_0^{2\pi}\frac{(k_0+\delta k\cos(ck_0\tan\theta\cos\varphi))^2}2d\varphi
+\]
+\[
+A_{\text{proj}}=\pi k_0^2+\delta k\underbrace{\int_0^{2\pi}\cos(ck_0\tan\theta\cos\varphi)\,d\varphi}_{I(\theta)}
+\]
+\[
+\text{Thus}\quad F(\theta)\cos\theta=F_0\Big(1\pm\frac{2\delta k\,I(\theta)}{k_0}\Big);\quad\text{plotting},\ F_0
+\]
+\[
+=\frac{\hbar k_0^2}{2e}
+\]
+\hwimg{ps6_ftheta}{0.85}
+So the two features are:\\
+(1) $F(0)$ ranges from $F_0(1\pm\frac{2\delta k}{k_0})$ depending on where the slice is centered at ($k_z$ coordinate).\\
+(2) Different branches have difference $\Delta(F\cos\theta)=\frac{4F_0\delta k}{k_0}|I(\theta)|$, which $=0$ when $I(\theta)=0$.
+
+\end{hwsol}

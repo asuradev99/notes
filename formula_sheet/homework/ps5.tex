@@ -1,0 +1,446 @@
+\hwset{5}{Triangular lattice, graphene, and bilayer graphene}{2}
+\begin{hwsol}
+
+\hwprob{1}
+\hwimg{ps5_lat}{0.75}
+
+\hwpart{a}
+\[
+\vec\delta_1=a\binom10=\vec a_1,\quad\vec\delta_2=a\binom{1/2}{\sqrt3/2}=\vec a_2,\quad\vec\delta_3=\vec a_2-\vec a_1
+\]
+\[
+=a\binom{-1/2}{\sqrt3/2}
+\]
+\[
+\vec\delta_4=-\vec a_1=a\binom{-1}0,\quad\vec\delta_5=-\vec a_2=a\binom{-1/2}{-\sqrt3/2},\quad\vec\delta_6
+\]
+\[
+=\vec a_1-\vec a_2=a\binom{1/2}{-\sqrt3/2}
+\]
+The reciprocal vectors are:
+\[
+\vec b_1\cdot\vec a_2=0\Rightarrow\vec b_1\propto\Big({-\tfrac{\sqrt3}2},\tfrac12\Big);\qquad
+\vec b_1\cdot\vec a_1=2\pi
+\]
+\[
+\Rightarrow-\frac{\sqrt3}2ca=2\pi\Rightarrow c=\frac{4\pi}{-\sqrt3a}
+\]
+\[
+\Rightarrow\vec b_1=\frac{4\pi}{\sqrt3a}\Big(\frac{\sqrt3}2,-\frac12\Big);\qquad\sqrt{1+\tfrac13}=\sqrt{\tfrac43}=\tfrac2{\sqrt3}
+\]
+\[
+\vec b_2\cdot\vec a_1=0\Rightarrow\vec b_2\propto\binom01,\quad\vec b_2\cdot\vec a_2=2\pi\Rightarrow ca\frac{\sqrt3}2
+\]
+\[
+=2\pi\Rightarrow c=\frac{4\pi}{a\sqrt3}
+\ \Rightarrow\ \vec b_2=\frac{4\pi}{\sqrt3a}(0,1)
+\]
+Thus the BZ is
+\hwimg{ps5_bz}{0.85}
+\[
+M=\tfrac12\vec b_2=\frac{2\pi}{\sqrt3a}(0,1),\qquad|K|=\frac{\frac12|\vec b_1|}{\cos(\frac\pi6)}
+\]
+\[
+=\frac{\frac12(\frac{4\pi}{\sqrt3a})}{\frac{\sqrt3}2}=\frac{4\pi}{3a}
+\]
+\[
+\text{Thus}\quad K=\frac{4\pi}{3a}\Big(\frac12,\frac{\sqrt3}2\Big)
+\]
+Band dispersion:
+\[
+E(k)=E_0-2t\big[\cos(\vec k\cdot\vec\delta_1)+\cos(\vec k\cdot\vec\delta_2)+\cos(\vec k\cdot\vec\delta_3)\big]
+\]
+\[
+=E_0-2t\Big[\cos(k_xa)+\cos\Big(\frac{k_xa}2+\frac{k_y\sqrt3a}2\Big)+\cos\Big(-\frac{k_xa}2+\frac{k_y\sqrt3a}2\Big)\Big]
+\]
+\[
+\boxed{E(k)=E_0-2t\Big[\cos(k_xa)+2\cos\Big(\frac{k_xa}2\Big)\cos\Big(\frac{k_y\sqrt3a}2\Big)\Big]}
+\]
+\[
+\Rightarrow E(\Gamma)=E_0-2t\cdot3=E_0-6t
+\]
+\[
+E(M)=E_0-2t\Big[1+2(1)\cdot\cos\Big(\frac{2\pi}{\sqrt3a}\cdot\frac{\sqrt3a}2\Big)\Big]=E_0-2t[1+2\cos(\pi)]=E_0-2t[-1]
+\]
+\[
+=\boxed{E_0+2t=E(M)}
+\]
+\[
+E(K)=E_0-2t\Big[\cos\Big(\frac{4\pi}{6a}\cdot a\Big)+2\cos\Big(\frac{4\pi}{6a}\cdot\frac a2\Big)\cos\Big(\frac{4\pi}{6a}\cdot\frac{3a}2\Big)\Big]
+\]
+\[
+=E_0-2t\Big[\cos\Big(\frac{2\pi}3\Big)+2\cos\Big(\frac\pi3\Big)\cos(\pi)\Big]
+\]
+\[
+=E_0-2t\Big[-\frac12+2\cdot\frac12\cdot-1\Big]=E_0-2t\cdot-\frac32
+\]
+\fbox{$E(K)=E_0+3t$}\quad $\Gamma$--$M$--$K$--$\Gamma$:
+\hwimg{ps5_path}{0.6}
+
+\hwpart{b}
+\hwimg{ps5_fs}{0.85}
+
+\hwpart{c}
+\hwimg{ps5_rh}{0.6}
+$n_T$ is the concentration such that
+\[
+n_T=2A_{\text{cell}}\int_{BZ}\frac{d^2k}{(2\pi)^2}\Theta(\epsilon_M-\epsilon(k))=2\frac{A_{\text{hex}}}{A_{BZ}}
+\]
+\[
+=2\frac{\frac{3\sqrt3}2\big(\frac{2\pi}{\sqrt3a}\big)^2}{\frac{3\sqrt3}2\big(\frac{4\pi}{3a}\big)^2}=\frac32
+\]
+Thus \fbox{$n_T=1.5$}
+
+Electron regime: $R_H$ is negative because charge carriers behave like free electrons.\\
+Hole regime: $R_H$ is positive because charge carriers behave like holes.
+
+\hwprob{2}
+\hwimg{ps5_honey}{0.5}
+Notice $|\vec\delta_1|\cos(\frac\pi6)=|\vec\delta_1|\frac{\sqrt3}2=\frac12|\vec a_2|\Rightarrow|\vec a_2|=|\vec\delta_1|\sqrt3=\sqrt3a$.
+\[
+\text{Thus}\quad\vec\delta_1=\binom0a,\ \vec\delta_2=a\binom{-\sqrt3/2}{-1/2},\ \vec\delta_3=a\binom{\sqrt3/2}{-1/2}
+\
+\]
+\[
+\Rightarrow\ \vec a_2=\sqrt3a\binom{1/2}{\sqrt3/2},\ \vec a_1=\sqrt3a\binom10
+\]
+Using the results of problem 1,
+\[
+\vec b_1=\frac{4\pi}{\sqrt3(\sqrt3a)}\Big(\frac{\sqrt3}2,-\frac12\Big),\qquad\vec b_2=\frac{4\pi}{\sqrt3(\sqrt3a)}(0,1)
+\]
+\hwimg{ps5_bz2}{0.95}
+
+\hwpart{c} Apply the Bloch basis
+\[
+|\psi_k\rangle=\sum_{\vec R}e^{i\vec k\cdot\vec R}\big[a_k|A,\vec R\rangle+b_ke^{i\vec k\cdot\vec\delta_1}|B\rangle\big]
+\]
+\[
+H|A,\vec R\rangle=-t\sum_{|\vec r_i-\vec r_j|=a}|i\rangle\langle i|A,\vec R\rangle
+\]
+\[
+=-t\big[|B,\vec R\rangle+|B,\vec R-\vec a_2\rangle+|B,\vec R+\vec a_1-\vec a_2\rangle\big]
+\]
+Similarly, $H|B,\vec R\rangle=-t\big[|A,\vec R\rangle+|A,\vec R+\vec a_2\rangle+|A,\vec R+\vec a_2-\vec a_1\rangle\big]$
+\[
+\text{Thus}\quad H|\psi_k\rangle=\sum_{\vec R}e^{i\vec k\cdot\vec R}\big[a_k\cdot-t\big[|B,\vec R\rangle+|B,\vec R-\vec a_2\rangle+|B,\vec R+\vec a_1-\vec a_2\rangle\big]
+\]
+\[
++b_ke^{i\vec k\cdot\vec\delta_1}\cdot-t\big[|A,\vec R\rangle+|A,\vec R+\vec a_2\rangle+|A,\vec R-\vec a_1+\vec a_2\rangle\big]\big]
+\]
+\[
+=-t\Big[\sum_{\vec R}a_k\Big[e^{i\vec k\cdot\vec R-\vec\delta_1}|B,\vec R\rangle
+\]
+\[
++e^{i\vec k(\vec R+\vec a_2-\vec\delta_1)}|B,\vec R\rangle+e^{i\vec k(\vec R+\vec a_2-\vec a_1-\vec\delta_1)}|B,\vec R\rangle\Big]e^{i\vec k\cdot\vec\delta_1}
+\]
+\[
++\sum_{\vec R}b_k\Big[e^{i\vec k(\vec\delta_1+\vec R)}+e^{i\vec k(\vec\delta_1-\vec a_2+\vec R)}|A,\vec R\rangle
+\]
+\[
++e^{i\vec k(\vec\delta_1+\vec R+\vec a_1-\vec a_2)}|A,\vec R\rangle\Big]\Big]
+\]
+\[
+=E(k)\sum_{\vec R}a_k|A,\vec R\rangle+b_ke^{i\vec k\cdot\vec\delta_1}|B,\vec R\rangle
+\]
+Notice $\vec\delta_1-\vec a_2=\vec\delta_2$, $\vec\delta_1+\vec a_1-\vec a_2=\vec\delta_3$. Matching coefficients, we have
+\[
+\begin{bmatrix}0&-t\overbrace{(e^{i\vec k\cdot\vec\delta_1}+e^{i\vec k\cdot\vec\delta_2}+e^{i\vec k\cdot\vec\delta_3})}^{f(k)}\\-t(e^{-i\vec k\cdot\vec\delta_1}+e^{-i\vec k\cdot\vec\delta_2}+e^{-i\vec k\cdot\vec\delta_3})&0\end{bmatrix}\begin{bmatrix}a_k\\b_k\end{bmatrix}
+\]
+\[
+=E(k)\begin{bmatrix}a_k\\b_k\end{bmatrix}
+\]
+
+\hwpart{d} Thus $E(k)=\pm t|f(k)|$. To find $|f(k)|$: $\vec\delta_1-\vec\delta_2=\vec a_2$, $\vec\delta_2-\vec\delta_3=-\vec a_1$, $\vec\delta_3-\vec\delta_1=\vec a_1-\vec a_2$.
+\[
+\text{Thus}\quad|f(k)|^2=\sum_{i=j}1+\sum_{j=1}^3e^{ik\Delta_j}+e^{-ik\Delta_j}
+\]
+\[
+=(3+2\cos(\vec k\cdot\vec a_2)+2\cos(\vec k\cdot\vec a_1)+2\cos(\vec k(\vec a_1-\vec a_2)))
+\]
+\[
+=\Big(3+2\cos\Big(\frac{k_x}2\sqrt3a+\frac{k_y\sqrt3}2\sqrt3a\Big)+2\cos(k_x\sqrt3a)+2\cos\Big(\frac{k_x}2\sqrt3a-\frac{k_y\sqrt3}2\sqrt3a\Big)\Big)
+\]
+\[
+\Rightarrow\boxed{E_\pm(k)=\pm t\sqrt{3+2\cos(k_x\sqrt3a)+4\cos\Big(\frac{k_x\sqrt3a}2\Big)\cos\Big(\frac{k_y\sqrt3}2\sqrt3a\Big)}}
+\]
+\hwimg{ps5_3d}{0.75}
+
+\hwpart{e}
+\[
+H=-t\begin{bmatrix}V_A&f(k)\\f^*(k)&V_B\end{bmatrix}
+\]
+\[
+\text{Thus}\quad(V_A-E(k))(V_B-E(k))-t^2|f(k)|^2=0\ \Rightarrow\ V_AV_B-(V_A+V_B)E(k)+E(k)^2-t^2|f(k)|^2=0
+\]
+\[
+\text{Thus}\quad E(k)=\frac{V_A+V_B}2\pm\frac{\sqrt{(V_A+V_B)^2-4(V_AV_B-t^2|f(k)|^2)}}2
+\]
+\[
+=\frac{V_A+V_B}2\pm\sqrt{\Big(\frac{V_A-V_B}2\Big)^2-t^2|f(k)|^2}
+\]
+\[
+\text{Thus}\quad\boxed{E(k)=\frac{V_A+V_B}2\pm\sqrt{\Big(\frac{V_A-V_B}2\Big)^2+t^2\Big(3+2\cos(k_x\sqrt3a)+4\cos\Big(\frac{k_x\sqrt3a}2\Big)\cos\Big(\frac{k_y\sqrt3}2\sqrt3a\Big)\Big)}}
+\]
+At the $K$-point,
+\[
+E(K)=\frac{V_A+V_B}2\pm\sqrt{\Big(\frac{V_A-V_B}2\Big)^2+t^2\Big(3+2\cos\Big(\frac{2\pi}{3\sqrt3a}\sqrt3a\Big)+4\cos\Big(\frac{2\pi}{3\sqrt3a}\frac{\sqrt3a}2\Big)\cos\Big(\frac{2\pi}{3a}\cdot\frac{3a}2\Big)\Big)}
+\]
+\[
+3+2\cos\big(\tfrac{2\pi}3\big)+4\cos\big(\tfrac\pi3\big)\cos(\pi)=3+-\tfrac32+4\cdot\tfrac12\cdot-1=2-2=0
+\]
+\[
+\text{Thus}\quad E_-(K)=\frac{V_A+V_B}2+\frac{V_A-V_B}2=V_A,\qquad E_+(K)=\frac{V_A+V_B}2-\frac{(V_A-V_B)}2=V_B
+\]
+The band gap \fbox{$\Delta E=V_B-V_A$}
+
+\hwprob{3}
+\hwimg{ps5_bilayer}{0.75}
+Thus the atoms in the unit cell are $A,B,A',B'$:
+
+\smallskip
+\begin{tabular}{lll}
+Basis atom&Neighbors&Vectors\\\hline
+$A$&$B,B'$&$\{\delta_1,\delta_2,\delta_3\},0$\\
+$B$&$A$&$-\delta_1,-\delta_2,-\delta_3$\\
+$A'$&$B'$&$\delta_1,\delta_2,\delta_3$\\
+$B'$&$A',A$&$\{-\delta_1,-\delta_2,-\delta_3\},0$
+\end{tabular}
+\smallskip
+
+Thus the tight-binding matrix is (basis $A,B,A',B'$)
+\[
+H(k)=\begin{bmatrix}0&-tf(k)&0&t_B\\-tf^*(k)&0&0&0\\0&0&0&-tf(k)\\t_B&0&-tf^*(k)&0\end{bmatrix}
+\]
+\[
+\text{Thus}\quad H(k)-\epsilon=\begin{bmatrix}-\epsilon&-tf(k)&0&t_B\\-tf^*(k)&-\epsilon&0&0\\0&0&-\epsilon&-tf(k)\\t_B&0&-tf^*(k)&-\epsilon\end{bmatrix}
+\]
+Thus the determinant is $\det(H(k)-\epsilon)=-\epsilon\det[M_1]+tf(k)\det[M_2]-t_B\det[M_4]$
+\[
+\det[M_1]=\det\begin{bmatrix}-\epsilon&0&0\\0&-\epsilon&-tf(k)\\0&-tf^*(k)&-\epsilon\end{bmatrix}
+\]
+\[
+=-\epsilon\big[\epsilon^2-t^2|f(k)|^2\big]
+\]
+\[
+\det[M_2]=\det\begin{bmatrix}-tf^*(k)&0&0\\0&-\epsilon&-tf(k)\\t_B&-tf^*(k)&-\epsilon\end{bmatrix}
+\]
+\[
+=-tf^*(k)\big[\epsilon^2-t^2|f(k)|^2\big]
+\]
+\[
+\det[M_4]=\det\begin{bmatrix}-tf^*(k)&-\epsilon&0\\0&0&-\epsilon\\t_B&0&-tf^*(k)\end{bmatrix}=\epsilon\big[0-(-\epsilon)t_B\big]
+\]
+\[
+\text{Thus}\quad\det(H(k)-\epsilon)=-\epsilon\big[-\epsilon[\epsilon^2-t^2|f(k)|^2]\big]+tf(k)\cdot-tf^*(k)\big[\epsilon^2
+\]
+\[
+-t^2|f(k)|^2\big]+-t_B\cdot\epsilon(\epsilon t_B)
+\]
+\[
+=\epsilon^2(\epsilon^2-t^2|f(k)|^2)-t^2|f(k)|^2(\epsilon^2-t^2|f(k)|^2)-t_B^2\epsilon^2
+\]
+\[
+=\epsilon^4-\epsilon^2t^2|f(k)|^2-t^2|f(k)|^2\epsilon^2+t^4|f(k)|^4-t_B^2\epsilon^2=0
+\]
+\[
+\Rightarrow\epsilon^4-(2t^2|f(k)|^2+t_B^2)\epsilon^2+t^4|f(k)|^4=0
+\]
+\[
+\text{Thus}\quad\epsilon^2=\frac{2t^2|f(k)|^2+t_B^2}2\pm\frac{\sqrt{(2t^2|f(k)|^2+t_B^2)^2-4t^4|f(k)|^4}}2
+\]
+\[
+=t^2|f(k)|^2+\frac{t_B^2}2\pm\sqrt{\frac{\cancel{4t^4|f(k)|^4}+4t^2|f(k)|^2t_B^2+t_B^4-\cancel{4t^4|f(k)|^4}}4}
+\]
+\[
+=t^2|f(k)|^2+\frac{t_B^2}2\pm\sqrt{t^2|f(k)|^2t_B^2+\frac{t_B^4}4}
+\]
+\[
+\epsilon^2=t^2|f(k)|^2+\frac{t_B^2}2\pm t_B\sqrt{\Big(\frac{t_B}2\Big)^2+t^2|f(k)|^2}
+\]
+Notice the RHS factorizes as $\Big(\frac{t_B}2\pm\sqrt{(\frac{t_B}2)^2+t^2|f(k)|^2}\Big)^2$
+\[
+\text{Thus}\quad\boxed{E(k)=\pm\Big[\frac{t_B}2\pm\sqrt{\Big(\frac{t_B}2\Big)^2+t^2|f(k)|^2}\Big]}
+\]
+
+\hwpart{b} By time-reversal symmetry, $|f(K)|^2=|f(K')|^2=0$ (using $f(K)=0$)
+\[
+\text{Thus}\quad E(K)=\pm\Big[\frac{t_B}2\pm\frac{t_B}2\Big]=-t_B,0,0,t_B
+\]
+Thus $E_-(K)=E_+(K)=0$ at $K,K'$:
+\[
+\Big(3+2\cos\Big(\frac{2\pi}{3\sqrt3a}\sqrt3a\Big)+4\cos\Big(\frac{2\pi}{3\sqrt3a}\frac{\sqrt3a}2\Big)\cos\Big(\frac{2\pi}{3a}\cdot\frac{3a}2\Big)\Big)
+\]
+\[
+=3+2\cos\big(\tfrac{2\pi}3\big)+4\cos\big(\tfrac\pi3\big)\cos(\pi)=3+-\tfrac32+4\cdot\tfrac12\cdot-1=2-2=0
+\]
+Notice also that $\nabla_k|f(k)|^2=0\Rightarrow$ ignore terms to 1st order because they will cancel out.
+
+\hwpart{c}
+\[
+|f(K+x)|^2=3+2\cos\Big(\frac{2\pi}3+\sqrt3aq_x\Big)+4\cos\Big(\frac\pi3+q_x\frac{\sqrt3a}2\Big)\cos\Big(\pi+q_y\frac{3a}2\Big)
+\]
+\[
+\cos\Big(\frac{2\pi}3+\sqrt3aq_x\Big)\approx\cos\Big(\frac{2\pi}3\Big)+-\frac{\cos(\frac{2\pi}3)}2(\sqrt3aq_x)^2
+\]
+\[
+\approx-\frac12+\frac14\cdot3a^2q_x^2=-\frac12+\frac34a^2q_x^2
+\]
+\[
+\cos\Big(\frac\pi3+q_x\frac{\sqrt3a}2\Big)\approx\cos\Big(\frac\pi3\Big)+\frac{-\cos(\frac\pi3)}2\Big(\frac{\sqrt3a}2q_x\Big)^2
+\]
+\[
+=\frac12+-\frac14\cdot\frac{3a^2}4q_x^2=\frac12+-\frac3{16}a^2q_x^2
+\]
+\[
+\cos\Big(\pi+q_y\frac{3a}2\Big)\approx-1+\frac{-\cos(\pi)}2\Big(q_y\frac{3a}2\Big)^2=-1+\frac12\frac{9a^2}4q_y^2
+\]
+\[
+\text{Thus}\quad|f(K+x)|^2\approx3-1+\frac32a^2q_x^2+4\Big(\frac12-\frac3{16}a^2q_x^2\Big)\Big(-1+\frac12\frac{9a^2}4q_y^2\Big)
+\]
+\[
+\approx2+\frac32a^2q_x^2+4\Big(-\frac12+\frac{9a^2}{16}q_y^2+\frac{3a^2}{16}q_x^2+\cdots\Big)
+\]
+\[
+\approx\frac32a^2q_x^2+\frac94a^2q_y^2+\frac34a^2q_x^2=\frac94a^2(q_x^2+q_y^2)
+\]
+\[
+\text{Thus}\quad E(K+\vec q)_{\mp}^{\pm}=\pm\frac{t_B}2\mp\sqrt{\frac{t_B^2}4+t^2\frac{9a^2}4|q|^2}
+\]
+\[
+=\pm\frac{t_B}2\mp\frac{t_B}2\sqrt{1+\frac{t^29a^2|q|^2}{t_B^2}}
+\]
+Now assume that $t^29a^2|q|^2\ll t_B^2$:
+\[
+\approx\pm\frac{t_B}2\mp\frac{t_B}2\Big(1+\frac12\frac{t^29a^2|q|^2}{t_B^2}\Big),\qquad
+E(K+\vec q)_{+-}
+\]
+\[
+\approx\mp\frac{t^29a^2|q|^2}{4t_B}=\frac{\hbar^2|q|^2}{2m^*_{\text{eff}}}
+\]
+Thus \fbox{$m^*_{\text{eff}}=\frac{\mp2\hbar^2t_B}{9t^2a^2}$}
+
+\hwpart{d} $\vec F=-eE\hat z\Rightarrow\Delta V=eEz$.
+\begin{itemize}
+\item Let the first layer be at $z=-\frac c2$, 2nd at $z=+\frac c2$.
+\end{itemize}
+\[
+H'=H+W,\qquad\langle A|H'|A\rangle=\langle A|H|A\rangle+\langle A|eE\hat z|A\rangle
+\]
+\[
+\langle A|eE\hat z|A\rangle=\int\psi^*(\vec r-\vec R_A)eE\hat z\,\psi(\vec r-\vec R_A)d^3r
+\]
+\[
+=\int\psi^*(\vec r-\vec R_A)eE(z_A+(\hat z-z_A))\psi(\vec r-\vec R_A)d^3r
+\]
+\[
+=eEz_A+\underbrace{eE\int\psi^*(\vec r-\vec R_A)(\hat z-z_A)\psi(\vec r-\vec R_A)d^3r}_{0\text{ because }p_z\text{ orbitals are odd, }z-z_A\text{ odd about }\vec r_A}
+\]
+\[
+=-eE\frac d2=\langle B|eE\hat z|B\rangle=-\frac u2
+\]
+Similarly $\langle A'|eE\hat z|A'\rangle=\langle B'|eE\hat z|B'\rangle=eE\frac d2=\frac u2$.
+\[
+\text{Thus}\quad H(k)-\epsilon=\begin{bmatrix}-\epsilon-\frac u2&-tf(k)&0&t_B\\-tf^*(k)&-\epsilon-\frac u2&0&0\\0&0&-\epsilon+\frac u2&-tf(k)\\t_B&0&-tf^*(k)&-\epsilon+\frac u2\end{bmatrix}
+\]
+Thus the determinant is $\det(H(k)-\epsilon)=(-\epsilon-\frac u2)\det[M_1]+tf(k)\det[M_2]-t_B\det[M_4]$
+\[
+\det[M_1]=\det\begin{bmatrix}-\epsilon-\frac u2&0&0\\0&-\epsilon+\frac u2&-tf(k)\\0&-tf^*(k)&-\epsilon+\frac u2\end{bmatrix}
+\]
+\[
+=\Big(-\epsilon-\frac u2\Big)\Big[\Big(-\epsilon+\frac u2\Big)^2-t^2|f(k)|^2\Big]
+\]
+\[
+\det[M_2]=\det\begin{bmatrix}-tf^*(k)&0&0\\0&-\epsilon+\frac u2&-tf(k)\\t_B&-tf^*(k)&-\epsilon+\frac u2\end{bmatrix}
+\]
+\[
+=-tf^*(k)\Big[\Big(\epsilon+\frac u2\Big)^2-t^2|f(k)|^2\Big]
+\]
+\[
+\det[M_4]=\det\begin{bmatrix}-tf^*(k)&-\epsilon-\frac u2&0\\0&0&-\epsilon+\frac u2\\t_B&0&-tf^*(k)\end{bmatrix}
+\]
+\[
+=\Big(\epsilon+\frac u2\Big)\Big[0-t_B\Big(-\epsilon+\frac u2\Big)\Big]
+\]
+\[
+=-\Big(\epsilon+\frac u2\Big)\Big(-\epsilon+\frac u2\Big)t_B
+\]
+\[
+\text{Thus}\quad\det(H(k)-\epsilon)=\Big(-\epsilon-\frac u2\Big)\Big(-\epsilon-\frac u2\Big)\Big[\Big(-\epsilon+\frac u2\Big)^2
+\]
+\[
+-t^2|f(k)|^2\Big]-t^2|f(k)|^2\Big[\Big(-\epsilon+\frac u2\Big)^2-t^2|f(k)|^2\Big]
+\]
+\[
++t_B^2\Big(\epsilon+\frac u2\Big)\Big(-\epsilon+\frac u2\Big)
+\]
+\[
+=\Big(\Big(-\epsilon-\frac u2\Big)^2-t^2|f(k)|^2\Big)\Big(\Big(\epsilon+\frac u2\Big)^2-t^2|f(k)|^2\Big)+t_B^2\Big(\Big(\frac u2\Big)^2-\epsilon^2\Big)
+\]
+\[
+=0
+\]
+\[
+\Big(\epsilon^2+\epsilon u+\frac{u^2}4-t^2|f(k)|^2\Big)\Big(\epsilon^2-\epsilon u+\frac{u^2}4-t^2|f(k)|^2\Big)
+\]
+\[
+=\Big(\epsilon^2+\frac{u^2}4-t^2|f(k)|^2\Big)^2-\epsilon^2u^2+t_B^2\frac{u^2}4-t_B^2\epsilon^2=0
+\]
+\[
+=\epsilon^4+2\epsilon^2\Big(\frac{u^2}4-t^2|f(k)|^2\Big)+\Big(\frac{u^2}4-t^2|f(k)|^2\Big)^2+\cdots=0
+\]
+\[
+=\epsilon^4+2\epsilon^2\Big(\frac{u^2}4-t^2|f(k)|^2\Big)+\frac{u^4}{16}+2\Big(\frac{u^2}4\Big)(-t^2|f(k)|^2)+t^4|f(k)|^4-\epsilon^2u^2+t_B^2\frac{u^2}4-t_B^2\epsilon^2
+\]
+\[
+=0
+\]
+\[
+=\epsilon^4+\epsilon^2\Big(2\Big[\frac{u^2}4-t^2|f(k)|^2\Big]-u^2-t_B^2\Big)+\frac{u^4}{16}+t^4|f(k)|^4+t_B^2\frac{u^2}4+\frac{u^2}2\cdot-t^2|f(k)|^2
+\]
+\[
+=0
+\]
+\[
+=\epsilon^4+\epsilon^2\Big(-\frac{u^2}2-2t^2|f(k)|^2-t_B^2\Big)+\{\cdots\}=0
+\]
+\[
+\epsilon^2=\frac{\frac{u^2}2+2t^2|f(k)|^2+t_B^2}2\pm\sqrt{\frac{(\frac{u^2}2+2t^2|f(k)|^2+t_B^2)^2-4(\frac{u^4}{16}+t^4|f(k)|^4+t_B^2\frac{u^2}4+\frac{u^2}2\cdot-t^2|f(k)|^2)}4}
+\]
+where the bracket under the root is
+\[
+\frac{u^4}4+\frac{u^2}2\cdot2t^2|f(k)|^2+\frac{u^2}2t_B^2+4t^4|f(k)|^4+\frac{u^2}2\cdot2t^2|f(k)|^2+2t^2|f(k)|^2t_B^2+\frac{u^2}2t_B^2+2t^2|f(k)|^2t_B^2+t_B^4
+\]
+\[
+=\cancel{\tfrac{u^4}4}+\cancel{4t^4|f(k)|^4}+t_B^4+u^2\cdot2t^2|f(k)|^2+\cancel{t_B^2u^2}+4t^2|f(k)|^2t_B^2
+-\cancel{\tfrac{u^4}4}
+\]
+\[
+-\cancel{4t^4|f(k)|^4}-\cancel{t_B^2u^2}+2t^2u^2|f(k)|^2
+\]
+\[
+=\frac{t_B^4+u^2\cdot4t^2|f(k)|^2+4t^2t_B^2|f(k)|^2}4
+\]
+\[
+\epsilon^2=\frac{u^2}4+t^2|f(k)|^2+\frac{t_B^2}2\pm\sqrt{\frac{t_B^4}4+u^2t^2|f(k)|^2+t^2t_B^2|f(k)|^2}
+\]
+\[
+\boxed{\text{Thus}\quad\epsilon(k)=\pm\sqrt{\frac{u^2}4+t^2|f(k)|^2+\frac{t_B^2}2\pm\sqrt{\frac{t_B^4}4+u^2t^2|f(k)|^2+t^2t_B^2|f(k)|^2}}}
+\]
+Check: if $u=0$, then
+\[
+\epsilon(k)=\pm\sqrt{t^2|f(k)|^2+\frac{t_B^2}2\pm\sqrt{\frac{t_B^4}4+t^2t_B^2|f(k)|^2}}
+\]
+\[
+=\pm\sqrt{\epsilon^2\text{ from before}}\ \checkmark
+\]
+At $K$, the band gap is as follows:
+\[
+\epsilon(K)=\pm\sqrt{\frac{u^2}4+\frac{t_B^2}2\pm\sqrt{\frac{t_B^4}4}}
+\]
+\[
+=\pm\sqrt{\frac{u^2}4+\frac{t_B^2}2\pm\frac{t_B^2}2}
+=-\frac u2,\ -\sqrt{\frac{u^2}4+t_B^2},\ \frac u2,\ \sqrt{\frac{u^2}4+t_B^2}
+\]
+Thus the gap is \fbox{$\Delta\epsilon_K=u$}
+
+\end{hwsol}

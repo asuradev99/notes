@@ -1,0 +1,218 @@
+\hwset{11}{Edge states, bulk-boundary correspondence, and the SSH model}{2}
+\begin{hwsol}
+
+\hwprob{1}
+
+\hwpart{a}
+\[
+H(x,k_y)=\underbrace{H_{1D}(x)}_{-iv\sigma_1\partial_x+\sigma_3m(x)}+\underbrace{H_y(k_y)}_{vk_2\sigma_2}
+\]
+\[
+H_{1D}(x)\psi(x)=0\ \Rightarrow\ (-iv\sigma_1\partial_x+\sigma_3m(x))\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}\cosh^{-\alpha}(x/\xi)
+\]
+\[
+=0
+\]
+\[
+\Rightarrow-iv\partial_x+\sigma_1\sigma_3m(x)\cdots=-iv\partial_x+-i\sigma_ym(x)\cdots=0
+\
+\]
+\[
+\Rightarrow\ (v\partial_x+\sigma_ym(x))\cosh^{-\alpha}(x/\xi)\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}=0
+\]
+\[
+\sigma_y\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}=\begin{pmatrix}-i\phi_2\\i\phi_1\end{pmatrix},
+\]
+\[
+\qquad
+v\partial_x\cosh^{-\alpha}(x/\xi)=\frac v\xi\Big(-\alpha\cosh^{-(\alpha+1)}\Big(\frac x\xi\Big)\Big)\cdot\sinh(x/\xi)
+\]
+\[
+m(x)\cosh^{-\alpha}(x/\xi)=m_0\tanh(x/\xi)\cosh(x/\xi)\cosh^{-(\alpha+1)}(x/\xi)=m_0\sinh(x/\xi)\cosh^{-(\alpha+1)}(x/\xi)
+\]
+\[
+\text{Thus}\quad\frac v\xi\Big(-\alpha\cosh^{-(\alpha+1)}\Big(\frac x\xi\Big)\Big)\sinh(x/\xi)\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}
+\]
+\[
++m_0\sinh(x/\xi)\cosh^{-(\alpha+1)}(x/\xi)\begin{pmatrix}-i\phi_2\\i\phi_1\end{pmatrix}
+\]
+\[
+=0
+\]
+For $x\neq0$:
+\[
+-\frac{v\alpha}\xi\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}+m_0\begin{pmatrix}-i\phi_2\\i\phi_1\end{pmatrix}=0
+\
+\]
+\[
+\Rightarrow\ \begin{bmatrix}-\frac{v\alpha}\xi&-im_0\\im_0&-\frac{v\alpha}\xi\end{bmatrix}\begin{bmatrix}\phi_1\\\phi_2\end{bmatrix}
+\]
+\[
+=0
+\]
+In order for a solution to exist, it must be that
+\[
+\det[\cdots]=\frac{v^2\alpha^2}{\xi^2}-(im_0)(-im_0)=0\ \Rightarrow\ \frac{v^2\alpha^2}{\xi^2}-m_0^2=0
+\
+\]
+\[
+\Rightarrow\ \alpha^2=\frac{m_0^2\xi^2}{v^2}\Rightarrow\alpha=\frac{|m_0|\xi}v
+\]
+to make $m_0$ positive. Solving,
+\[
+\begin{bmatrix}-\frac v\xi\frac{|m_0|\xi}v&-im_0\\im_0&-\frac v\xi m_0\frac\xi v\end{bmatrix}\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}
+\]
+\[
+=0
+\ \Rightarrow\ \begin{bmatrix}-|m_0|&-im_0\\im_0&-|m_0|\end{bmatrix}\begin{bmatrix}\phi_1\\\phi_2\end{bmatrix}=0
+\]
+\[
+\Rightarrow-|m_0|\phi_1-im_0\phi_2=0\ \Rightarrow\ \phi_1+i\,\mathrm{sgn}(m_0)\phi_2=0\ \Rightarrow\ \phi_2=i\,\mathrm{sgn}(m_0)\phi_1
+\]
+\fbox{\parbox{0.92\linewidth}{Thus $\begin{bmatrix}\phi_1\\\phi_2\end{bmatrix}=\frac1{\sqrt2}\begin{bmatrix}1\\i\end{bmatrix}$ for $m_0>0$;\quad $\begin{bmatrix}\phi_1\\\phi_2\end{bmatrix}=\frac1{\sqrt2}\begin{bmatrix}1\\-i\end{bmatrix}$ for $m_0<0$.}}
+
+\hwpart{b} The full solution $\psi(x)\psi(y)$; try $e^{iky}$ for translation invariance in $y$:
+\[
+H_y\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}e^{iky}\cosh^{-\alpha}(x/\xi)
+\]
+\[
+=vk\sigma_y\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}e^{iky}\cosh^{-\alpha}(x/\xi)
+\]
+\[
+\text{But}\quad\sigma_y\Big(\frac1{\sqrt2}\begin{bmatrix}1\\\pm i\end{bmatrix}\Big)
+\]
+\[
+=\pm\frac1{\sqrt2}\begin{bmatrix}1\\i\end{bmatrix}
+\ \Rightarrow\ \boxed{H_y|\psi\rangle=\pm vk|\psi\rangle\quad\text{for }m_0>0,\ m_0<0}
+\]
+
+\hwpart{c}
+\[
+H_{1D}\psi(x)=0\ \Rightarrow\ (-iv\sigma_1\partial_x+\sigma_3m(x))\psi(x)=0\ \Rightarrow\ (v\partial_x+\sigma_2m(x))\psi(x)=0
+\]
+Writing $\psi(x)=\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}\phi(x)$, $\sigma_1\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}=\begin{pmatrix}-i\phi_2\\i\phi_1\end{pmatrix}$. Thus the spinor part of the equation is
+\[
+\sigma_2\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}=\alpha\begin{pmatrix}\phi_1\\\phi_2\end{pmatrix}\
+\]
+\[
+\Rightarrow\ \begin{bmatrix}\phi_1\\\phi_2\end{bmatrix}=\frac1{\sqrt2}\begin{bmatrix}1\\\alpha i\end{bmatrix}
+\]
+\[
+\frac{\partial\phi}{\partial x}=\frac{\alpha m(x)}v,\quad\alpha=\pm1\ \Rightarrow\ \phi(x)=C\exp\Big(-\frac\alpha v\int_0^xm(x)\Big)
+\]
+In order for $\phi$ to be normalizable, $\int_0^xm(x)\,dx\to m_\pm^0x$ where $\mathrm{sgn}(m_+)=-\mathrm{sgn}(m_-)$ [$1=-1$] has to be negative, so $\alpha=\mathrm{sgn}(m_+^0)=1$. Thus in the limits,
+\[
+\text{for }x>0:\ \phi(x)\approx C\exp\Big(-\frac1vm_+^0x\Big)\ \checkmark,\qquad x<0:\ \phi(x)
+\]
+\[
+\approx C\exp\Big(-\frac1vm_-^0x\Big)\ \checkmark
+\]
+\begin{itemize}
+\item Thus the full solution is
+\[
+\psi(x,y)=\frac1{\sqrt2}\begin{bmatrix}1\\\pm i\end{bmatrix}\cdot C\exp\Big(\frac1v\cdots\Big)e^{iky}
+\]
+\end{itemize}
+Similarly to before, $H\psi(x,y)=\mathrm{sgn}(m_0^+)vk\,\psi(x,y)$, so \fbox{$E=\mathrm{sgn}(m_0^+)vk$}
+
+\hwprob{2}
+\hwimg{ps11_ssh}{0.6}
+
+\hwpart{a}
+\[
+H-\epsilon\mathbb I=\begin{pmatrix}-\epsilon&t_1+t_2e^{-ik}\\t_1+t_2e^{ik}&-\epsilon\end{pmatrix}\begin{matrix}A\\B\end{matrix}
+\]
+\[
+\text{Thus}\quad\epsilon^2-(t_1+t_2e^{-ik})(t_1+t_2e^{ik})=0,\qquad\text{Thus}\quad\boxed{E(k)=\pm|t_1+t_2e^{ik}|}
+\]
+\[
+\text{Thus}\quad\begin{pmatrix}\mp|t_1+t_2e^{ik}|&t_1+t_2e^{-ik}\\t_1+t_2e^{ik}&\mp|t_1+t_2e^{ik}|\end{pmatrix}\begin{pmatrix}u_1\\u_2\end{pmatrix}
+\]
+\[
+=0
+\]
+\[
+\mp|t_1+t_2e^{ik}|u_1+(t_1+t_2e^{-ik})u_2=0\ \Rightarrow\ \mp|t_1+t_2e^{ik}|u_1=-(t_1+t_2e^{-ik})u_2
+\]
+\[
+\mp u_1=-\exp(-i\phi(k))u_2,\quad\phi(k)=\arg(t_1+t_2e^{-ik})\ \Rightarrow\ u_1=\mp\exp(-i\phi(k))
+\]
+\[
+\text{Thus}\quad|u_-(k)\rangle=\frac1{\sqrt2}\begin{pmatrix}-e^{-i\phi(k)}\\1\end{pmatrix},\quad\phi(k)=\arg(t_1+t_2e^{ik})
+\]
+
+\hwpart{b}
+\[
+\partial_k|u_-(k)\rangle=\frac1{\sqrt2}\big(-e^{-i\phi(k)}\cdot-i\phi'(k),\ 0\big)
+\]
+\[
+\text{Thus}\quad\langle u_-|\partial_k|u_-\rangle=\frac1{\sqrt2}\begin{pmatrix}-e^{i\phi}\\1\end{pmatrix}\frac1{\sqrt2}\begin{pmatrix}-e^{-i\phi}\cdot-i\phi'\\0\end{pmatrix}
+\]
+\[
+=-\frac12i\phi'(k)
+\]
+\[
+\text{Thus}\quad\gamma=i\int_{-\pi}^\pi dk\Big(-\frac12i\phi'(k)\Big)=\frac12\int_{\phi(-\pi)}^{\phi(\pi)}d\phi
+\]
+\[
+=\frac12[\phi(\pi)-\phi(-\pi)]
+\]
+For $|t_2|\leq|t_1|$ ($e^{i\pi}$, $e^{-i\pi}$) and for $|t_2|>|t_1|$:
+\hwimg{ps11_winding}{0.95}
+\begin{itemize}
+\item $|t_2|\le|t_1|$: path does not enclose origin, so $\gamma=0$.
+\item $|t_2|>|t_1|$: path does enclose origin, so $\gamma=\pm\pi$ ($C=\pm\frac12$).
+\end{itemize}
+
+\hwpart{c} Thus $\gamma=2\pi C$; if $\gamma=0$, then $C=0$; if $\gamma=-\pi$, then $C=-\frac12$.
+\hwimg{ps11_edge}{0.9}
+\begin{itemize}
+\item Thus at a right edge $|t_1|>|t_2|$, so $\gamma=C=0$.
+\item Suppose $|t_1|<|t_2|$ in the bulk; then
+\end{itemize}
+\[
+\epsilon(k)=\pm|t_1+t_2e^{ik}|=\pm\sqrt{(t_1+t_2e^{-ik})(t_1+t_2e^{ik})}=\pm\sqrt{t_1^2+t_1t_2(e^{ik}+e^{-ik})+t_2^2}
+\]
+\[
+=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos(k)}
+\]
+Now consider a state $|\psi_L\rangle=\sum_{n\ge1}c_n|A_n\rangle$ where $A_n$ is the $n$th $A$-site. The real-space Hamiltonian is $\hat H|A_n\rangle=t_1|B_n\rangle+t_2|B_{n-1}\rangle$.
+\[
+\text{Thus}\quad H|\psi_L\rangle=\sum_{n\ge1}c_n\hat H|A_n\rangle=\sum_{n\ge1}c_n(t_1|B_n\rangle+t_2|B_{n-1}\rangle)
+\]
+\[
+=E\sum_nc_n|A_n\rangle,\quad\text{try }E=0
+\]
+\[
+\text{Thus}\quad\sum_{n\ge1}c_nt_1|B_n\rangle+\sum_{n\ge1}c_nt_2|B_{n-1}\rangle=0
+\
+\]
+\[
+\Rightarrow\ \sum_{n\ge1}c_nt_1|B_n\rangle+\sum_{n\ge0}c_{n+1}t_2|B_n\rangle
+\]
+\[
+\text{Thus}\quad\sum_{n\ge0}(c_nt_1+c_{n+1}t_2)|B_n\rangle=0\ \Rightarrow\ c_nt_1+c_{n+1}t_2=0\ \Rightarrow\ c_{n+1}
+\]
+\[
+=-\frac{c_nt_1}{t_2}
+\]
+\[
+\text{Thus}\quad c_n=c_0\Big(-\frac{t_1}{t_2}\Big)^n
+\]
+\fbox{\parbox{0.92\linewidth}{If $|t_2|>|t_1|$ then $c_n\to0$, so it only occurs when $C\neq0$, so is a [topo]logical phase?}}
+
+\hwpart{d}
+\[
+P=\frac e{2\pi}(2\pi C)=eC,\qquad\text{Thus}\quad|\Delta P|=\Big|e\Big(-\frac12-0\Big)\Big|=\frac e2\ \checkmark
+\]
+\hwimg{ps11_wall}{0.6}
+For a domain wall:
+\[
+\rho_b=\nabla\cdot P=-\frac{\partial P}{\partial x}
+\]
+\[
+\text{Suppose}\quad P(x)=-\Theta(-x)\cdot\pm\frac e2=-\begin{cases}\pm e/2&x<0\\0&x>0\end{cases}
+\]
+Then $\rho_b=\delta(x)\cdot\pm\frac e2$, so there is a localized charge sitting in the boundary with charge $\pm\frac e2$.
+
+\end{hwsol}

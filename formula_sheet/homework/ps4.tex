@@ -1,0 +1,270 @@
+\hwset{4}{Tight binding, holes, and flat bands}{3}
+\begin{hwsol}
+
+\hwprob{1}
+\hwimg{ps4_chain}{0.45}
+
+\hwpart{a}
+\begin{itemize}
+\item Assume that close to an atom the full Hamiltonian $H$ is well-approximated by the single-atom Hamiltonian $H_{at}$, e.g.\ if $H\approx H_{at}+\Delta U$ and $H_{at}\psi_n=E\psi_n$, then $\Delta U(x)\psi_n(x)\approx0$ where $\psi_n(x)$ is nonzero.
+\item $\langle$Excited orbital$|H|$GS orbital$\rangle$ is small compared to hopping term $\langle\phi(R+a)|H|\phi(R)\rangle$ and site energies $\langle\phi(R)|H|\phi(R)\rangle$.
+\end{itemize}
+
+\hwpart{b}
+\[
+\Psi(x+a_0)=\sum_{n=-\infty}^\infty c_n\phi(x+a_0-na_0)=\sum_{n=-\infty}^\infty c_n\phi(x-(n-1)a_0)
+\]
+\[
+=\sum_{n=-\infty}^\infty c_{n+1}\phi(x-na_0)\overset{!}{=}\sum_{n=-\infty}^\infty e^{ika_0}c_n\phi(x-na_0)
+\]
+\[
+\Rightarrow c_{n+1}=e^{ika_0}c_n\ \Rightarrow\ \boxed{c_n=e^{ikna_0}}
+\]
+$k$ and $k+\frac{2\pi}{a_0}$ label the same phase pattern because the lattice is periodic in $a_0$, so the reciprocal lattice vector is $k_0=\frac{2\pi}{a_0}$.
+
+\hwprob{2}
+
+\hwpart{a}
+\hwimg{ps4_nn}{0.3}
+\begin{itemize}
+\item NN vectors are $\binom{\pm a}0,\binom0{\pm a}$.
+\item Including the self-vector $0$, define the set $\delta_{NN}\in\{0,\binom{\pm a}0,\binom0{\pm a}\}$.
+\end{itemize}
+\[
+\text{Thus}\quad H(\vec R)=E_0\delta_{\vec R=0}+-V\sum_{\vec R'\neq0}\delta_{\vec R,\vec R'}
+\]
+Sum NN contributions:
+\[
+E(\vec k)=\sum_{\vec R}e^{i\vec k\cdot\vec R}\Big(E_0\delta_{\vec R=0}+-V\sum_{\vec R'\neq0}\delta_{\vec R\vec R'}\Big)
+\]
+\[
+=E_0+\sum_{\vec R,\vec R'\neq0}\delta_{\vec R\vec R'}(-V)e^{i\vec k\cdot\vec R}
+\]
+\[
+=E_0+\sum_{\vec R'\neq0}(-V)e^{i\vec k\cdot\vec R'}=E_0+-V\big(e^{ik_xa}+e^{-ik_xa}+e^{ik_ya}+e^{-ik_ya}\big)
+\]
+\[
+\boxed{E(k)=E_0-2V(\cos(k_xa)+\cos(k_ya))}
+\]
+The first BZ is
+\hwimg{ps4_bz}{0.3}
+The bandwidth is therefore
+\[
+E\big(\tfrac\pi a,\tfrac\pi a\big)-E(0,0)=E_0+4V-(E_0-4V)=\boxed{8V}
+\]
+
+\hwpart{b}
+\hwimg{ps4_ab}{0.6}
+Use ansatz
+\[
+\psi_k=\sum_Re^{ikR}(c_a|\phi_A\rangle+c_b|\phi_b\rangle)=\sum_Re^{ikR}c_a|\phi_A\rangle+e^{ik(R+a)}c_b|\phi_b\rangle
+\]
+\[
+\text{Thus}\quad H_{AA}(\vec r)=E_0\delta_{\vec r,0},\quad H_{AB}(\vec r)
+\]
+\[
+=-V\sum_{\vec r'\neq0}\delta_{\vec r\vec r'},\quad H_{BB}(\vec r)=E_0'\delta_{\vec r,0}
+\]
+Thus the Bloch Hamiltonian is
+\[
+H(k)=\begin{bmatrix}E_0&-2V(\cos(ka))\\-2V(\cos(ka))&E_0'\end{bmatrix}
+\]
+Finding the eigenvalues $E(k)$:
+\[
+(E_0-E)(E_0'-E)-4V^2\cos^2(ka)=0
+\ \Rightarrow\ E_0E_0'-E(E_0+E_0')+E^2-4V^2\cos^2(ka)=0
+\]
+\[
+E=\frac{E_0+E_0'\pm\sqrt{(E_0+E_0')^2-4(-4V^2\cos^2(ka)+E_0E_0')}}2
+\]
+\[
+=\frac{E_0+E_0'}2\pm\sqrt{\frac{E_0^2+2E_0E_0'+(E_0')^2}4+4V^2\cos^2(ka)-\frac{4E_0E_0'}4}
+\]
+\[
+\boxed{E(k)=\frac{E_0+E_0'}2\pm\sqrt{\Big(\frac{E_0-E_0'}2\Big)^2+4V^2\cos^2(ka)}}\quad\text{Gap is }|E_0-E_0'|
+\]
+\hwimg{ps4_bands}{0.95}
+\fbox{$E(k)=\pm2V|\cos(ka)|$, $k\in[-\frac\pi{2a},\frac\pi{2a}]$} \ (for $E_0=E_0'$)
+\begin{itemize}
+\item This is just the folded version of the uniform chain dispersion; shifting $k$ by $\frac\pi a$ produces the second band.
+\end{itemize}
+\fbox{\parbox{0.92\linewidth}{No, you also need a 2-site cell (or 2 or more orbitals per site) and $E_0\neq E_0'$ to create a gap.}}
+
+\hwpart{c} Width of BZ is $\frac\pi a$; assuming PBC, $e^{ik(N+1)2a}=e^{ik2a}\Rightarrow e^{ik2Na}=1\Rightarrow2kNa=2\pi n\Rightarrow\Delta k=\frac\pi{Na}$.
+\[
+\text{Thus}\quad\frac{L(k)}{\Delta k}=\frac\pi a\cdot\frac{Na}\pi=N
+\]
+so $2N$ states $\Rightarrow$
+
+\fbox{\parbox{0.92\linewidth}{(1) for $n=\frac NL\Rightarrow N_{\text{elect}}=N$, so $\frac N{2N}=\frac12$ of states will be filled $\Rightarrow$ system is metallic at 0\,K.\\
+(2) for $n=\frac{2N}L\Rightarrow N_{\text{elect}}=2N$, so $\frac{2N}{2N}=$ all of states in 1st band filled $\Rightarrow$ system is insulator at 0\,K.}}
+
+\hwprob{3}
+
+\hwpart{a}
+\[
+E(k)=-2V\Big(1-\frac{(k_xa)^2}2+1-\frac{(k_ya)^2}2\Big)+E_0
+\]
+\[
+=E_0-4V+Va^2(k_x^2+k_y^2)=\frac{\hbar^2(k_x^2+k_y^2)}{2m^*_{\text{eff}}}+(E_0-4V)
+\]
+\fbox{$m^*_{\text{eff}}=\frac{\hbar^2}{2Va^2}>0$}
+
+The equations of motion are
+\[
+\text{(1)}\ \hbar\dot{\vec k}=-e(\vec E+\vec v_g(\vec k)\times\vec B),\qquad\text{(2)}\ \vec v_g(\vec k)
+\]
+\[
+=\frac1\hbar\frac{\partial E}{\partial\vec k}
+\]
+For small $k$, $E(k)=\frac{\hbar k^2}{2m_*}+E_0\Rightarrow v_g(k)=\frac{\hbar k}{m_*}$
+\[
+\text{Thus}\quad\boxed{\underbrace{m^*\dot{\vec v}_g(\vec k)}_{m^*\ddot x}=\hbar\dot{\vec k}=\underbrace{-e(\vec E+\vec v_g(\vec k)\times\vec B)}_{F}}
+\]
+
+\hwpart{b} At the $M$ point,
+\[
+E(k)=E_0-2V\big(\cos((\tfrac\pi a+q_x)a)+\cos((\tfrac\pi a+q_y)a)\big)
+=E_0-2V(\cos(\pi+q_xa)+\cos(\pi+q_ya))
+\]
+\[
+=E_0+2V(\cos(q_xa)+\cos(q_ya))
+\]
+Thus for small $q_x,q_y$:
+\[
+E(k)\approx E_0+2V\Big(1-\frac{q_x^2a^2}2+1-\frac{q_y^2a^2}2\Big)=E_0-Va^2(q_x^2+q_y^2)
+\]
+Letting $E(k)=\frac{\hbar^2(q_x^2+q_y^2)}{2m^*_{\text{eff}}}+E_0$ yields \fbox{$m^*_{\text{eff}}=\frac{-\hbar^2}{2Va^2}<0$}
+
+
+\hwimg{ps4_hole}{0.9}
+\begin{itemize}
+\item Thus removing an electron from a band (creating a hole) removes a charge of $-e$, so thus \fbox{$q_{\text{hole}}=+e$}
+\item Hole dispersion:
+\end{itemize}
+\[
+E(k)=E_{\max}-\underbrace{Va^2(q_x^2+q_y^2)}_{\text{hole energy }E_h(\vec k)}=E_0-\frac{\hbar^2(q_x^2+q_y^2)}{2m_h^*\text{eff}}
+\]
+Thus \fbox{$m_h^*=\frac{\hbar^2}{2Va^2}$}
+
+\hwpart{c} \hwnote{[boxed in orange, marked ``FIX!'']}
+For a dilute gas of electrons, letting $\vec E=0$,
+\[
+\hbar\dot{\vec k}=m\dot{\vec v}_g(k)=-\frac{e\hbar}{m_e^*}(\vec k\times\vec B)
+\]
+But for a dilute gas of holes, $E_h(k)=\frac{\hbar k^2}{2m_h^*}$, so $v_g(k)=\frac{\hbar k}{m_h^*}$
+\[
+\hbar\dot{\vec k}=e\frac\hbar{m_h^*}(\vec k\times\vec B)=m\dot{\vec v}_h(k)
+\]
+Thus electrons \& holes in the same magnetic field $B$ and traveling with the same wavevector $\vec k$ are deflected in opposite transverse directions by the Lorentz force. Thus they have opposite Hall coefficients.
+
+\hwprob{4}
+
+\hwpart{a}
+\hwimg{ps4_lieb}{0.4}
+\[
+\epsilon_{AA}=\epsilon_{BB}=\epsilon_{CC}=0,\qquad t_{AB}=t_{AC}=t,\ t_{BC}=0
+\]
+Bloch Hamiltonian:
+\[
+H(k)=\begin{bmatrix}0&-2t\cos(k_x\frac a2)&-2t\cos(k_y\frac a2)\\-2t\cos(k_x\frac a2)&0&0\\-2t\cos(k_y\frac a2)&0&0\end{bmatrix}
+\]
+\[
+\text{Thus}\quad\det(H(k)-\epsilon(k))=-\det\begin{bmatrix}\epsilon&\alpha&\beta\\\alpha&\epsilon&0\\\beta&0&\epsilon\end{bmatrix}
+\]
+\[
+=\epsilon(\epsilon^2)-\alpha(\alpha\epsilon-0)+\beta(0-\beta\epsilon)=\epsilon^3-\alpha^2\epsilon-\beta^2\epsilon=0
+\]
+\[
+\Rightarrow\epsilon^3-\epsilon(\alpha^2+\beta^2)=0\ \Rightarrow\ \epsilon(\epsilon^2-(\alpha^2+\beta^2))=0
+\]
+\fbox{\parbox{0.92\linewidth}{Thus $\epsilon(k)=0$ is 1 solution ($\to$ 1 band is flat)\\
+or $\epsilon_\pm=\sqrt{\alpha^2+\beta^2}=\pm2t\sqrt{\cos^2(k_x\frac a2)+\cos^2(k_y\frac a2)}$}}
+\[
+\epsilon_\pm(k)=0\ \text{when}\ \cos^2\big(k_x\tfrac a2\big)=0\Rightarrow k\frac a2=\frac\pi2\Rightarrow k
+\]
+\[
+=\frac{\pm\pi}a,\quad\cos^2\big(k_y\tfrac a2\big)=0\Rightarrow
+\]
+\fbox{so the bands intersect when $(k_x,k_y)=(\frac{\pm\pi}a,\frac{\pm\pi}a)$}
+
+\hwpart{b} Recall the plane-wave ansatz
+\[
+\psi_k(\vec r)=\sum_{\vec R}e^{i\vec k\cdot\vec R}\big[u_A|A\rangle+e^{ik_x\frac a2}u_B|B\rangle+e^{ik_y\frac a2}u_C|C\rangle\big]
+\]
+Thus the Bloch eigenstate is parametrized by $u_A,u_B,u_C$.
+\begin{itemize}
+\item The eigenvalues for $E(k)=0$ are
+\end{itemize}
+\[
+\begin{bmatrix}0&\alpha&\beta\\\alpha&0&0\\\beta&0&0\end{bmatrix}\begin{bmatrix}u_A\\u_B\\u_C\end{bmatrix}=0\
+\]
+\[
+\Rightarrow\ \alpha u_B+\beta u_C=0,\ u_A=0
+\]
+Thus $u_C=-\frac\alpha\beta u_B$.
+\[
+\text{Thus}\quad|u_k\rangle=\begin{bmatrix}0\\1\\-\frac\alpha\beta\end{bmatrix}
+\]
+\[
+=\begin{bmatrix}0\\\beta\\-\alpha\end{bmatrix}=\begin{bmatrix}0\\\cos(k_y\frac a2)\\-\cos(k_x\frac a2)\end{bmatrix}
+\]
+\[
+=\begin{bmatrix}0\\\frac{e^{-ik_y\frac a2}+e^{ik_y\frac a2}}2\\-\big(\frac{e^{ik_x\frac a2}+e^{-ik_x\frac a2}}2\big)\end{bmatrix}
+\]
+Thus because $H(k)|u_k\rangle=0|u_k\rangle$ for any $k$ we can write the general superposition
+\[
+\psi_\alpha(\vec R)=\sum_{\vec k}f(\vec k)u_\alpha(\vec k)e^{i\vec k\vec R}e^{i\vec k\rho_\alpha}
+\]
+Try $f(\vec k)=e^{-i\vec k\cdot(\vec R_0+a/2\hat x+a/2\hat y)}$
+\[
+\Rightarrow\psi_B(\vec R)=\sum_{\vec k}e^{-i\vec k\cdot\vec R_0}\cancel{e^{-ik_x\frac a2}}e^{-ik_y\frac a2}\frac{(e^{ik_y\frac a2}+e^{-ik_y\frac a2})}2\cancel{e^{ik_x\frac a2}}e^{i\vec k\cdot\vec R}
+\]
+\[
+=\frac12\sum_{\vec k}e^{i\vec k\cdot(\vec R-\vec R_0-\frac a2\hat y)}(e^{ik_y\frac a2}+e^{-ik_y\frac a2})
+\]
+\[
+=\frac12\Big[\sum_ke^{i\vec k(\vec R-\vec R_0-a\hat y)}+\sum_ke^{i\vec k(\vec R-\vec R_0)}\Big]
+\]
+\[
+=\frac N2(\delta_{\vec R,\vec R_0}+\delta_{\vec R,\vec R_0+a\hat y})
+\]
+Normalizing, thus $|\psi_B\rangle=\frac12(|B,\vec R\rangle+|B,\vec R+\hat a_y\rangle)$.
+
+Similarly, $|\psi_C\rangle=\frac12(-|C,\vec R\rangle+-|C,\vec R+a\hat x\rangle)$. Thus the full localized state is
+\[
+\boxed{|\psi_L(\vec R)\rangle=\frac12\big(|B,\vec R\rangle+|B,\vec R+\hat a_y\rangle-|C,\vec R\rangle-|C,\vec R+a\hat x\rangle\big)}
+\]
+Now consider
+\[
+H|\psi_L(\vec R)\rangle=\frac12\big(H|B,\vec R\rangle+H|B,\vec R+\hat a_y\rangle-H|C,\vec R\rangle-H|C,\vec R+a\hat x\rangle\big)
+\]
+\[
+H|B,\vec R\rangle=\tfrac12|A,\vec R+\hat a_x\rangle+\tfrac12|A,\vec R\rangle
+\]
+\[
+H|B,\vec R+\hat a_y\rangle=\tfrac12|A,\vec R+\hat a_y\rangle+\tfrac12|A,\vec R+\hat a_y+\hat a_x\rangle
+\]
+\[
+H|C,\vec R\rangle=\tfrac12|A,\vec R+\hat a_x\rangle+\tfrac12|A,\vec R\rangle
+\]
+\[
+H|C,\vec R+\hat a_x\rangle=\tfrac12|A,\vec R+\hat a_y\rangle+\tfrac12|A,\vec R+\hat a_y+\hat a_x\rangle
+\]
+Summing, $B$ terms cancel the $C$ terms, so $H|\psi_L(\vec R)\rangle=0$ \checkmark
+\begin{itemize}
+\item Because of the degeneracy, eigenstates of $H$ with different $|\psi\rangle$'s could now be constructed, not as a Bloch state. Bloch's theorem only says that an energy eigenbasis can be chosen in Bloch form.
+\end{itemize}
+
+\textbf{[Scratch page]} Chiral symmetry: $\hat\Gamma H=-H\hat\Gamma$ (effective Hamiltonian)
+\hwimg{ps4_chiral}{0.45}
+\[
+H\vec u_n=\epsilon_n\vec u_n,\qquad\hat\Gamma\underbrace{\hat H\vec u_n}_{\epsilon_nu_n}=-\hat H\hat\Gamma\hat u_n
+\
+\]
+\[
+\Rightarrow\ \epsilon_n\hat\Gamma\vec u_n=-\epsilon_n(\hat\Gamma\vec u_n)
+\]
+Thus $\hat\Gamma u_n$ is eigenstate w/ opposite energy.
+
+\end{hwsol}

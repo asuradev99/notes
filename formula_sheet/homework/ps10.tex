@@ -1,0 +1,430 @@
+\hwset{10}{Berry curvature, Chern numbers, and the anomalous Hall effect}{2}
+\begin{hwsol}
+
+\hwprob{1}
+
+\hwpart{a} The Hamiltonian is of the form $H(\vec k)=\vec n\cdot\sigma$ where $\vec n=\begin{bmatrix}k_xv\\k_yv\\m\end{bmatrix}$; rewriting in spherical coordinates and dropping norm $n$:
+\[
+\vec n\to\begin{bmatrix}\sin\theta\cos\phi\\\sin\theta\sin\phi\\\cos\theta\end{bmatrix},\quad\text{so}\quad H(\theta,\phi)
+\]
+\[
+=\begin{pmatrix}\cos\theta&\sin\theta e^{-i\phi}\\\sin\theta e^{i\phi}&-\cos\theta\end{pmatrix}
+\]
+\[
+\text{Here}\quad\cos(\theta)=\frac m{\sqrt{(vk_x)^2+(vk_y)^2+m}}
+\]
+As was shown in recitation, the eigenvalues for $|H-\epsilon|=0$ are $\epsilon=\pm1$.
+\[
+\text{Thus}\quad\begin{bmatrix}(\cos\theta\mp1)&\sin\theta e^{-i\phi}\\\sin\theta e^{i\phi}&(-\cos\theta\mp1)\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}
+\]
+\[
+=0
+\]
+\[
+\Rightarrow a(\cos\theta\mp1)+b\sin\theta e^{-i\phi}=0,\qquad a\sin\theta e^{i\phi}+b(-\cos\theta\mp1)=0
+\]
+For $\epsilon=-1$:
+\[
+a\cdot2\cos^2\Big(\frac\theta2\Big)+b2\sin\frac\theta2\cos\frac\theta2e^{-i\phi}
+\
+\]
+\[
+\Rightarrow\ a\cos\frac\theta2+b\sin\frac\theta2e^{-i\phi}=0\ \Rightarrow\ |\psi_-\rangle
+\]
+\[
+=\begin{bmatrix}\sin\frac\theta2e^{-i\phi}\\-\cos\frac\theta2\end{bmatrix}
+\]
+For $\epsilon=1$:
+\[
+-a\cdot2\sin^2\Big(\frac\theta2\Big)+b2\sin\frac\theta2\cos\frac\theta2e^{-i\phi}=0
+\
+\]
+\[
+\Rightarrow\ -a\sin\Big(\frac\theta2\Big)+b\cos\frac\theta2e^{i\phi}=0,\qquad|\psi_+\rangle
+\]
+\[
+=\begin{bmatrix}\cos\frac\theta2e^{-i\phi}\\\sin\frac\theta2\end{bmatrix}
+\]
+\begin{itemize}
+\item Now we calculate the Berry connection in polar coordinates $K,\phi$ where $K\equiv\sqrt{k_x^2+k_y^2}$ and $\phi=\tan^{-1}(\frac{k_y}{k_x})$.
+\item As in the last homework,
+\end{itemize}
+\[
+A_\phi^-=(\langle\psi_-|i\nabla_{K,\phi}|\psi_-\rangle)_\phi=\frac1K\langle\psi_-|i\partial_\phi|\psi_-\rangle
+\]
+\[
+=\frac1K\sin^2\Big(\frac\theta2\Big),\qquad A_K^-=0
+\]
+Thus the curl is
+\[
+\nabla_{K,\phi}\times A_\phi^-=\frac1K\Big(\frac{\partial(KA_\phi)}{\partial K}\Big)
+\]
+\[
+=\frac1K\frac{\partial}{\partial K}\Big(\sin^2\frac\theta2\Big)
+\]
+\[
+=\frac1K\frac{\partial}{\partial K}\Big(\sin^2\Big(\frac12\cos^{-1}\Big(\frac m{\sqrt{(vk_x)^2+(vk_y)^2+m^2}}\Big)\Big)\Big)
+\]
+\[
+\text{But}\quad=\frac1K\frac{\partial}{\partial K}\Big(\frac{1-\frac m{\sqrt{v^2k^2+m^2}}}2\Big)
+\]
+\[
+=\frac1{2K}\Big(\frac m{2(v^2k^2+m^2)^{3/2}}\cdot2v^2K\Big)
+\]
+\[
+(\nabla\times\vec A^-_{K,\phi})_z=\frac{mv^2}{2(v^2k^2+m^2)^{3/2}}=B^-(K)=\frac{+mv^2}{2\epsilon(k)^3}
+\]
+Now for $|\psi_+\rangle$:
+\[
+A_\phi^+=\frac1K\langle\psi_+|i\partial_\phi|\psi_+\rangle=\begin{bmatrix}\cos\frac\theta2e^{i\phi}\\\sin\frac\theta2\end{bmatrix}\cdot i\partial_\phi\begin{bmatrix}\cos\frac\theta2e^{-i\phi}\\\sin\theta/2\end{bmatrix}
+\]
+$i\cdot\partial_\phi e^{-i\phi}=e^{-i\phi}$, so $=\frac1K\cos^2\frac\theta2$.
+\[
+\text{Thus}\quad(\nabla\times\vec A^+_{K,\phi})_z=\frac{-mv^2}{2(v^2k^2+m^2)^{3/2}}=B^+(\vec k)=\frac{-mv^2}{2\epsilon(k)^3}
+\]
+\fbox{\parbox{0.92\linewidth}{Thus $|B^\pm(k)|\propto\frac1{(v^2k^2+m^2)^{3/2}}$, so it is maximized when $k=0$.}}
+
+Thus the Berry curvature flux is
+\[
+\int\tilde B^\pm(k)\cdot d^2k=\int_0^{2\pi}\int_0^{k_{\max}}\frac{\mp mv^2}{2(v^2k^2+m^2)^{3/2}}k\,dk\,d\phi
+\]
+\[
+=\mp\frac{2\pi m}{2v}\int_0^{k_{\max}}\frac k{(k^2+\frac{m^2}{v^2})^{3/2}}dk
+\]
+Let $u=k^2+\frac{m^2}{v^2}\Rightarrow du=2k\,dk$:
+\[
+=\mp\frac{\pi m}v\int\frac12\frac1{u^{3/2}}du=\mp\frac{\pi m}v\cdot[-u^{-1/2}]
+\]
+\[
+=\mp\frac{\pi m}v\Big[\frac{-1}{\sqrt{k^2+\frac{m^2}{v^2}}}\Big]_0^{k_{\max}}
+\]
+\[
+=\mp\frac{\pi m}v\Big[\frac1{|m/v|}-\frac1{\sqrt{k_{\max}^2+\frac{m^2}{v^2}}}\Big]
+\]
+For $k_{\max}\to\infty$, the flux is \fbox{$\tilde\Phi=\mp\pi\,\mathrm{sgn}(m)$}.
+
+Thus the Chern number $C_\pm$ (band) $=\mp\frac12\mathrm{sgn}(m)$.
+
+\hwpart{b} The band structure looks like
+\hwimg{ps10_bands}{0.6}
+\[
+\sigma_{AHE}=\frac{e^2}{2\pi h}\sum_\pm\iint d^2k\,\Theta(\epsilon_F-\epsilon^\pm(k))B_z^\pm(k)
+\]
+\[
+=\frac{e^2}{2\pi h}\cdot2\pi\sum_\pm\int k\,dk\,\Theta(\epsilon_F-\epsilon^\pm(k))B_z^\pm(k)
+\]
+\[
+=\frac{e^2}h\sum_\pm\int k\,dk\,\Theta(\epsilon_F-\epsilon^\pm(k))\frac{\mp mv^2}{2\epsilon(k)^3}
+\]
+\[
+\text{But}\quad d\epsilon=\frac1{\pm2\sqrt{v^2k^2+m^2}}2v^2k\,dk,\qquad d\epsilon=\frac1{\epsilon(k)}\cdot v^2k\,dk
+\]
+\[
+\Rightarrow dk=\frac{\epsilon(k)}{v^2k}d\epsilon
+\]
+\[
+=\frac{e^2}h\sum_\pm\int\frac1{\cancel{v^2}}d\epsilon\,\Theta(\epsilon_F-\epsilon^\pm(k))\cdot\frac{\mp m\epsilon(k)\cancel{v^2}}{2\epsilon(k)^3}
+\]
+\[
+=\frac{e^2m}{2h}\sum_\pm\int d\epsilon\,\Theta(\epsilon_F-\epsilon^\pm(k))\frac{\mp\epsilon^\pm(k)}{|\epsilon^\pm|^3}
+\]
+\[
+=\frac{e^2m}{2h}\sum_\pm\cdot\mp\int\frac1{(\epsilon(k))^2}\Theta(\epsilon_F-\epsilon^\pm(k))\,d\epsilon
+\]
+For $\epsilon_F<-m$:
+\[
+\sigma_{AHE}=\frac{e^2m}{2h}\cdot\int_{-\infty}^{\epsilon_F}\frac1{(\epsilon(k))^2}d\epsilon
+\]
+\[
+=\frac{e^2m}{2h}\Big[-\frac1{\epsilon(k)}\Big]_{-\infty}^{\epsilon_F}
+=\frac{e^2m}{2h}\cdot\frac{-1}{\epsilon_F}
+\]
+\[
+=\frac{e^2}{2h}\cdot\frac m{|\epsilon_F|}
+\]
+For $-|m|<\epsilon_F<|m|$:
+\hwimg{ps10_gap}{0.15}
+\[
+\sigma_{AHE}=\frac{e^2}{2\pi h}\frac m{|m|}
+\]
+For $\epsilon_F>|m|$:
+\[
+\sigma_{AHE}=\frac{e^2}{2h}\frac m{|m|}+\frac{e^2m}{h2}\cdot-\int_{|m|}^{\epsilon_F}\frac{d\epsilon}{\epsilon^2}
+\]
+\[
+=\frac{e^2}{2h}\frac m{|m|}+\frac{e^2}h\cdot\frac m2\cdot\cancel{-}\Big[\frac{\cancel{-}1}\epsilon\Big]_{|m|}^{\epsilon_F}
+\]
+\[
+=\frac{e^2}{2h}\Big(\frac m{|m|}+m\Big[\frac1{\epsilon_F}-\frac1{|m|}\Big]\Big)=\frac{e^2}h\frac m{2|\epsilon_F|}
+\]
+\[
+\boxed{\text{Thus}\quad\sigma_{AHE}=\begin{cases}\frac{e^2m}{2h|\epsilon_F|}&\epsilon_F<-|m|\\\frac{e^2}{2h}\mathrm{sgn}\,m&|\epsilon_F|<|m|\\\frac{e^2m}{2h|\epsilon_F|}&\epsilon_F>|m|\end{cases}}
+\]
+\hwimg{ps10_sigma}{0.85}
+\begin{itemize}
+\item Magnitude of plateau is universal.
+\item Length of plateau depends on $|m|$.
+\item Sign of plateau depends on $\mathrm{sgn}(m)$.
+\item Decay of plateau depends on $|m|$.
+\item No dependence on $v$, the effective velocity.
+\end{itemize}
+
+\hwprob{2}
+
+\hwpart{a} Applying inversion symmetry to the Berry connection, e.g.\ $u_{\vec k}(\vec r)=u_{\vec k}(-\vec r)$:
+\[
+\vec A_n(-\vec k)=\langle u_{\vec k}|i\nabla_{\vec k}|u_{\vec k}\rangle
+\]
+\[
+=\int u^*_{-\vec k}(\vec r)i\nabla_{\vec k}u_{\vec k}(\vec r)\,d\vec r
+\]
+\[
+=-\int u^*_{-k}(-\vec r')i\nabla_{\vec k}u_{-k}(-\vec r')\,d\vec r'
+\]
+\[
+=-\int u^*_{\vec k}(\vec r')i\nabla_{\vec k}u_{\vec k}(\vec r')\,d\vec r'=-\langle u_k|\nabla_{\vec k}|u_{\vec k}\rangle=-A_n(\vec k)
+\]
+\[
+\text{Thus}\quad\nabla\times A_n(-\vec k)=-\nabla\times A_n(\vec k)\
+\]
+\[
+\Rightarrow\ -\nabla\times A_n\big|_{\vec k\to-\vec k}=-\nabla\times A_n(\vec k)
+\]
+\[
+\Rightarrow-B_n(-\vec k)=-B_n(\vec k)\ \Rightarrow\ B_n(-\vec k)=B_n(\vec k)
+\]
+But applying time-reversal symmetry ($u_{-k}(\vec r)=u_k^*(\vec r)$):
+\[
+\vec A_n(-\vec k)=\int u^*_{-\vec k}(\vec r)i\nabla_Ku_{-\vec k}(\vec r)\,d\vec r
+\]
+\[
+=\int u_k(\vec r)i\nabla_Ku^*_{\vec k}(\vec r)\,d\vec r=A_n(\vec k)
+\]
+\[
+\text{Thus}\quad\nabla\times A_n(-\vec k)=\nabla\times A_n(\vec k)\ =\ -\vec B_n(-\vec k)=B_n(\vec k)\ \Rightarrow\ B_n(\vec k)=-B_n(\vec k)
+\]
+Thus to satisfy both inversion \& time-reversal symmetry,
+\[
+B_n(\vec k)=-B_n(-\vec k)=-B_n(\vec k)\Rightarrow B_n(\vec k)=0\ \forall k.
+\]
+Thus there is no anomalous QHE with both TR and $I$ symmetry (also with only TR symmetry).
+
+\hwpart{b} The tight-binding Hamiltonian for graphene with gap is
+\[
+H(k)=\begin{bmatrix}E_A&-tf(k)\\-tf^*(k)&E_B\end{bmatrix}
+\]
+The structure factor $f(\vec k)=\sum_{i=1}^3e^{i\vec k\cdot\vec d_i}$. Expand about the Dirac point:
+\[
+\approx\sum_{i=1}^3e^{i(\vec K+\vec q)\cdot\vec d_i}\approx\sum_{i=1}^3e^{i\vec K\cdot\vec d_i}(\cancel{1}+i\vec q\cdot\vec d_i)
+\]
+($\cancel1\to0$ because at the DP if $E_A=E_B$, $E(\vec K)=0\Rightarrow H(\vec K)=0$)
+\[
+=\sum_{i=1}^3e^{i\vec K\cdot\vec d_i}(i\vec q\cdot\vec d_i);\qquad\vec q=\binom{q_x}{q_y}
+\]
+Let $\vec d_1=a(0,1)$, $\vec d_2=a(\frac{\sqrt3}2,-\frac12)$, $\vec d_3=a(-\frac{\sqrt3}2,-\frac12)$, $\vec K=(\frac{4\pi}{3\sqrt3a},0)$.
+\[
+\text{Thus}\quad e^{i\vec K\cdot\vec d_1}=1,\quad e^{i\vec K\cdot\vec d_2}
+\]
+\[
+=\exp\Big(ia\frac{\sqrt3}2\cdot\frac{4\pi}{3\sqrt3a}\Big)=\exp\Big(i\frac{2\pi}3\Big),\quad
+\exp(i\vec K\cdot\vec d_3)
+\]
+\[
+=\exp\Big(ia\cdot-\frac{2\pi}3\Big)
+\]
+So the sum becomes
+\[
+=a\cdot i\binom{q_x}{q_y}\cdot\binom01+\exp\Big(i\frac{2\pi}3\Big)\cdot i\binom{q_x}{q_y}\cdot a\binom{\sqrt3/2}{-1/2}
+\]
+\[
++\exp\Big(-i\frac{2\pi}3\Big)\cdot i\binom{q_x}{q_y}a\binom{-\sqrt3/2}{-1/2}
+\]
+\[
+=iaq_y+ia\Big(\frac{\sqrt3}2q_x-\frac12q_y\Big)\exp\Big(i\frac{2\pi}3\Big)+ia\Big(-\frac{\sqrt3}2q_x-\frac12q_y\Big)\exp\Big(-i\frac{2\pi}3\Big)
+\]
+\[
+=ia\Big(q_y+\frac{\sqrt3}2q_x\exp\Big(\frac{i2\pi}3\Big)-\frac12q_y\exp\Big(\frac{i2\pi}3\Big)
+\]
+\[
+-\frac{\sqrt3}2q_x\exp\Big(\frac{-i2\pi}3\Big)-\frac12q_y\exp\Big(\frac{-i2\pi}3\Big)\Big)
+\]
+\[
+=ia\Big(q_y+\frac{\sqrt3}2q_x\Big(\exp\Big(\frac{i2\pi}3\Big)-\exp\Big(\frac{-i2\pi}3\Big)\Big)
+\]
+\[
+-\frac12q_y\Big(\exp\Big(\frac{i2\pi}3\Big)+\exp\Big(\frac{-i2\pi}3\Big)\Big)\Big)
+\]
+\[
+=ia\Big(q_y+\frac{\sqrt3}2q_x2i\sin\Big(\frac{2\pi}3\Big)-\frac12q_y2\cos\Big(\frac{2\pi}3\Big)\Big)
+\]
+\[
+=ia\Big(q_y+\sqrt3q_xi\frac{\sqrt3}2+\frac12q_y\Big)
+\]
+\[
+=ia\Big(\frac{3q_y}2+\frac32iq_x\Big)=\frac32ia(q_y+iq_x)=\frac32a(-q_x+iq_y)
+\]
+Thus the off-diagonals are $\frac{3ta}2(q_x-iq_y)$, $\frac{3ta}2(q_x+iq_y)$:
+\[
+H_K(q)=\begin{bmatrix}E_A&\frac{3ta}2(q_x-iq_y)\\\frac{3ta}2(q_x+iq_y)&-E_A\end{bmatrix}
+\]
+\[
+=E_A\sigma_z+\frac{3ta}2q_x\sigma_x+\frac{3ta}2q_y\sigma_y
+\]
+Thus $H_K=\vec d\cdot\sigma$ where $\vec d\equiv[vq_x,vq_y,E_A]$. Similarly for the $K'$ point,
+\[
+f(K+q_x)\approx ia\Big(\frac32q_y-\frac32iq_x\Big)=\frac32a(q_x+iq_y)
+\]
+\[
+H_{K'}(q)=\begin{bmatrix}E_A&\frac{3ta}2(-q_x-iq_y)\\\frac{3ta}2(-q_x+iq_y)&-E_A\end{bmatrix}
+\]
+Thus $H_K=\vec d\cdot\sigma$ where $\vec d=[-vq_x,vq_y,E_A]$.
+\begin{itemize}
+\item Thus the total Chern \# $=C_K+C_{-K}=\frac12\mathrm{sgn}(E_A)-\frac12\mathrm{sgn}(E_A)=0$.
+\item So the goal is to make mass terms have different sign between $K,K'$.
+\end{itemize}
+Haldane model includes 2NN pairs:
+\[
+\pm\vec b_1=a(\sqrt3,0),\quad\pm\vec b_2=a\Big(-\frac{\sqrt3}2,-\frac32\Big),\quad\pm\vec b_3=a\Big(-\frac{\sqrt3}2,\frac32\Big)
+\]
+Also add circulation phase $e^{\pm i\phi}$ depending on whether you are at an $A$ or $B$ site. Thus the structure factor is real:
+\[
+f_2(\vec k)=\sum_i(\exp(i\vec k\cdot\vec b_i\pm\phi)+\text{c.c.})=2\sum_i\cos(\vec k\cdot\vec b_i\pm\phi)
+\]
+\[
+\text{Thus}\quad H_{AA/BB}=2t_2\sum_i\cos(\vec k\cdot\vec b_i\pm\phi)
+\]
+To make it a mass term, take linear combinations:
+\[
+m=\frac{H_{AA}-H_{BB}}2=t_2\sum_i(\cos(\vec k\cdot\vec b_i+\phi)-\cos(\vec k\cdot\vec b_i-\phi))
+\]
+\[
+=t_2\sum_i-2\sin(\vec k\cdot\vec b_i)\sin\phi
+\]
+\[
+m=-2t_2\sin\phi\sum_i\sin(\vec k\cdot\vec b_i)
+\]
+At the $K,K'$ points ($K,K'=(\pm\frac{4\pi}{3\sqrt3a},0)$), $m=-2t_2\sin\phi\,\times$
+\[
+=\sin\Big(\begin{pmatrix}\frac{4\pi}{3\sqrt3a}\\0\end{pmatrix}\cdot\begin{pmatrix}a\sqrt3\\a\end{pmatrix}\Big)
+\]
+\[
++\sin\Big(\begin{pmatrix}\frac{4\pi}{3\sqrt3a}\\0\end{pmatrix}\cdot\begin{pmatrix}a\cdot-\frac{\sqrt3}2\\\cdots\end{pmatrix}\Big)
+\]
+\[
++\sin\Big(\begin{pmatrix}\frac{4\pi}{3\sqrt3a}\\0\end{pmatrix}\cdot\begin{pmatrix}a\cdot-\frac{\sqrt3}2\\\cdots\end{pmatrix}\Big)
+\]
+\[
+=\sin\Big(\frac{4\pi}3\Big)+\sin\Big(-\frac{2\pi}3\Big)+\sin\Big(-\frac{2\pi}3\Big)=-\frac{\sqrt3}2+-\sqrt3=-\frac{3\sqrt3}2
+\]
+Thus $m_{K,K'}=\pm3\sqrt3t_2\sin\phi$. Thus adding back the original mass from the site energy gap,
+\[
+M_{\vec K}=M+3\sqrt3t_2\sin\phi,\qquad M_{\vec K'}=M-3\sqrt3t_2\sin\phi
+\]
+\fbox{\parbox{0.92\linewidth}{If $M>m_K$, then $C=0$;\\
+if $-m_K<M<m_K$, $C=1\,\mathrm{sign}(t_2\sin\phi)$;\\
+if $M<-m_K$, $C=0$.}}
+
+\hwprob{3}
+
+\hwpart{a}
+\hwimg{ps10_charge1}{0.5}
+\hwimg{ps10_charge2}{0.5}
+\[
+\vec E(\vec R-\vec R_q)=\frac q{4\pi\epsilon_0}\frac{(\rho\cos\phi,\rho\sin\phi,-d)}{(\rho^2+d^2)^{3/2}},
+\]
+\[
+\qquad
+\text{Thus}\quad\vec E_\parallel=\frac q{4\pi\epsilon_0}\frac{\rho\hat\rho}{(\rho^2+d^2)^{3/2}}
+\]
+\[
+\text{Thus}\quad\vec j=\sigma_H\vec E_\parallel\times\hat z=\sigma_H\frac q{4\pi\epsilon_0}\frac\rho{(\rho^2+d^2)^{3/2}}(\hat\rho\times\hat z),
+\]
+\[
+\qquad\hat\rho\times\hat z=-\hat\phi
+\]
+\[
+=\frac{-Ce^2}h\frac q{4\pi\epsilon_0}\frac\rho{(\rho^2+d^2)^{3/2}}\hat\phi
+\]
+using $\frac{e^2}{4\pi\epsilon_0}=\alpha\hbar c$,
+\[
+\boxed{\vec j=-\frac{\alpha c}{2\pi}C_q\frac\rho{(\rho^2+d^2)^{3/2}}\hat\phi}
+\]
+circulates in the clockwise direction for positive $C_q$; counter-clockwise for negative.
+
+\hwpart{b} By symmetry, $\vec B=\vec B(\rho,z)$. Boundary conditions:
+\[
+\text{(1)}\ \mathrm{div}\,B=0\Rightarrow B_z(\rho,z=0^+)=B_z(\rho,z=0^-)
+\]
+\[
+\text{(2)}\ B_\rho(\rho,0^+)-B_\rho(\rho,0^-)=\mu_0\vec K\times\hat z=\mu_0\vec j\times\hat z
+\]
+\hwimg{ps10_monopole}{0.45}
+\begin{itemize}
+\item Away from the current region, $\nabla\times B=0\Rightarrow B=\nabla\phi_m\Rightarrow\nabla\cdot\nabla\phi_m=\nabla^2\phi_m=0$ (Laplace's equation), so by uniqueness any ansatz satisfying boundary conditions is a solution.
+\end{itemize}
+Now guess an ansatz due to $B$'s symmetry ($\nabla\cdot B=0$):
+\[
+\vec B(\vec r)=\begin{cases}\frac{\mu_0q_m}{4\pi}\frac{\vec R-(0,0,-d)}{|\vec R-(0,0,-d)|^3}&z>0\\-\frac{\mu_0q_m}{4\pi}\frac{\vec R-(0,0,d)}{|\vec R-(0,0,d)|^3}&z<0\end{cases}
+\]
+At $z=0$:
+\[
+B(z=0^+)=\frac{\mu_0q_m}{4\pi}\frac{(\rho\cos\phi,\rho\sin\phi,d)}{(\rho^2+d^2)^{3/2}},\qquad
+B(z=0^-)
+\]
+\[
+=-\frac{\mu_0q_m}{4\pi}\frac{(\rho\cos\phi,\rho\sin\phi,-d)}{(\rho^2+d^2)^{3/2}}
+\]
+Check (1):
+\[
+B_z(z=0^+)-B_z(z=0^-)=\frac{\mu_0q_md}{4\pi(\rho^2+d^2)^{3/2}}-\frac{\mu_0q_md}{(\rho^2+d^2)^{3/2}}=0\ \checkmark
+\]
+(2):
+\[
+B_\rho(\rho,z=0^+)-B_\rho(\rho,z=0^-)=\frac{\mu_0q_m}{4\pi}\frac{\rho\hat\rho}{(\rho^2+d^2)^{3/2}}+\frac{\mu_0q_m}{4\pi}\frac{\rho\hat\rho}{(\rho^2+d^2)^{3/2}}
+\]
+\[
+=\frac{\mu_0q_m}{2\pi}\frac{\rho\hat\rho}{(\rho^2+d^2)^{3/2}}
+\]
+\[
+=-\frac{\mu_0\alpha cC_q}{2\pi}\frac\rho{(\rho^2+d^2)^{3/2}}(\hat\phi\times\hat z)=\hat\rho
+\]
+Thus \fbox{$q_m=-\alpha cC_q$}
+
+\hwpart{c}
+\[
+m_z(R)=\frac12\int\rho\,d\rho\,d\phi\,[\rho\hat\rho\times\vec j(\rho)]_z
+\]
+\[
+=\frac12\int\rho\,d\rho\,d\phi\cdot-\frac{\alpha cC_q}{2\pi}\frac{\rho^2}{(\rho^2+d^2)^{3/2}}\big[\cancel{(\hat\rho\times\hat\phi)_z}\big]
+\]
+\[
+=\frac12\cdot-\frac{\alpha c\cdot C_q\cancel{2\pi}}{\cancel{2\pi}}\int_0^R\frac{\rho^3}{(\rho^2+d^2)^{3/2}}d\rho
+\]
+$u=\rho^2+d^2$, $du=2\rho\,d\rho$:
+\[
+=-\frac12\alpha cC_q\frac12\int_0^R\frac{\rho^2}{u^{3/2}}du=-\frac12\alpha cC_q\cdot\frac12\Big\{\int\frac{u-d^2}{u^{3/2}}du\Big\}
+\]
+\[
+\int\Big(\frac1{u^{1/2}}-\cancel{\frac{d^2}{u^{3/2}}}\Big)du\ \ (\text{neglect for large }R)
+\]
+\[
+=2u^{1/2}\Big|_{d^2}^{R^2+d^2}\approx2(R^2+d^2)^{1/2}\approx2\rho^2\ \text{for }\rho\gg d
+\]
+\fbox{$m_z(R)\approx-\frac12\alpha cC_qR$}
+
+For $q=e$,
+\[
+\frac{m_z(R)}{\mu_B}=\frac{-\frac12\alpha cCeR}{\frac{e\hbar}{2m_e}}
+\]
+\[
+=\frac{-\frac1{\cancel2}\frac{e^2}{4\pi\epsilon_0\hbar\cancel c}\cdot\cancel cCR}{\frac{e\hbar}{2m_e}}
+\]
+\[
+=\frac{-e^2m_e}{4\pi\epsilon_0\hbar^2}\cdot C=-\frac C{a_0}R
+\]
+So you get $C$ Bohr magnetons of magnetic moment for every Bohr radius of disk radius.
+\begin{itemize}
+\item In a real experiment, when $R$ is on the order of the sample size, edge effects start to become nonnegligible.
+\end{itemize}
+
+\end{hwsol}

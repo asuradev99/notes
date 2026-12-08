@@ -1,1 +1,1 @@
-$jobname = '8511-formula-sheet';
+$jobname = 'formula-sheet';
