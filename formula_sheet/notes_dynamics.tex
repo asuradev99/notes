@@ -99,6 +99,22 @@ For carriers of signed charge $q$, density $n$ and $\BB=B\hat z$, set $\dot{\vv}
 \]
 One carrier type: $\rho_{xx}=1/\sigma_0$ at any $B$ (no magnetoresistance) and $R_H=\rho_{yx}/B=1/nq$. For $\omega_c\tau\gg1$: $\sigma_{xy}\to nq/B$, $\sigma_{xx}\to\sigma_0/(\omega_c\tau)^2$, so $\rho_{xx}\approx\sigma_{xx}/\sigma_{xy}^2\propto\sigma_{xx}$; in the QHE, $\sigma_{xx}=0$ gives $\rho_{xx}=0$.
 
+\fig{
+\begin{tikzpicture}[scale=0.8,font=\scriptsize]
+\foreach \ox/\lab/\v/\q/\ey in {0/electrons/-1/$-$/-1, 4.2/holes/1/$+$/1} {
+ \begin{scope}[shift={(\ox,0)}]
+  \draw (0,0) rectangle (3.4,1.4);
+  \node at (1.7,1.75) {\lab};
+  \draw[-{Stealth},thick] (0.7,-0.45) -- (2.7,-0.45) node[right] {$I$, $E_x$};
+  \draw (3.05,1.05) circle (0.12); \fill (3.05,1.05) circle (0.03); \node at (3.05,1.32) {$B$};
+  \draw[-{Stealth},thick,c1] (1.7,0.75) -- ++(0.7*\v,0) node[above] {$\vv$};
+  \draw[-{Stealth},thick,c2] (1.7,0.7) -- (1.7,0.25);
+  \node[c2] at (1.7,0.08) {\q\,\q\,\q};
+  \draw[-{Stealth},thick,c4] (0.35,0.7) -- ++(0,0.45*\ey) node[left] {$E_y$};
+ \end{scope}}
+\end{tikzpicture}
+}{Same $I$, $\BB$ out of the page. Both carriers drift so that $q\vv$ is along $I$, so $q\vv\times\BB$ pushes both to the same (bottom) edge; the opposite charges there give opposite $E_y$ and $R_H=1/nq$.}
+
 \subsection{Hall effect with several carriers}
 
 Conductivity tensors of different pockets add; the resistivity is the inverse of the total:
