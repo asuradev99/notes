@@ -250,6 +250,18 @@ The two valleys have opposite chirality: the $\pm$ on $q_x$. This becomes the ke
 
 A band is flat when hopping amplitudes interfere destructively. A \emph{compact localised state} is supported on a few sites, with signs chosen so the amplitude hopping onto every outside neighbour cancels. It is then an exact eigenstate.
 
+\textbf{Chiral (sublattice) symmetry.} If every hopping joins group A to group B (no A--A or B--B terms, equal on-site energies set to 0), then in the basis (A, B)
+\[
+H(\kk)=\begin{pmatrix}0&T(\kk)\\T^\dagger(\kk)&0\end{pmatrix},\qquad \Gamma H\Gamma^{-1}=-H,
+\]
+with $\Gamma=+1$ on A sites and $-1$ on B sites. Build $\Gamma$ like a checkerboard: the two ends of every bond get opposite signs ($\Gamma_i\Gamma_j=-1$ whenever $H_{ij}\ne0$). This fails if some hopping loop has an odd number of bonds (triangular, kagome).
+\begin{itemize}
+\item Spectrum is $\pm E(\kk)$ at every $\kk$, so $\nu(E)=\nu(-E)$.
+\item Fast bands: $H^2=\mathrm{diag}(TT^\dagger,\,T^\dagger T)$, so $E^2$ are the eigenvalues of $TT^\dagger$.
+\item Broken by any on-site term other than a uniform shift (sublattice mass, layer bias) and by A--A or B--B (next-nearest) hopping. A uniform $\varepsilon_0$ only moves the symmetry point to $E=\varepsilon_0$.
+\end{itemize}
+Examples: SSH, graphene, AB bilayer graphene ($\{A,A'\}$ vs $\{B,B'\}$), Lieb, dice.
+
 \textbf{Sublattice counting.} On a bipartite lattice with $N_A\ne N_B$ sites per cell, the $N_A\times N_B$ hopping block has a null space of dimension $|N_A-N_B|$ at every $\kk$. So there are at least
 \[
 |N_A-N_B|\ \text{flat bands at}\ E=\varepsilon_0 .
