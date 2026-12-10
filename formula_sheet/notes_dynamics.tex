@@ -85,6 +85,20 @@ q=+e,\quad \kk_h=-\kk_e,\quad E_h=-E_e,
 Near a band maximum $m_e<0$, so $m_h>0$. Holes give a positive Hall coefficient.
 \end{fact}
 
+\subsection{Drude tensors}
+
+For carriers of signed charge $q$, density $n$ and $\BB=B\hat z$, set $\dot{\vv}=0$ in $m\dot{\vv}=q(\EE+\vv\times\BB)-m\vv/\tau$ with $\bm j=nq\vv$. With $\sigma_0=nq^2\tau/m$ and $\omega_c=qB/m$:
+\[
+\rho=\begin{pmatrix}\frac1{\sigma_0}&-\frac{B}{nq}\\[2pt]\frac{B}{nq}&\frac1{\sigma_0}\end{pmatrix},
+\]
+\[
+\sigma=\rho^{-1}=\frac{\sigma_0}{1+\omega_c^2\tau^2}\begin{pmatrix}1&\omega_c\tau\\-\omega_c\tau&1\end{pmatrix}.
+\]
+\[
+\rho_{xx}=\frac{\sigma_{xx}}{\sigma_{xx}^2+\sigma_{xy}^2},\qquad \rho_{xy}=\frac{-\sigma_{xy}}{\sigma_{xx}^2+\sigma_{xy}^2}.
+\]
+One carrier type: $\rho_{xx}=1/\sigma_0$ at any $B$ (no magnetoresistance) and $R_H=\rho_{yx}/B=1/nq$. For $\omega_c\tau\gg1$: $\sigma_{xy}\to nq/B$, $\sigma_{xx}\to\sigma_0/(\omega_c\tau)^2$, so $\rho_{xx}\approx\sigma_{xx}/\sigma_{xy}^2\propto\sigma_{xx}$; in the QHE, $\sigma_{xx}=0$ gives $\rho_{xx}=0$.
+
 \subsection{Hall effect with several carriers}
 
 Conductivity tensors of different pockets add; the resistivity is the inverse of the total:
