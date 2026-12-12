@@ -132,6 +132,99 @@ This is a plane normal to $\GG$ through $\GG/2$.
 
 \textbf{3D zones.} The FCC zone is a truncated octahedron and the BCC zone is a rhombic dodecahedron (each is the WS cell of the other lattice).
 
+\fig{
+\begin{tikzpicture}[scale=1,font=\scriptsize]
+\draw[thin] (-0.227,-0.753)--(-0.227,0.293);
+\draw[thin] (-0.227,-0.753)--(-0.744,-0.453);
+\draw[thin] (-0.227,-0.753)--(0.744,-0.593);
+\draw[thin] (-0.227,0.293)--(-0.744,0.593);
+\draw[thin] (-0.227,0.293)--(0.744,0.453);
+\draw[thin] (-0.744,-0.453)--(-0.744,0.593);
+\draw[thin,densely dashed,gray] (-0.744,-0.453)--(0.227,-0.293);
+\draw[thin] (-0.744,0.593)--(0.227,0.753);
+\draw[thin] (0.744,-0.593)--(0.744,0.453);
+\draw[thin,densely dashed,gray] (0.744,-0.593)--(0.227,-0.293);
+\draw[thin] (0.744,0.453)--(0.227,0.753);
+\draw[thin,densely dashed,gray] (0.227,-0.293)--(0.227,0.753);
+\fill[c2] (0.000,0.000) circle (0.03) node[left,inner sep=1pt,c2] {$\Gamma$};
+\fill[c2] (0.000,0.523) circle (0.03) node[above,inner sep=1pt,c2] {$X$};
+\fill[c2] (0.227,0.230) circle (0.03) node[right,inner sep=1pt,c2] {$M$};
+\fill[c2] (0.227,0.753) circle (0.03) node[above right,inner sep=1pt,c2] {$R$};
+\node[font=\scriptsize,align=center] at (0.000,-1.25) {SC\\cube};
+\draw[thin] (2.061,-0.113)--(2.589,-0.534);
+\draw[thin] (2.061,-0.113)--(2.589,0.208);
+\draw[thin] (2.061,-0.113)--(2.223,-0.321);
+\draw[thin] (2.061,-0.113)--(2.223,0.421);
+\draw[thin] (3.439,0.113)--(3.277,-0.421);
+\draw[thin] (3.439,0.113)--(3.277,0.321);
+\draw[thin,densely dashed,gray] (3.439,0.113)--(2.911,-0.208);
+\draw[thin,densely dashed,gray] (3.439,0.113)--(2.911,0.534);
+\draw[thin] (3.116,-0.213)--(2.589,-0.534);
+\draw[thin] (3.116,-0.213)--(2.589,0.208);
+\draw[thin] (3.116,-0.213)--(3.277,-0.421);
+\draw[thin] (3.116,-0.213)--(3.277,0.321);
+\draw[thin,densely dashed,gray] (2.384,0.213)--(2.223,-0.321);
+\draw[thin,densely dashed,gray] (2.384,0.213)--(2.223,0.421);
+\draw[thin,densely dashed,gray] (2.384,0.213)--(2.911,-0.208);
+\draw[thin,densely dashed,gray] (2.384,0.213)--(2.911,0.534);
+\draw[thin] (2.750,-0.742)--(2.589,-0.534);
+\draw[thin] (2.750,-0.742)--(2.223,-0.321);
+\draw[thin] (2.750,-0.742)--(3.277,-0.421);
+\draw[thin,densely dashed,gray] (2.750,-0.742)--(2.911,-0.208);
+\draw[thin] (2.750,0.742)--(2.589,0.208);
+\draw[thin] (2.750,0.742)--(2.223,0.421);
+\draw[thin] (2.750,0.742)--(3.277,0.321);
+\draw[thin,densely dashed,gray] (2.750,0.742)--(2.911,0.534);
+\fill[c2] (2.750,0.000) circle (0.03) node[left,inner sep=1pt,c2] {$\Gamma$};
+\fill[c2] (2.750,0.742) circle (0.03) node[above,inner sep=1pt,c2] {$H$};
+\fill[c2] (2.911,0.163) circle (0.03) node[right,inner sep=1pt,c2] {$N$};
+\fill[c2] (2.911,0.534) circle (0.03) node[above right,inner sep=1pt,c2] {$P$};
+\node[font=\scriptsize,align=center] at (2.750,-1.25) {BCC\\rhombic dodecahedron};
+\draw[thin,densely dashed,gray] (5.262,-0.146)--(5.580,0.249);
+\draw[thin,densely dashed,gray] (5.262,-0.146)--(4.944,0.144);
+\draw[thin,densely dashed,gray] (5.262,-0.146)--(5.431,-0.587);
+\draw[thin,densely dashed,gray] (5.262,0.539)--(5.580,0.249);
+\draw[thin,densely dashed,gray] (5.262,0.539)--(4.944,0.144);
+\draw[thin,densely dashed,gray] (5.262,0.539)--(5.431,0.783);
+\draw[thin] (5.620,-0.249)--(5.133,-0.203);
+\draw[thin] (5.620,-0.249)--(5.938,-0.539);
+\draw[thin] (5.620,-0.249)--(5.938,0.146);
+\draw[thin] (5.133,-0.203)--(4.964,-0.447);
+\draw[thin] (5.133,-0.203)--(4.964,0.238);
+\draw[thin,densely dashed,gray] (5.580,0.249)--(6.067,0.203);
+\draw[thin,densely dashed,gray] (6.067,0.203)--(6.236,-0.238);
+\draw[thin,densely dashed,gray] (6.067,0.203)--(6.236,0.447);
+\draw[thin] (5.938,-0.539)--(5.769,-0.783);
+\draw[thin] (5.938,-0.539)--(6.256,-0.144);
+\draw[thin] (5.938,0.146)--(5.769,0.587);
+\draw[thin] (5.938,0.146)--(6.256,-0.144);
+\draw[thin] (5.918,-0.633)--(5.769,-0.783);
+\draw[thin] (5.918,-0.633)--(6.236,-0.238);
+\draw[thin,densely dashed,gray] (5.918,-0.633)--(5.431,-0.587);
+\draw[thin] (5.918,0.737)--(5.769,0.587);
+\draw[thin] (5.918,0.737)--(6.236,0.447);
+\draw[thin] (5.918,0.737)--(5.431,0.783);
+\draw[thin] (5.769,-0.783)--(5.282,-0.737);
+\draw[thin] (5.769,0.587)--(5.282,0.633);
+\draw[thin,densely dashed,gray] (4.795,-0.006)--(4.944,0.144);
+\draw[thin] (4.795,-0.006)--(4.964,-0.447);
+\draw[thin] (4.795,-0.006)--(4.964,0.238);
+\draw[thin] (6.236,-0.238)--(6.405,0.006);
+\draw[thin] (6.236,0.447)--(6.405,0.006);
+\draw[thin] (6.256,-0.144)--(6.405,0.006);
+\draw[thin,densely dashed,gray] (5.282,-0.737)--(5.431,-0.587);
+\draw[thin] (5.282,-0.737)--(4.964,-0.447);
+\draw[thin] (5.282,0.633)--(4.964,0.238);
+\draw[thin] (5.282,0.633)--(5.431,0.783);
+\fill[c2] (5.600,0.000) circle (0.03) node[left,inner sep=1pt,c2] {$\Gamma$};
+\fill[c2] (5.600,0.685) circle (0.03) node[above,inner sep=1pt,c2] {$X$};
+\fill[c2] (5.749,0.493) circle (0.03) node[above right,inner sep=1pt,c2] {$L$};
+\fill[c2] (5.823,0.226) circle (0.03) node[right,inner sep=1pt,c2] {$K$};
+\fill[c2] (6.067,0.203) circle (0.03) node[below right,inner sep=1pt,c2] {$W$};
+\node[font=\scriptsize,align=center] at (5.600,-1.25) {FCC\\truncated octahedron};
+\end{tikzpicture}
+}{First BZs (units of $2\pi/a$). SC: $X=(0,0,\tfrac12)$, $M=(\tfrac12,\tfrac12,0)$, $R=(\tfrac12,\tfrac12,\tfrac12)$. BCC: $H=(0,0,1)$, $N=(\tfrac12,\tfrac12,0)$, $P=(\tfrac12,\tfrac12,\tfrac12)$. FCC: $X=(0,0,1)$, $L=(\tfrac12,\tfrac12,\tfrac12)$, $K=(\tfrac34,\tfrac34,0)$, $W=(1,\tfrac12,0)$.}
+
 \subsection{Lattice planes}
 
 Each family of parallel lattice planes is perpendicular to a reciprocal vector. The shortest such vector $\GG_0$ sets the spacing:
