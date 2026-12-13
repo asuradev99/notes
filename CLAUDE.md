@@ -8,7 +8,7 @@ A collection of LaTeX physics notes organized by subject. Each subject lives in 
 
 Subject directories: `thermo-stat-mech/`, `class-mech/`, `electro/`, `methods/`, `waves/`, `solid-state/`, `circuits/`, `quantum/`
 
-`formula_sheet/` and `homework/` are not subjects: they hold the Theory of Solids exam review as two `article`-class documents, each with its own table of contents, sharing `shared/preamble.tex` plus `shared/formula-sheet-preamble.tex` (compact local `\geometry`/`\tcbset` spacing, solid-state notation macros, `deriv` box, `\fig`). `formula_sheet/main.tex` holds the two-column condensed notes in `notes_*.tex`, built to `formula-sheet.pdf`. `homework/main.tex` holds the problem sets, built to `homework-solutions.pdf`: each `psets/psN_statement.tex` embeds trimmed pages of `psets/psN_problems.pdf` (force-added past the `*.pdf` ignore), and `psets/psN.tex` is the transcribed solution in a two-column footnotesize `hwsol` environment, with hand sketches in `psets/img/`. Each problem starts with `\hwprob{N}{title}{contents summary}`; the summary appears only in the table of contents. The original handwritten `psN_solutions.pdf` scans are git-ignored.
+`formula_sheet/` is not a subject: it holds the Theory of Solids exam review, `main.tex` using the `article` class with the shared preamble plus `shared/formula-sheet-preamble.tex` (compact local `\geometry`/`\tcbset` spacing, solid-state notation macros, `deriv` box, `\fig`), two-column condensed notes in `notes_*.tex`, built to `formula-sheet.pdf`.
 
 ## Build Commands
 
@@ -30,7 +30,6 @@ Each directory has a `.latexmkrc` that sets `$jobname` for a descriptive PDF nam
 - `circuits/` → `circuits.pdf`
 - `quantum/` → `quantum-mechanics.pdf`
 - `formula_sheet/` → `formula-sheet.pdf`
-- `homework/` → `homework-solutions.pdf`
 
 ## Document Structure
 
