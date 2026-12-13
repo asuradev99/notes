@@ -1,7 +1,7 @@
 \hwset{2}{Heat capacity of quasiparticles}{3}
 \begin{hwsol}
 
-\hwprob{1}
+\hwprob{1}{Phonon heat capacity of a 1D chain}{$g(\omega)$, Dulong--Petit, low-$T$ power law}
 
 \hwpart{a} The dispersion is $\omega(k)=2\sqrt{\frac Km}\,|\sin(\frac{ka}2)|$. Periodic boundary conditions enforce $\Delta k=\frac{2\pi}L$, so $dk=\frac{2\pi}Ldn$. Thus
 \[
@@ -106,7 +106,7 @@ with $x=\frac{\hbar\omega}{k_BT}$. For $\hbar\omega\gg k_BT$ the integral upper 
 \]
 \fbox{\parbox{0.92\linewidth}{Thus $C_V=\frac{2\pi}3Nk_B\frac{k_BT}{\hbar\omega_m}$, so $C_V(T)\propto T$ for $k_BT\ll\hbar\omega_m$ (low $T$).}}
 
-\hwprob{2}
+\hwprob{2}{Magnons in magnetic insulators}{$C\sim T^{3/2}$, power laws in $d=1,2,3$, $M(T)$ and a $T_c$ estimate}
 
 \hwpart{a} Periodic BC: $\vec k=\frac{2\pi}L(n_x,n_y,n_z)$, $d\vec k=\big(\frac{2\pi}L\big)^3dn$.
 \begin{itemize}
@@ -217,7 +217,7 @@ Setting $M(T_c)=0\Rightarrow\dfrac{M_0J^{3/2}(4\pi)^2}{\Gamma(\frac32)\zeta(\fra
 \]
 \hwnote{Q: how accurate is this critical temperature / what approximations did we make other than low $T$?}
 
-\hwprob{3}
+\hwprob{3}{Free-electron DOS and heat capacity}{$D(E)\sim E^{d/2-1}$, $C\propto T$ in any $d$}
 
 \hwpart{a}
 \begin{itemize}
@@ -311,7 +311,7 @@ Thus $C_V(T)\sim T$, so $p=1$ is independent of dimension (for $k_BT\ll E_F$).}}
 
 Intuitively, the heat capacity does not depend on $d$ because of Pauli blocking: raising the temperature only changes the energy occupation significantly within a small width $\sim k_BT$ of states near $E_F$. While for phonons and magnons, changing $T$ changes the entire occupation distribution, so the dimension-dependent density of states becomes important.
 
-\hwprob{4}
+\hwprob{4}{Two quasiparticle species}{separating $T^{3/2}$ and $T^3$, electron--phonon crossover $T_0$}
 
 \hwpart{a} Suppose $C_V(T)=\alpha T^{3/2}+\beta T^3=(\alpha+\beta T^{3/2})T^{3/2}$. Then plotting $\frac{C_V(T)}{T^{3/2}}$ versus $T^{3/2}$ yields a line whose $y$-intercept gives the magnon coefficient and $\beta$, its slope, gives the phonon coefficient.
 
@@ -381,7 +381,7 @@ For copper, $\Theta_D\approx343$\,K and $n_e\approx8.47\cdot10^{28}$; substituti
 \boxed{T^*=(0.02*(343)^3\cdot1.225\cdot10^{-5})^{1/2}\approx3.2\text{ K}}
 \]
 
-\hwprob{5}
+\hwprob{5}{Weak 1D periodic potential}{gaps from $V_n$, states per band, monovalent vs.\ divalent filling}
 
 \hwpart{a} Notice the potential is periodic:
 \[
