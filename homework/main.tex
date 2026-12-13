@@ -1,0 +1,45 @@
+\documentclass[10pt]{article}
+\input{../shared/preamble}
+\input{../shared/formula-sheet-preamble}
+
+% Problem-set macros. Statements are trimmed pages of psN_problems.pdf;
+% solutions are transcribed in a two-column footnotesize hwsol environment.
+\newcommand{\hwset}[3]{%
+  \clearpage
+  \section*{Problem Set #1: #2}\addcontentsline{toc}{section}{Problem Set #1: #2}%
+  \input{psets/ps#1_statement}%
+  \par\medskip\noindent{\large\bfseries Solutions}\par\smallskip}
+\newcommand{\hwdisp}[1]{\par\vspace{2pt}\noindent\makebox[\linewidth]{\adjustbox{max width=\linewidth}{$\displaystyle #1$}}\par\vspace{2pt}}
+\newenvironment{hwsol}{\begin{multicols}{2}\footnotesize\raggedcolumns\def\[##1\]{\hwdisp{##1}}}{\end{multicols}}
+% \hwprob{number}{title}{contents summary}: the summary appears only in the table of contents.
+\newcommand{\hwprob}[3]{\par\medskip\phantomsection
+  \addcontentsline{toc}{subsection}{\protect\makebox[5.2em][l]{Problem #1}\textbf{#2}\,---\,#3}%
+  \noindent{\normalsize\bfseries Problem #1: #2}\par\smallskip}
+\newcommand{\hwpart}[1]{\par\smallskip\noindent\textbf{(#1)}\enspace}
+\newcommand{\hwnote}[1]{\par{\color{Orange}\itshape #1}\par}
+\newcommand{\hwimg}[2]{\par\begin{center}\includegraphics[width=#2\linewidth]{psets/img/#1}\end{center}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Homework Solutions}\\[4pt]
+{\Large Theory of Solids: Problem Sets 1--11}\\[6pt]
+{\large Ethan Suresh \quad Fall 2026}
+\end{center}
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\input{psets/ps1}
+\input{psets/ps2}
+\input{psets/ps3}
+\input{psets/ps4}
+\input{psets/ps5}
+\input{psets/ps6}
+\input{psets/ps7}
+\input{psets/ps8}
+\input{psets/ps9}
+\input{psets/ps10}
+\input{psets/ps11}
+
+\end{document}
