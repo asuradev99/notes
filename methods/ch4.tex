@@ -144,10 +144,136 @@ An $m\times n$ matrix $A$ is a rectangular array of elements of $\mathbb{F}$ wit
 
 \section{Tensors}
 
-\begin{definition}[Rank-$n$ tensor]
-Let $\{\uvect{e}_i\}$ and $\{\uvect{e}'_i\}$ be two orthonormal bases of $\mathbb{R}^3$, related by the unique orthogonal matrix $R$ ($RR^T = R^TR = \mathbb{I}$) with $\uvect{e}'_i = \sum_jR_{ij}\uvect{e}_j$. A rank-$n$ tensor assigns $3^n$ components $T_{i_1\cdots i_n}$ to each orthonormal basis, related by
+The following treatment follows Nadir Jeevanjee, \textit{An Introduction to Tensors and Group Theory for Physicists} (2nd ed.). We distinguish the abstract tensor from its components in a particular basis.
+
+\subsection{Multilinear Functions and Components}
+
+\begin{definition}[Covariant tensor]
+Let $V$ be an $n$-dimensional vector space over $\mathbb{F}$. A rank-$r$ covariant tensor is a map
 \[
-    T'_{i_1\cdots i_n} = \sum_{j_1\cdots j_n}R_{i_1j_1}\cdots R_{i_nj_n}T_{j_1\cdots j_n}.
+    T:\underbrace{V\times\cdots\times V}_{r\text{ copies}}\longrightarrow\mathbb{F}
 \]
-For rank 2, $M'_{\alpha\beta} = \sum_{cd}R_{\alpha c}R_{\beta d}M_{cd}$, i.e.\ $M' = RMR^T$.
+that is linear in each argument separately. For a rank-2 tensor,
+\begin{align*}
+    T(a\lvect{u}+b\lvect{v},\lvect{w}) &= aT(\lvect{u},\lvect{w})+bT(\lvect{v},\lvect{w}),\\
+    T(\lvect{u},a\lvect{v}+b\lvect{w}) &= aT(\lvect{u},\lvect{v})+bT(\lvect{u},\lvect{w}).
+\end{align*}
 \end{definition}
+Multilinearity does not require symmetry under interchange of arguments. More general tensors can also take dual vectors as arguments.
+
+\begin{definition}[Tensor components]
+Given a basis $\{\lvect{e}_i\}_{i=1}^n$ of $V$, define
+\[
+    T_{i_1\cdots i_r}=T(\lvect{e}_{i_1},\ldots,\lvect{e}_{i_r}).
+\]
+There are $n^r$ components before imposing additional constraints.
+\end{definition}
+
+For $\lvect{v}=\sum_i v^i\lvect{e}_i$ and $\lvect{w}=\sum_j w^j\lvect{e}_j$, multilinearity gives
+\begin{align*}
+    T(\lvect{v},\lvect{w})
+    &=T\left(\sum_i v^i\lvect{e}_i,\sum_j w^j\lvect{e}_j\right)\\
+    &=\sum_{ij}v^iw^jT(\lvect{e}_i,\lvect{e}_j)
+    =\sum_{ij}T_{ij}v^iw^j.
+\end{align*}
+Thus the components completely determine the tensor in a specified basis.
+
+\begin{example}[Bilinearity and antisymmetry]
+On $\mathbb{R}^3$, both the Euclidean dot product and $D(\lvect{v},\lvect{w})=v^xw^y-v^yw^x$ (in Cartesian coordinates) are bilinear. The latter is antisymmetric and has components
+\[
+    D=\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix}.
+\]
+By contrast, $(\lvect{v}\cdot\lvect{w})^2$ is quadratic in each argument, and $\lvect{v}\cdot\lvect{w}+1$ is nonzero when one argument is zero; neither is bilinear.
+\end{example}
+
+\begin{example}[Volume tensor]
+On oriented Euclidean $\mathbb{R}^3$, the signed volume
+\[
+    \varepsilon(\lvect{u},\lvect{v},\lvect{w})=(\lvect{u}\times\lvect{v})\cdot\lvect{w}
+\]
+is a rank-3 covariant tensor. In a right-handed orthonormal basis its components are the Levi-Civita symbol $\varepsilon_{ijk}$. The signed volume itself is independent of the choice of coordinates.
+\end{example}
+
+\subsection{Change of Basis}
+
+We adopt the convention $\lvect{e}'_i=\sum_k A_{ik}\lvect{e}_k$ for an invertible matrix $A$. The basis vectors need not be unit vectors or mutually orthogonal.
+
+\begin{definition}[Covariant and contravariant components]
+The vector $\lvect{v}=\sum_i v^i\lvect{e}_i=\sum_i v'^i\lvect{e}'_i$ is independent of the basis. Equating coefficients gives $v^k=\sum_i A_{ik}v'^i$, hence
+\[
+    [v]'=A^{-T}[v].
+\]
+Upper indices are called \emph{contravariant} because the components transform inversely to the basis (with the transpose dictated by our convention). For a linear functional $f:V\to\mathbb{F}$, define $f_i=f(\lvect{e}_i)$. Then
+\[
+    f'_i=f(\lvect{e}'_i)=\sum_k A_{ik}f_k,\qquad [f]'=A[f].
+\]
+Lower indices are called \emph{covariant}: they transform in the same way as the basis vectors. The scalar $f(\lvect{v})=\sum_i f_iv^i$ is basis-independent.
+\end{definition}
+
+For a rank-2 covariant tensor, multilinearity gives
+\begin{align*}
+    T'_{ij}
+    &=T(\lvect{e}'_i,\lvect{e}'_j)\\
+    &=T\left(\sum_k A_{ik}\lvect{e}_k,\sum_l A_{jl}\lvect{e}_l\right)\\
+    &=\sum_{kl} A_{ik}T_{kl}A_{jl}.
+\end{align*}
+The indices $i,j$ are free; $k,l$ are summed (dummy) indices. Since $(A^T)_{lj}=A_{jl}$, the last expression is a matrix product.
+
+\begin{formula}[Covariant tensor transformation]
+For $\lvect{e}'_i=\sum_k A_{ik}\lvect{e}_k$,
+\[
+    T'_{i_1\cdots i_r}=\sum_{j_1\cdots j_r}A_{i_1j_1}\cdots A_{i_rj_r}T_{j_1\cdots j_r},
+    \qquad T'=ATA^T\quad(r=2).
+\]
+If both bases are orthonormal in a real Euclidean space, $A=R$ is orthogonal and $RR^T=R^TR=\mathbb{I}$. This recovers the usual Cartesian tensor transformation law.
+\end{formula}
+
+\subsection{Linear Operators and Bilinear Forms}
+
+A linear operator $L:V\to V$ has components $L^i{}_j$ defined by $L\lvect{e}_j=\sum_i L^i{}_j\lvect{e}_i$. Unlike a bilinear form, it has a vector output; we must convert the output to the new basis as well. Using $\lvect{e}_l=\sum_i(A^{-1})_{li}\lvect{e}'_i$,
+\begin{align*}
+    L\lvect{e}'_j &= \sum_k A_{jk}L\lvect{e}_k\\
+    &=\sum_{kl} A_{jk}L^l{}_k\lvect{e}_l\\
+    &=\sum_{ikl}(A^{-1})_{li}L^l{}_k A_{jk}\lvect{e}'_i.
+\end{align*}
+Comparing coefficients of the new basis vectors yields
+
+\begin{formula}[Linear operator transformation]
+For the same convention $\lvect{e}'_i=\sum_k A_{ik}\lvect{e}_k$,
+\[
+    L'^i{}_j=\sum_{kl}(A^{-1})_{li}L^l{}_k A_{jk},
+    \qquad L'=A^{-T}LA^T.
+\]
+Writing $B=A^T$ (column $j$ contains the old coordinates of $\lvect{e}'_j$), the usual similarity transformation is $L'=B^{-1}LB$. The covariant tensor transforms by congruence, $T'=B^TTB$. The two laws coincide when $B$ is orthogonal.
+\end{formula}
+
+\begin{example}[Identity operator versus Euclidean metric]
+Consider the identity operator $I\lvect{v}=\lvect{v}$ and the Euclidean metric $g(\lvect{v},\lvect{w})=\lvect{v}\cdot\lvect{w}$. Both have identity matrices in an orthonormal basis, but
+\[
+    I^i{}_j=\delta^i{}_j,\qquad g_{ij}=\lvect{e}_i\cdot\lvect{e}_j.
+\]
+If we double every basis vector, $A=2\mathbb{I}$, then $I'=\mathbb{I}$ whereas $g'=4\mathbb{I}$. The operator returns its input, irrespective of coordinate units; the metric encodes the geometry of the basis. A displacement of one meter has component $1$ in a one-meter basis but component $1/2$ in a two-meter basis. Its squared length is unchanged: $1\cdot1^2=4\cdot(1/2)^2$. A passive basis change has not stretched physical space.
+
+If instead two unit basis vectors are separated by $60^\circ$, the identity and metric are represented by
+\[
+    I'=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+    g'=\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix}.
+\]
+The off-diagonal elements of the metric encode the angle between the basis vectors. The identity requires no metric at all.
+\end{example}
+
+\begin{theorem}[Correspondence between operators and bilinear forms]
+On a finite-dimensional real inner-product space with metric $g$, each linear operator $L$ defines a bilinear tensor $T(\lvect{v},\lvect{w})=g(\lvect{v},L\lvect{w})$. In components,
+\[
+    T_{ij}=\sum_k g_{ik}L^k{}_j,\qquad [T]=[g][L].
+\]
+Since $g$ is nondegenerate, the correspondence is invertible. In an orthonormal basis $[g]=\mathbb{I}$ and the matrices coincide, despite representing different types of objects.
+\end{theorem}
+
+\begin{example}[Moment of inertia]
+For a rigid body with density $\rho(\lvect{r})$, the inertia bilinear form is
+\[
+    I(\lvect{u},\lvect{v})=\int \rho(\lvect{r})(\lvect{u}\times\lvect{r})\cdot(\lvect{v}\times\lvect{r})\,d^3r.
+\]
+Its Cartesian components are $I_{ij}=\int\rho(\lvect{r})(r^2\delta_{ij}-r_ir_j)\,d^3r$. The associated operator $\mathcal{I}$ maps angular velocity to angular momentum, $\vect{L}=\mathcal{I}\lvect{\omega}$, whereas the bilinear form gives the rotational kinetic energy $K=\tfrac12 I(\lvect{\omega},\lvect{\omega})$.
+\end{example}
