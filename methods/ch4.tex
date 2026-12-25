@@ -277,3 +277,125 @@ For a rigid body with density $\rho(\lvect{r})$, the inertia bilinear form is
 \]
 Its Cartesian components are $I_{ij}=\int\rho(\lvect{r})(r^2\delta_{ij}-r_ir_j)\,d^3r$. The associated operator $\mathcal{I}$ maps angular velocity to angular momentum, $\vect{L}=\mathcal{I}\lvect{\omega}$, whereas the bilinear form gives the rotational kinetic energy $K=\tfrac12 I(\lvect{\omega},\lvect{\omega})$.
 \end{example}
+
+\subsection{Tensor Products and Multilinear Maps}
+
+Let $V$ be an $n$-dimensional real vector space with basis
+$\{\lvect{e}_i\}_{i=1}^n$. A rank-$k$ covariant tensor is a multilinear map
+\[
+    T:\underbrace{V\times\cdots\times V}_{k\text{ times}}
+    \longrightarrow \mathbb R.
+\]
+By multilinearity,
+\[
+    T(\lvect{v}_1,\ldots,\lvect{v}_k)
+    =
+    \sum_{i_1,\ldots,i_k}
+    T_{i_1\cdots i_k}
+    v_1^{i_1}\cdots v_k^{i_k},
+    \qquad
+    T_{i_1\cdots i_k}
+    =T(\lvect{e}_{i_1},\ldots,\lvect{e}_{i_k}).
+\]
+
+\subsubsection{Universal Property of the Tensor Product}
+
+The tensor product space $V^{\otimes k}$ has dimension $n^k$, with basis
+\[
+    \lvect{e}_{i_1}\otimes\cdots\otimes\lvect{e}_{i_k}.
+\]
+The map $(\lvect{v}_1,\ldots,\lvect{v}_k)\mapsto
+\lvect{v}_1\otimes\cdots\otimes\lvect{v}_k$ is multilinear.
+
+\begin{theorem}[Universal property of the tensor product]
+For any real vector space $W$, every multilinear map $T:V^k\to W$ corresponds uniquely to a linear map
+$\widetilde T:V^{\otimes k}\to W$ satisfying
+\[
+    \widetilde T(\lvect{v}_1\otimes\cdots\otimes\lvect{v}_k)
+    =T(\lvect{v}_1,\ldots,\lvect{v}_k).
+\]
+In particular, a covariant tensor corresponds to a linear functional on $V^{\otimes k}$ ($W=\mathbb R$).
+\end{theorem}
+Thus multilinear maps on the original vector space can be studied using ordinary linear algebra on the tensor product space.
+
+\subsubsection{Tensor Products of Linear Operators}
+
+\begin{definition}[Tensor product of operators]
+Given linear maps $A,B:V\to V$, their tensor product is the unique linear operator $A\otimes B:V\otimes V\to V\otimes V$ satisfying
+\[
+    (A\otimes B)(\lvect{u}\otimes\lvect{v})
+    =(A\lvect{u})\otimes(B\lvect{v}).
+\]
+\end{definition}
+Evaluating this expression on basis vectors gives
+\begin{align*}
+    (A\otimes B)(\lvect{e}_p\otimes\lvect{e}_q)
+    &=(A\lvect{e}_p)\otimes(B\lvect{e}_q)\\
+    &=\sum_{i,j}A_{ip}B_{jq}
+    \lvect{e}_i\otimes\lvect{e}_j.
+\end{align*}
+Consequently, the matrix representation of this operator is the Kronecker product.
+
+\begin{formula}[Kronecker product]
+Ordering the basis pairs lexicographically (the second index varies fastest),
+\[
+    (A\otimes B)_{(ij),(pq)}=A_{ip}B_{jq}.
+\]
+In block matrix form,
+\[
+    A\otimes B=
+    \begin{pmatrix}
+        A_{11}B & \cdots & A_{1n}B\\
+        \vdots & \ddots & \vdots\\
+        A_{n1}B & \cdots & A_{nn}B
+    \end{pmatrix}.
+\]
+\end{formula}
+
+\subsubsection{Application to Cartesian Tensor Transformations}
+
+Let $S\in O(3)$ be a spatial symmetry operation, represented in an orthonormal Cartesian basis. Under an active transformation, a trilinear form transforms as
+\[
+    T'(\lvect{u},\lvect{v},\lvect{w})
+    =T(S^{-1}\lvect{u},S^{-1}\lvect{v},S^{-1}\lvect{w}).
+\]
+Since $S^{-1}=S^T$, its components transform as
+\[
+    T'_{ijk}
+    =\sum_{pqr}S_{ip}S_{jq}S_{kr}T_{pqr}.
+\]
+Equivalently, treating the tensor components as a column vector in a 27-dimensional space, with triples ordered lexicographically,
+\[
+    \operatorname{vec}(T')
+    =(S\otimes S\otimes S)\operatorname{vec}(T).
+\]
+Each factor of $S$ arises from the transformation of one argument of the multilinear map.
+
+\begin{formula}[Cartesian tensor representation]
+A rank-$k$ Cartesian polar tensor transforms under the representation
+\[
+    \rho_k(S)=S^{\otimes k}
+    =\underbrace{S\otimes\cdots\otimes S}_{k\text{ times}}.
+\]
+\end{formula}
+
+\begin{example}[Atomic dielectric derivatives]
+For the atomic dielectric derivative
+\[
+    D^{(a)}_{ijk}
+    =\frac{\partial\varepsilon_{ij}}{\partial u_{a,k}},
+\]
+the three tensor indices correspond physically to the scattered polarization, incident polarization, and atomic displacement, respectively, in the Raman amplitude convention $\lvect{e}_s^\dagger D^{(a)}_{\cdot\cdot k}\lvect{e}_i$.
+For a symmetry operation mapping atom $a$ onto atom $b$ in the equilibrium structure,
+\[
+    \operatorname{vec}(D^{(b)})
+    =\rho_3(S)\operatorname{vec}(D^{(a)}).
+\]
+In particular, for every operation in the site-symmetry group $G_a$, the atomic dielectric derivative is invariant:
+\[
+    \rho_3(S)\operatorname{vec}(D^{(a)})
+    =\operatorname{vec}(D^{(a)}),
+    \qquad \forall S\in G_a.
+\]
+This invariance forms the basis of the symmetry projection method.
+\end{example}
