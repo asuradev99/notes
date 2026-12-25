@@ -142,11 +142,11 @@ For $T:V\to W$ with $V$ finite-dimensional, $\dim(\operatorname{null}T) + \dim(\
 An $m\times n$ matrix $A$ is a rectangular array of elements of $\mathbb{F}$ with entry $A_{j,k}$ in row $j$, column $k$. If $T\in\mathcal{L}(V,W)$, $v_1,\ldots,v_n$ is a basis of $V$ and $w_1,\ldots,w_m$ is a basis of $W$, the matrix of $T$ is the $m\times n$ matrix defined by $Tv_k = \sum_j A_{j,k}w_j$: column $k$ holds the components of $Tv_k$. Composition of maps corresponds to $(AB)_{\alpha\beta} = \sum_iA_{\alpha i}B_{i\beta}$.
 \end{definition}
 
-\section{Tensors}
+\chapter{Tensors}
 
 The following treatment follows Nadir Jeevanjee, \textit{An Introduction to Tensors and Group Theory for Physicists} (2nd ed.). We distinguish the abstract tensor from its components in a particular basis.
 
-\subsection{Multilinear Functions and Components}
+\section{Multilinear Functions and Components}
 
 \begin{definition}[Covariant tensor]
 Let $V$ be an $n$-dimensional vector space over $\mathbb{F}$. A rank-$r$ covariant tensor is a map
@@ -194,7 +194,7 @@ On oriented Euclidean $\mathbb{R}^3$, the signed volume
 is a rank-3 covariant tensor. In a right-handed orthonormal basis its components are the Levi-Civita symbol $\varepsilon_{ijk}$. The signed volume itself is independent of the choice of coordinates.
 \end{example}
 
-\subsection{Change of Basis}
+\section{Change of Basis}
 
 We adopt the convention $\lvect{e}'_i=\sum_k A_{ik}\lvect{e}_k$ for an invertible matrix $A$. The basis vectors need not be unit vectors or mutually orthogonal.
 
@@ -228,7 +228,7 @@ For $\lvect{e}'_i=\sum_k A_{ik}\lvect{e}_k$,
 If both bases are orthonormal in a real Euclidean space, $A=R$ is orthogonal and $RR^T=R^TR=\mathbb{I}$. This recovers the usual Cartesian tensor transformation law.
 \end{formula}
 
-\subsection{Linear Operators and Bilinear Forms}
+\section{Linear Operators and Bilinear Forms}
 
 A linear operator $L:V\to V$ has components $L^i{}_j$ defined by $L\lvect{e}_j=\sum_i L^i{}_j\lvect{e}_i$. Unlike a bilinear form, it has a vector output; we must convert the output to the new basis as well. Using $\lvect{e}_l=\sum_i(A^{-1})_{li}\lvect{e}'_i$,
 \begin{align*}
@@ -278,7 +278,7 @@ For a rigid body with density $\rho(\lvect{r})$, the inertia bilinear form is
 Its Cartesian components are $I_{ij}=\int\rho(\lvect{r})(r^2\delta_{ij}-r_ir_j)\,d^3r$. The associated operator $\mathcal{I}$ maps angular velocity to angular momentum, $\vect{L}=\mathcal{I}\lvect{\omega}$, whereas the bilinear form gives the rotational kinetic energy $K=\tfrac12 I(\lvect{\omega},\lvect{\omega})$.
 \end{example}
 
-\subsection{Tensor Products and Multilinear Maps}
+\section{Tensor Products and Multilinear Maps}
 
 Let $V$ be an $n$-dimensional real vector space with basis
 $\{\lvect{e}_i\}_{i=1}^n$. A rank-$k$ covariant tensor is a multilinear map
@@ -298,7 +298,7 @@ By multilinearity,
     =T(\lvect{e}_{i_1},\ldots,\lvect{e}_{i_k}).
 \]
 
-\subsubsection{Universal Property of the Tensor Product}
+\subsection{Universal Property of the Tensor Product}
 
 The tensor product space $V^{\otimes k}$ has dimension $n^k$, with basis
 \[
@@ -318,7 +318,7 @@ In particular, a covariant tensor corresponds to a linear functional on $V^{\oti
 \end{theorem}
 Thus multilinear maps on the original vector space can be studied using ordinary linear algebra on the tensor product space.
 
-\subsubsection{Tensor Products of Linear Operators}
+\subsection{Tensor Products of Linear Operators}
 
 \begin{definition}[Tensor product of operators]
 Given linear maps $A,B:V\to V$, their tensor product is the unique linear operator $A\otimes B:V\otimes V\to V\otimes V$ satisfying
@@ -352,7 +352,7 @@ In block matrix form,
 \]
 \end{formula}
 
-\subsubsection{Application to Cartesian Tensor Transformations}
+\subsection{Application to Cartesian Tensor Transformations}
 
 Let $S\in O(3)$ be a spatial symmetry operation, represented in an orthonormal Cartesian basis. Under an active transformation, a trilinear form transforms as
 \[
